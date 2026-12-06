@@ -1,0 +1,2044 @@
+{
+ "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
+ "surum": "3",
+ "dosyalar": {
+  "oyun/kit/ai.js": {
+   "modul": "cekirdek",
+   "ozet": "f178989c17e423fb"
+  },
+  "oyun/kit/core.js": {
+   "modul": "cekirdek",
+   "ozet": "7285790b4a4473b2"
+  },
+  "oyun/kit/economy.js": {
+   "modul": "cekirdek",
+   "ozet": "d4d9b886e8623bf8"
+  },
+  "oyun/kit/ek.css": {
+   "modul": "cekirdek",
+   "ozet": "f462f6ba724f9423"
+  },
+  "oyun/kit/ek.js": {
+   "modul": "cekirdek",
+   "ozet": "472eb787b49373ba"
+  },
+  "oyun/kit/fonts.css": {
+   "modul": "cekirdek",
+   "ozet": "cf04274aa2e1701b"
+  },
+  "oyun/kit/foto.js": {
+   "modul": "cekirdek",
+   "ozet": "971be8fbf3561cb7"
+  },
+  "oyun/kit/gorsel25.css": {
+   "modul": "cekirdek",
+   "ozet": "4987cb61a438480f"
+  },
+  "oyun/kit/gorsel25.js": {
+   "modul": "cekirdek",
+   "ozet": "89cdaba97fd5f1b4"
+  },
+  "oyun/kit/grid.js": {
+   "modul": "cekirdek",
+   "ozet": "9efb5592aeddd839"
+  },
+  "oyun/kit/i18n.js": {
+   "modul": "cekirdek",
+   "ozet": "d0bfe166d1ff8d68"
+  },
+  "oyun/kit/kit.css": {
+   "modul": "cekirdek",
+   "ozet": "efcf14440856c26f"
+  },
+  "oyun/kit/native.js": {
+   "modul": "cekirdek",
+   "ozet": "868850ccb52a25b1"
+  },
+  "oyun/kit/net.js": {
+   "modul": "cekirdek",
+   "ozet": "4b8c10e008643828"
+  },
+  "oyun/kit/olcum.js": {
+   "modul": "cekirdek",
+   "ozet": "68f2d5140798c26d"
+  },
+  "oyun/kit/shell.js": {
+   "modul": "cekirdek",
+   "ozet": "6219e3bd6251def4"
+  },
+  "oyun/kit/ui.js": {
+   "modul": "cekirdek",
+   "ozet": "9adc0d45438f5010"
+  },
+  "oyun/kit/vip.js": {
+   "modul": "cekirdek",
+   "ozet": "34c9e8d5e3e53b3b"
+  },
+  "oyun/kit/lang/en.js": {
+   "modul": "cekirdek",
+   "ozet": "f53ac7cb36d51179"
+  },
+  "oyun/kit/fonts/figtree-latin-400-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "8f98dd642986f1fa"
+  },
+  "oyun/kit/fonts/figtree-latin-500-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "953a6a4294b1205a"
+  },
+  "oyun/kit/fonts/figtree-latin-600-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "367d713287918784"
+  },
+  "oyun/kit/fonts/figtree-latin-700-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "7ec4f08d09f91d34"
+  },
+  "oyun/kit/fonts/figtree-latin-ext-400-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "3f58126100ed4da0"
+  },
+  "oyun/kit/fonts/figtree-latin-ext-500-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "65f0ca6dc939a76e"
+  },
+  "oyun/kit/fonts/figtree-latin-ext-600-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "066f04a662a3b3f7"
+  },
+  "oyun/kit/fonts/figtree-latin-ext-700-normal.woff2": {
+   "modul": "cekirdek",
+   "ozet": "b3252ef48dfbfc51"
+  },
+  "oyun/kit/vendor/html-to-image.js": {
+   "modul": "cekirdek",
+   "ozet": "350b025780552ce1"
+  },
+  "oyun/kit/vendor/html-to-image.LICENSE.txt": {
+   "modul": "cekirdek",
+   "ozet": "24f020baafe09999"
+  },
+  "oyun/kit/lang/af.js": {
+   "modul": "diller",
+   "ozet": "bc18be6f5c67cf78"
+  },
+  "oyun/kit/lang/ar.js": {
+   "modul": "diller",
+   "ozet": "1fe400d2312affa3"
+  },
+  "oyun/kit/lang/az.js": {
+   "modul": "diller",
+   "ozet": "969ed331e596d63e"
+  },
+  "oyun/kit/lang/be.js": {
+   "modul": "diller",
+   "ozet": "a3aa667b62d31e25"
+  },
+  "oyun/kit/lang/bg.js": {
+   "modul": "diller",
+   "ozet": "44bf01563db865b2"
+  },
+  "oyun/kit/lang/bs.js": {
+   "modul": "diller",
+   "ozet": "e98084d02ad11431"
+  },
+  "oyun/kit/lang/cnr.js": {
+   "modul": "diller",
+   "ozet": "3cccc520cb1baba3"
+  },
+  "oyun/kit/lang/cs.js": {
+   "modul": "diller",
+   "ozet": "ede23124fdece191"
+  },
+  "oyun/kit/lang/da.js": {
+   "modul": "diller",
+   "ozet": "6787bb0c94e4e262"
+  },
+  "oyun/kit/lang/de.js": {
+   "modul": "diller",
+   "ozet": "56e246350abb8709"
+  },
+  "oyun/kit/lang/el.js": {
+   "modul": "diller",
+   "ozet": "b644505cc01f2b9d"
+  },
+  "oyun/kit/lang/es.js": {
+   "modul": "diller",
+   "ozet": "778f9152a5697940"
+  },
+  "oyun/kit/lang/et.js": {
+   "modul": "diller",
+   "ozet": "a8bb2f815422f29f"
+  },
+  "oyun/kit/lang/fa.js": {
+   "modul": "diller",
+   "ozet": "aae4627c1b0a52b3"
+  },
+  "oyun/kit/lang/fi.js": {
+   "modul": "diller",
+   "ozet": "03a7776eb2cb51a0"
+  },
+  "oyun/kit/lang/fr.js": {
+   "modul": "diller",
+   "ozet": "2e9d96703d9d684d"
+  },
+  "oyun/kit/lang/ga.js": {
+   "modul": "diller",
+   "ozet": "df2d9c12d3108929"
+  },
+  "oyun/kit/lang/he.js": {
+   "modul": "diller",
+   "ozet": "f011e5074c9ba994"
+  },
+  "oyun/kit/lang/hi.js": {
+   "modul": "diller",
+   "ozet": "d1e914109e9052ca"
+  },
+  "oyun/kit/lang/hr.js": {
+   "modul": "diller",
+   "ozet": "3d1fa11426bca7bf"
+  },
+  "oyun/kit/lang/hu.js": {
+   "modul": "diller",
+   "ozet": "d01a7d8b4e2210b4"
+  },
+  "oyun/kit/lang/hy.js": {
+   "modul": "diller",
+   "ozet": "ffefc3a267279c8b"
+  },
+  "oyun/kit/lang/id.js": {
+   "modul": "diller",
+   "ozet": "aba46f9f25fc14ab"
+  },
+  "oyun/kit/lang/is.js": {
+   "modul": "diller",
+   "ozet": "aedf545008c2b834"
+  },
+  "oyun/kit/lang/it.js": {
+   "modul": "diller",
+   "ozet": "adc123ee861ab587"
+  },
+  "oyun/kit/lang/ja.js": {
+   "modul": "diller",
+   "ozet": "1f5b01c46176f224"
+  },
+  "oyun/kit/lang/ka.js": {
+   "modul": "diller",
+   "ozet": "2689c35830b4df7e"
+  },
+  "oyun/kit/lang/kk.js": {
+   "modul": "diller",
+   "ozet": "b7414d8df8e02cec"
+  },
+  "oyun/kit/lang/ko.js": {
+   "modul": "diller",
+   "ozet": "758964aa303572a4"
+  },
+  "oyun/kit/lang/lt.js": {
+   "modul": "diller",
+   "ozet": "ba2edf9c0a1bba9e"
+  },
+  "oyun/kit/lang/lv.js": {
+   "modul": "diller",
+   "ozet": "91159ecfbe2203cc"
+  },
+  "oyun/kit/lang/mk.js": {
+   "modul": "diller",
+   "ozet": "2954fbc81935856e"
+  },
+  "oyun/kit/lang/ms.js": {
+   "modul": "diller",
+   "ozet": "0cff13a7f7117ba8"
+  },
+  "oyun/kit/lang/nl.js": {
+   "modul": "diller",
+   "ozet": "0b22242898d861c1"
+  },
+  "oyun/kit/lang/no.js": {
+   "modul": "diller",
+   "ozet": "f7b6c8c5d0027c70"
+  },
+  "oyun/kit/lang/pl.js": {
+   "modul": "diller",
+   "ozet": "72cc992506c0f70f"
+  },
+  "oyun/kit/lang/pt.js": {
+   "modul": "diller",
+   "ozet": "23a1b67435c4804d"
+  },
+  "oyun/kit/lang/ro.js": {
+   "modul": "diller",
+   "ozet": "112e8242c0880775"
+  },
+  "oyun/kit/lang/ru.js": {
+   "modul": "diller",
+   "ozet": "cf638252add3d603"
+  },
+  "oyun/kit/lang/sl.js": {
+   "modul": "diller",
+   "ozet": "92ea8ddec5bbf953"
+  },
+  "oyun/kit/lang/sq.js": {
+   "modul": "diller",
+   "ozet": "50644ba31e510dd2"
+  },
+  "oyun/kit/lang/sr.js": {
+   "modul": "diller",
+   "ozet": "2960959061d624b1"
+  },
+  "oyun/kit/lang/sv.js": {
+   "modul": "diller",
+   "ozet": "871583daba329d73"
+  },
+  "oyun/kit/lang/ta.js": {
+   "modul": "diller",
+   "ozet": "d30b2a60d7d1af7f"
+  },
+  "oyun/kit/lang/uk.js": {
+   "modul": "diller",
+   "ozet": "bab7a959ca77b849"
+  },
+  "oyun/kit/lang/uz.js": {
+   "modul": "diller",
+   "ozet": "e41e633aaf442e7c"
+  },
+  "oyun/kit/lang/zh.js": {
+   "modul": "diller",
+   "ozet": "8082675c667c52a5"
+  },
+  "oyun/kit/alpaybora-network.js": {
+   "modul": "ag",
+   "ozet": "f2a5a21ce6c3e912"
+  },
+  "tools/ag_yerel.py": {
+   "modul": "ag",
+   "ozet": "b3f11301e7984bf6"
+  },
+  "oyun/kit/gorunum.css": {
+   "modul": "tavla",
+   "ozet": "e8064331a8a3ed76"
+  },
+  "oyun/kit/gorunum.js": {
+   "modul": "tavla",
+   "ozet": "1b5b265c7a841062"
+  },
+  "oyun/kit/donem.js": {
+   "modul": "tavla",
+   "ozet": "64440d0e0eb5d0ef"
+  },
+  "oyun/game/donem.js": {
+   "modul": "tavla-varlik",
+   "ozet": "596b9442dcf37bcf"
+  },
+  "oyun/game/glb/a1.json": {
+   "modul": "tavla-varlik",
+   "ozet": "06d6b09d1f95d165"
+  },
+  "oyun/game/glb/a2.json": {
+   "modul": "tavla-varlik",
+   "ozet": "d1ff57fd99f5b113"
+  },
+  "oyun/game/glb/a3.json": {
+   "modul": "tavla-varlik",
+   "ozet": "ed73c33966a5ba45"
+  },
+  "oyun/game/glb/a4.json": {
+   "modul": "tavla-varlik",
+   "ozet": "8bd87250b547123f"
+  },
+  "oyun/game/glb/a5.json": {
+   "modul": "tavla-varlik",
+   "ozet": "dea0926fd043eac8"
+  },
+  "oyun/game/glb/a6.json": {
+   "modul": "tavla-varlik",
+   "ozet": "0a84f207c044ff9e"
+  },
+  "oyun/game/glb/c1.json": {
+   "modul": "tavla-varlik",
+   "ozet": "20133ed918b8228f"
+  },
+  "oyun/game/glb/s1.json": {
+   "modul": "tavla-varlik",
+   "ozet": "170af9433164608c"
+  },
+  "oyun/game/glb/s2.json": {
+   "modul": "tavla-varlik",
+   "ozet": "5ea91cc70a21367a"
+  },
+  "oyun/game/glb/s3.json": {
+   "modul": "tavla-varlik",
+   "ozet": "b1038e296f1aada5"
+  },
+  "oyun/game/img/av/beyefendi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5caf33f50a612771"
+  },
+  "oyun/game/img/av/kasketli.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "46eefaf2bb756c3f"
+  },
+  "oyun/game/img/av/kizil.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b1afa62b31a01d8a"
+  },
+  "oyun/game/img/av/m/aslan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8feb951cd377b1f9"
+  },
+  "oyun/game/img/av/m/gul.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f7fbf775dd72274f"
+  },
+  "oyun/game/img/av/m/hilal_yildiz.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0ff72b884416ae1b"
+  },
+  "oyun/game/img/av/m/kahve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "99381c3a11352dc7"
+  },
+  "oyun/game/img/av/m/lale.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e4dccd8da6a76b72"
+  },
+  "oyun/game/img/av/m/nar.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "2699bc648ab98e55"
+  },
+  "oyun/game/img/av/m/sultan_tac.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3e305b29103f44a9"
+  },
+  "oyun/game/img/av/m/tavus.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "944788cc263dd42b"
+  },
+  "oyun/game/img/av/nine.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "31fdcd38cfe2329a"
+  },
+  "oyun/game/img/av/ortulu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8f73ecfb42d4a94c"
+  },
+  "oyun/game/img/av/pasa.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "54a7a4eb2e39a3a3"
+  },
+  "oyun/game/img/av/sultan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "223fc010c173b630"
+  },
+  "oyun/game/img/av/usta.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1783f6cf0b2f9238"
+  },
+  "oyun/game/img/av/x/astronot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "786a9a71961c83c4"
+  },
+  "oyun/game/img/av/x/barista.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f57227f9a2a34a21"
+  },
+  "oyun/game/img/av/x/basketbol.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bf10a9dfd7227be1"
+  },
+  "oyun/game/img/av/x/bataklik_ruhu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "82f2090ec83c5ab2"
+  },
+  "oyun/game/img/av/x/bilim.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "546206d67f27c43e"
+  },
+  "oyun/game/img/av/x/boks.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d3b2f326cdbb13e1"
+  },
+  "oyun/game/img/av/x/buyucu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cd243fea22dee693"
+  },
+  "oyun/game/img/av/x/dijital_operator.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8e481c7a84ea0b03"
+  },
+  "oyun/game/img/av/x/dj.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5a2b74beb858bdcb"
+  },
+  "oyun/game/img/av/x/elf.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8d91d85f27bd333e"
+  },
+  "oyun/game/img/av/x/futbolcu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "119f53380a4c8661"
+  },
+  "oyun/game/img/av/x/gelecek_android.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "792e59a1a407e6ad"
+  },
+  "oyun/game/img/av/x/gelecek_holografik_mimar.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3fce72a5c0c1173e"
+  },
+  "oyun/game/img/av/x/gelecek_kuantum_pilotu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0d28d5b00539fa42"
+  },
+  "oyun/game/img/av/x/gelecek_siber_orakul.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "43a003a38814430e"
+  },
+  "oyun/game/img/av/x/gelecek_uzay_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "90585e6b9a98979a"
+  },
+  "oyun/game/img/av/x/holografik_dj.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e5d1f34c2e4a98ac"
+  },
+  "oyun/game/img/av/x/huzunlu_kurt.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c289baef443b8723"
+  },
+  "oyun/game/img/av/x/huzunlu_mucit.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ddea4b2c291bc34f"
+  },
+  "oyun/game/img/av/x/kaykay.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "597b2d301e56b49b"
+  },
+  "oyun/game/img/av/x/kelt_druidi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "31de1141a135d5e7"
+  },
+  "oyun/game/img/av/x/kirik_kalpli_robot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c5381907ca4b3567"
+  },
+  "oyun/game/img/av/x/kizgin_dovuscu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1393a24e30e85f24"
+  },
+  "oyun/game/img/av/x/kizgin_kurbaga_kral.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c6d8e36f60be074a"
+  },
+  "oyun/game/img/av/x/kizgin_punk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a50812b338aed227"
+  },
+  "oyun/game/img/av/x/kizgin_ronin.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4cea5dee8efc353d"
+  },
+  "oyun/game/img/av/x/kizgin_siberpunk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8a7ee3e33e09b008"
+  },
+  "oyun/game/img/av/x/komik_kurbaga.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0b337ca9bc182500"
+  },
+  "oyun/game/img/av/x/komik_lama.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7c442b4c94f44866"
+  },
+  "oyun/game/img/av/x/komik_robot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "fb033a7e03f4851c"
+  },
+  "oyun/game/img/av/x/komik_sef.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "208bce2531e7ee1a"
+  },
+  "oyun/game/img/av/x/komik_soytari.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a44c2a93c9dd3377"
+  },
+  "oyun/game/img/av/x/korsan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9120bf9b9524a8c8"
+  },
+  "oyun/game/img/av/x/kul_hayaleti.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9e3f44b8e2c5e624"
+  },
+  "oyun/game/img/av/x/kul_krali.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "17df2957a2e359c2"
+  },
+  "oyun/game/img/av/x/mezopotamya_basrahibe.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "61caa597961052f0"
+  },
+  "oyun/game/img/av/x/misir_kralicesi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cee46ff299a8b9fd"
+  },
+  "oyun/game/img/av/x/neon_hacker.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a22e07f3fa8bc0e7"
+  },
+  "oyun/game/img/av/x/ortacag_bilge.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0f8009d361bcfa06"
+  },
+  "oyun/game/img/av/x/ortacag_okcu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c1c4ced3efcfea10"
+  },
+  "oyun/game/img/av/x/ortacag_ozan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e27b81ce1ee63012"
+  },
+  "oyun/game/img/av/x/ortacag_savasci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "50341d83d08168e5"
+  },
+  "oyun/game/img/av/x/ortacag_sifaci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "887611c4a5d398c3"
+  },
+  "oyun/game/img/av/x/oyuncu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1393bed8d51aa2d8"
+  },
+  "oyun/game/img/av/x/pilot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "78ac2342e1b04b75"
+  },
+  "oyun/game/img/av/x/porselen_kabus.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7ec69d9283869f23"
+  },
+  "oyun/game/img/av/x/pusula_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "08207f68aad9dd66"
+  },
+  "oyun/game/img/av/x/rapci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "2b4b52a7eef388a5"
+  },
+  "oyun/game/img/av/x/retro_havaci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "547b5694cae77709"
+  },
+  "oyun/game/img/av/x/roma_filozofu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "59e79d1b829da012"
+  },
+  "oyun/game/img/av/x/sanal_evren_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9e735b119ad2bfc6"
+  },
+  "oyun/game/img/av/x/sef.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ea0bbbd6b044e247"
+  },
+  "oyun/game/img/av/x/steampunk_mucit.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cd4d141142f59a66"
+  },
+  "oyun/game/img/av/x/tenis.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1e9e2b4e6d1750f2"
+  },
+  "oyun/game/img/av/x/uzgun_kurbaga_kral.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6380f313cefae937"
+  },
+  "oyun/game/img/av/x/uzgun_punk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "caee9da54e5b0676"
+  },
+  "oyun/game/img/av/x/uzgun_sampiyon.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5150f833d0479e57"
+  },
+  "oyun/game/img/av/x/uzgun_samuray.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "810450bffdb0cafd"
+  },
+  "oyun/game/img/av/x/uzgun_siberpunk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3c8066cc182d7032"
+  },
+  "oyun/game/img/av/x/veba_doktoru.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bd45cb831995c4f0"
+  },
+  "oyun/game/img/av/x/yagmurda_huzunlu_kadin.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "893d6878467b3273"
+  },
+  "oyun/game/img/av/x/yalniz_bilge.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ee7e606d1dfad74f"
+  },
+  "oyun/game/img/av/x/yapay_zeka_robotu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9d0b37ea3431a025"
+  },
+  "oyun/game/img/av/x/yayinci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1286d79276a80a07"
+  },
+  "oyun/game/img/av/x/yunan_hopliti.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9f743c848d5d884c"
+  },
+  "oyun/game/img/av/x/yuzucu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1475ea825ae3aad0"
+  },
+  "oyun/game/img/pul/av/astronot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "73c61a926bb1cb3e"
+  },
+  "oyun/game/img/pul/av/barista.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "47a2a3d3676d72fb"
+  },
+  "oyun/game/img/pul/av/basketbol.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "21c8de7f5a5e58c4"
+  },
+  "oyun/game/img/pul/av/bataklik_ruhu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "830ad9927d268f41"
+  },
+  "oyun/game/img/pul/av/bilim.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0bceb89595019574"
+  },
+  "oyun/game/img/pul/av/boks.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f62dc39357b05fe9"
+  },
+  "oyun/game/img/pul/av/buyucu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "53f4d3560d0f06f6"
+  },
+  "oyun/game/img/pul/av/dijital_operator.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f5c85e7c75f3d2d5"
+  },
+  "oyun/game/img/pul/av/dj.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0b72edf6cdb6e62b"
+  },
+  "oyun/game/img/pul/av/elf.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d527b5aa77d6a5fd"
+  },
+  "oyun/game/img/pul/av/futbolcu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a8681348bded92ed"
+  },
+  "oyun/game/img/pul/av/gelecek_android.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "67fea61bcaeae876"
+  },
+  "oyun/game/img/pul/av/gelecek_holografik_mimar.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bf68222c26783a83"
+  },
+  "oyun/game/img/pul/av/gelecek_kuantum_pilotu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bd59c1ba946b7a24"
+  },
+  "oyun/game/img/pul/av/gelecek_siber_orakul.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bb20310aa74bac40"
+  },
+  "oyun/game/img/pul/av/gelecek_uzay_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4ccd473778d31527"
+  },
+  "oyun/game/img/pul/av/holografik_dj.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f8686b960690b15a"
+  },
+  "oyun/game/img/pul/av/huzunlu_kurt.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "de9c695eb366489a"
+  },
+  "oyun/game/img/pul/av/huzunlu_mucit.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e1b7adaea89c245e"
+  },
+  "oyun/game/img/pul/av/kaykay.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f0e1f397588226d0"
+  },
+  "oyun/game/img/pul/av/kelt_druidi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "39d4ce0668be83f0"
+  },
+  "oyun/game/img/pul/av/kirik_kalpli_robot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "510affdcde9d0202"
+  },
+  "oyun/game/img/pul/av/kizgin_dovuscu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "465b00ed2bbcd742"
+  },
+  "oyun/game/img/pul/av/kizgin_kurbaga_kral.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9db00363e3f6f00d"
+  },
+  "oyun/game/img/pul/av/kizgin_punk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5269067300b27ce7"
+  },
+  "oyun/game/img/pul/av/kizgin_ronin.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1fe99aaa813c47af"
+  },
+  "oyun/game/img/pul/av/kizgin_siberpunk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1c5d7e95417251c3"
+  },
+  "oyun/game/img/pul/av/komik_kurbaga.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "40f62a2d60cb748a"
+  },
+  "oyun/game/img/pul/av/komik_lama.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b4427295958f8aa5"
+  },
+  "oyun/game/img/pul/av/komik_robot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "54cb47ee488b6840"
+  },
+  "oyun/game/img/pul/av/komik_sef.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b8b6ba0ae800b7ef"
+  },
+  "oyun/game/img/pul/av/komik_soytari.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ba6954552c909834"
+  },
+  "oyun/game/img/pul/av/korsan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "790a6ed5c2083801"
+  },
+  "oyun/game/img/pul/av/kul_hayaleti.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "70665f247020a117"
+  },
+  "oyun/game/img/pul/av/kul_krali.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b6cfa6c8cad1be79"
+  },
+  "oyun/game/img/pul/av/mezopotamya_basrahibe.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9325de9efe1a01b9"
+  },
+  "oyun/game/img/pul/av/misir_kralicesi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "de42547035259c53"
+  },
+  "oyun/game/img/pul/av/neon_hacker.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7c40a869c2bc8d71"
+  },
+  "oyun/game/img/pul/av/ortacag_bilge.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0d961dd051115588"
+  },
+  "oyun/game/img/pul/av/ortacag_okcu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "21fc70b9cd6639ce"
+  },
+  "oyun/game/img/pul/av/ortacag_ozan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "86998619a6ee0718"
+  },
+  "oyun/game/img/pul/av/ortacag_savasci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3dce0bc5051b007f"
+  },
+  "oyun/game/img/pul/av/ortacag_sifaci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0e82ba16c877e407"
+  },
+  "oyun/game/img/pul/av/oyuncu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bd77305bc78047b4"
+  },
+  "oyun/game/img/pul/av/pilot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f3737d073f0de75a"
+  },
+  "oyun/game/img/pul/av/porselen_kabus.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5e61ebcab6af8949"
+  },
+  "oyun/game/img/pul/av/pusula_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8ec6b433845552d2"
+  },
+  "oyun/game/img/pul/av/rapci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "29d30fa82332b5ae"
+  },
+  "oyun/game/img/pul/av/retro_havaci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d852aad2dc8f0d54"
+  },
+  "oyun/game/img/pul/av/roma_filozofu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "92e2f0854d83f9a9"
+  },
+  "oyun/game/img/pul/av/sanal_evren_kasifi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "91866d57af4f7aed"
+  },
+  "oyun/game/img/pul/av/sef.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "804112e626f19c1a"
+  },
+  "oyun/game/img/pul/av/steampunk_mucit.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7034abedce0c382c"
+  },
+  "oyun/game/img/pul/av/tenis.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b60f8baad1932dbc"
+  },
+  "oyun/game/img/pul/av/uzgun_kurbaga_kral.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "dc1f67f966927a0a"
+  },
+  "oyun/game/img/pul/av/uzgun_punk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ca436d03817fb297"
+  },
+  "oyun/game/img/pul/av/uzgun_sampiyon.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a2546270866eb4ea"
+  },
+  "oyun/game/img/pul/av/uzgun_samuray.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c840595f91f64cf8"
+  },
+  "oyun/game/img/pul/av/uzgun_siberpunk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "81ffc8f14bf61f01"
+  },
+  "oyun/game/img/pul/av/veba_doktoru.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "249ecdf60ae7d595"
+  },
+  "oyun/game/img/pul/av/yagmurda_huzunlu_kadin.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f5a74c86fe94c026"
+  },
+  "oyun/game/img/pul/av/yalniz_bilge.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3c9f3e09a34c4dc9"
+  },
+  "oyun/game/img/pul/av/yapay_zeka_robotu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f46c320a2509c531"
+  },
+  "oyun/game/img/pul/av/yayinci.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "305f95312086bf1a"
+  },
+  "oyun/game/img/pul/av/yunan_hopliti.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d3805b70cd06ab68"
+  },
+  "oyun/game/img/pul/av/yuzucu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5558c73fc22e4beb"
+  },
+  "oyun/game/img/pul/gece_bahcesi_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c3ace843f7c8df02"
+  },
+  "oyun/game/img/pul/gece_bahcesi_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "223aa184c20b1f02"
+  },
+  "oyun/game/img/pul/kehribar_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4d070e72ee01531b"
+  },
+  "oyun/game/img/pul/kehribar_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c0f1a25fe64914ec"
+  },
+  "oyun/game/img/pul/kiraathane_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "662a6bd7f4a1b17c"
+  },
+  "oyun/game/img/pul/kiraathane_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6c2b7c12f65fe01f"
+  },
+  "oyun/game/img/pul/kristal_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f2aa614916dc97d1"
+  },
+  "oyun/game/img/pul/kristal_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7d4a828a09e9fad5"
+  },
+  "oyun/game/img/pul/mermer_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8b8156c94b1f9e98"
+  },
+  "oyun/game/img/pul/mermer_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "fe03cf57d44df160"
+  },
+  "oyun/game/img/pul/mucevher_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ad40e45a5b8fcfa8"
+  },
+  "oyun/game/img/pul/mucevher_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5cffe182cfcbbb09"
+  },
+  "oyun/game/img/pul/r/ametist_mor_siyah_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c91201ef4263ac8f"
+  },
+  "oyun/game/img/pul/r/bakir_tasi_bakir_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a2a6d9fbf7888538"
+  },
+  "oyun/game/img/pul/r/beyaz_mermer_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f1288367a3263606"
+  },
+  "oyun/game/img/pul/r/bordo_akik_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a606f5506e545bf3"
+  },
+  "oyun/game/img/pul/r/bronz_kahve_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4047d90a2501b5bb"
+  },
+  "oyun/game/img/pul/r/buz_turkuaz_gumus_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a8f1c21587cfc9c2"
+  },
+  "oyun/game/img/pul/r/dumanli_kuvars_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "185881c0a579571a"
+  },
+  "oyun/game/img/pul/r/gece_mavisi_gumus_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3929e1cd534a23cc"
+  },
+  "oyun/game/img/pul/r/gumus_gri_gumus_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4f7fa32a66d578aa"
+  },
+  "oyun/game/img/pul/r/kehribar_bakir_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "451b3e65a1811794"
+  },
+  "oyun/game/img/pul/r/kiremit_kirmizi_bakir_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c07170f5176a5cdc"
+  },
+  "oyun/game/img/pul/r/koyu_erik_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8473811480d5abb0"
+  },
+  "oyun/game/img/pul/r/kum_beji_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "09dc984be30fe254"
+  },
+  "oyun/game/img/pul/r/lapis_lazuli_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0d0672c4216561be"
+  },
+  "oyun/game/img/pul/r/lavanta_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ab2e84f163da8be2"
+  },
+  "oyun/game/img/pul/r/malakit_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d21b02b9b9aafa7e"
+  },
+  "oyun/game/img/pul/r/mercan_pembe_fildisi_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c5ff7128998cf9d7"
+  },
+  "oyun/game/img/pul/r/nane_yesili_gumus_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f5ee352307b85a1b"
+  },
+  "oyun/game/img/pul/r/obsidyen_siyah_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cebc223e11dfb82b"
+  },
+  "oyun/game/img/pul/r/okyanus_turkuaz_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "70f8404e550406e2"
+  },
+  "oyun/game/img/pul/r/pembe_kuvars_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "57e13dc71f5071eb"
+  },
+  "oyun/game/img/pul/r/safir_mavi_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bfb2736f9ce2718f"
+  },
+  "oyun/game/img/pul/r/sedef_beyazi_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7fcd0476699e8951"
+  },
+  "oyun/game/img/pul/r/sitrin_altin_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7b5567f0a16ea94f"
+  },
+  "oyun/game/img/pul/r/siyah_mermer_gumus_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1f6f9dc8d6376dc3"
+  },
+  "oyun/game/img/pul/r/turkuaz_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f52eee490079419a"
+  },
+  "oyun/game/img/pul/r/yakut_kirmizi_altin_sirma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0492ef7e0401b945"
+  },
+  "oyun/game/img/pul/r/yesil_jade_fildisi_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4c9bde8a3a57dee6"
+  },
+  "oyun/game/img/pul/r/yosun_yesili_bronz_cerceve.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c4f2c5950a442306"
+  },
+  "oyun/game/img/pul/r/zumrut_yesili_sade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c333cd088bc616ee"
+  },
+  "oyun/game/img/pul/saray_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6c0616658adaff63"
+  },
+  "oyun/game/img/pul/saray_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "fc5c7b4c062ff0df"
+  },
+  "oyun/game/img/pul/sedef_dark.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ba115ccab34ef7ce"
+  },
+  "oyun/game/img/pul/sedef_light.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8901d1da4ee5a426"
+  },
+  "oyun/game/img/pul/seramik/buz_porselen.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "af1718708cdbb352"
+  },
+  "oyun/game/img/pul/seramik/deniz_camgobegi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4c285f2fb181a4fb"
+  },
+  "oyun/game/img/pul/seramik/erguvan_sedef.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "bf8c1884e43ecb3e"
+  },
+  "oyun/game/img/pul/seramik/gece_mercani.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c2886b5bbfd98d75"
+  },
+  "oyun/game/img/pul/seramik/gunbatimi_kehribar.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "288c420d10a5a1da"
+  },
+  "oyun/game/img/pul/seramik/iznik_fildisi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4baa3fd6dd5820c3"
+  },
+  "oyun/game/img/pul/seramik/mercan_seramik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4ca186155b4be7a6"
+  },
+  "oyun/game/img/pul/seramik/obsidyen_bakir.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0d7b7793f08558c4"
+  },
+  "oyun/game/img/pul/seramik/opal_bahce.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5300aea39c415294"
+  },
+  "oyun/game/img/pul/seramik/safir_lacivert.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0728e7e521c72de1"
+  },
+  "oyun/game/img/pul/seramik/toprak_karisimi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5887d28d11c1d911"
+  },
+  "oyun/game/img/pul/seramik/yesim_sir.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4410fade24f201fe"
+  },
+  "oyun/game/img/tahta/arcade.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ecfed2e789fe8e33"
+  },
+  "oyun/game/img/tahta/arcade_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e92eb7b4fed5c739"
+  },
+  "oyun/game/img/tahta/arktik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "92a38fb3377716b3"
+  },
+  "oyun/game/img/tahta/arktik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "08ef34805453b315"
+  },
+  "oyun/game/img/tahta/artdeco.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7583a76e8405898e"
+  },
+  "oyun/game/img/tahta/artdeco_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "888a1dfb24810b89"
+  },
+  "oyun/game/img/tahta/babur.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "95543f4ad3241f1f"
+  },
+  "oyun/game/img/tahta/babur_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0d3093c9e8cd01a5"
+  },
+  "oyun/game/img/tahta/bahce.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f53b1e9ede4408ea"
+  },
+  "oyun/game/img/tahta/bahce_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "77dea7f8c4b779f7"
+  },
+  "oyun/game/img/tahta/biyolum.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "04a8fb63b954cf09"
+  },
+  "oyun/game/img/tahta/biyolum_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "95c287b864573b49"
+  },
+  "oyun/game/img/tahta/bizans.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6ca55e7f5a7e4ec6"
+  },
+  "oyun/game/img/tahta/bizans_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "64ea6c12cbab4b62"
+  },
+  "oyun/game/img/tahta/bordomavi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5ff4d123bb48cb99"
+  },
+  "oyun/game/img/tahta/bordomavi_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "16f891573ab7fdac"
+  },
+  "oyun/game/img/tahta/buyucu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ff11b19299b5b458"
+  },
+  "oyun/game/img/tahta/buyucu_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8f8090a22b159b42"
+  },
+  "oyun/game/img/tahta/celik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3075cb6f592e4c7e"
+  },
+  "oyun/game/img/tahta/celik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "354b1096e2593cc9"
+  },
+  "oyun/game/img/tahta/col.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "73d03142302d74cd"
+  },
+  "oyun/game/img/tahta/col_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a93a938a713c1048"
+  },
+  "oyun/game/img/tahta/ejderha.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "950ed1f00c6ef562"
+  },
+  "oyun/game/img/tahta/ejderha_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ed9b76aa0968d27c"
+  },
+  "oyun/game/img/tahta/endulus.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4a860794e0dadca7"
+  },
+  "oyun/game/img/tahta/endulus_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "846f71a8fe088253"
+  },
+  "oyun/game/img/tahta/fas.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ad973ba1e14fe7cf"
+  },
+  "oyun/game/img/tahta/fas_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "90d2ae9a869b30e8"
+  },
+  "oyun/game/img/tahta/galaktik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c49aaf72b1fc06d9"
+  },
+  "oyun/game/img/tahta/galaktik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "82b457c81b7ca3fd"
+  },
+  "oyun/game/img/tahta/gotik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e06ac6a2df1c05ca"
+  },
+  "oyun/game/img/tahta/gotik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b86b3e71c2687fee"
+  },
+  "oyun/game/img/tahta/gunbatimi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "041d506116e8e453"
+  },
+  "oyun/game/img/tahta/gunbatimi_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3a647231b339b8e1"
+  },
+  "oyun/game/img/tahta/hanedan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "abf5860b72f7d364"
+  },
+  "oyun/game/img/tahta/hanedan_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "66f2e2ad20c62f47"
+  },
+  "oyun/game/img/tahta/hologram.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cf429f7b69c51c95"
+  },
+  "oyun/game/img/tahta/hologram_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "19dbaf83b707f56d"
+  },
+  "oyun/game/img/tahta/inka.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7543a038a7cd3a5f"
+  },
+  "oyun/game/img/tahta/inka_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e868e2f63615f757"
+  },
+  "oyun/game/img/tahta/iznik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b86735b1e3d7c670"
+  },
+  "oyun/game/img/tahta/iznik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "adc6549723cae091"
+  },
+  "oyun/game/img/tahta/kahraman.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d5f37a2260658c88"
+  },
+  "oyun/game/img/tahta/kahraman_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1cb371980d00bc5a"
+  },
+  "oyun/game/img/tahta/kahvehane.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1a55a1ddd51345f7"
+  },
+  "oyun/game/img/tahta/kahvehane_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "090a98bfa8f3f643"
+  },
+  "oyun/game/img/tahta/kar.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "83de7e671d80e98c"
+  },
+  "oyun/game/img/tahta/kar_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6595250d9cc02c7b"
+  },
+  "oyun/game/img/tahta/kente.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "355bfb26f08b91b5"
+  },
+  "oyun/game/img/tahta/kente_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c09ff25261d8cede"
+  },
+  "oyun/game/img/tahta/kilim.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4cfc84375c4a158d"
+  },
+  "oyun/game/img/tahta/kilim_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cb1a180fe603da0f"
+  },
+  "oyun/game/img/tahta/kiraz.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "10e7a588265107ad"
+  },
+  "oyun/game/img/tahta/kiraz_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a414a795be2c3a9e"
+  },
+  "oyun/game/img/tahta/korsan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a9fa713e17bfdc5b"
+  },
+  "oyun/game/img/tahta/korsan_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "046f39123edc8263"
+  },
+  "oyun/game/img/tahta/kristal.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "32ca75a17e151af9"
+  },
+  "oyun/game/img/tahta/kristal_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5f6544881fe46c2f"
+  },
+  "oyun/game/img/tahta/krom.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9e2a28be14f4b8ad"
+  },
+  "oyun/game/img/tahta/krom_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ef400b90ba61ed77"
+  },
+  "oyun/game/img/tahta/kuantum.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9a22bfae693439c5"
+  },
+  "oyun/game/img/tahta/kuantum_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9f2063c7fac7664a"
+  },
+  "oyun/game/img/tahta/lacivertsari.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c3773903a66221e0"
+  },
+  "oyun/game/img/tahta/lacivertsari_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b00b59bf6575f9b6"
+  },
+  "oyun/game/img/tahta/lale.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3435b0e277970f67"
+  },
+  "oyun/game/img/tahta/lale_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b97ece44a43f7e63"
+  },
+  "oyun/game/img/tahta/mars.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3e14e2268d7b6127"
+  },
+  "oyun/game/img/tahta/mars_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "fce9d6e1feb53594"
+  },
+  "oyun/game/img/tahta/masai.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "2eb1310aa9bd1380"
+  },
+  "oyun/game/img/tahta/masai_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6fbdcfede2646a64"
+  },
+  "oyun/game/img/tahta/maya.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f0f559de2d6038de"
+  },
+  "oyun/game/img/tahta/maya_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "37e0770a441412f8"
+  },
+  "oyun/game/img/tahta/mercan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e23dddb793952f77"
+  },
+  "oyun/game/img/tahta/mercan_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a92f85313170e277"
+  },
+  "oyun/game/img/tahta/misir.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "aeaa5a00b2716ec7"
+  },
+  "oyun/game/img/tahta/misir_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cf30fd1e87bf072f"
+  },
+  "oyun/game/img/tahta/najeon.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "31fde8a249660c6d"
+  },
+  "oyun/game/img/tahta/najeon_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "76a9d32080348574"
+  },
+  "oyun/game/img/tahta/noir.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "203bc0a43c05fb1b"
+  },
+  "oyun/game/img/tahta/noir_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e3f35bf245563fb4"
+  },
+  "oyun/game/img/tahta/orman.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a89b8081423b5434"
+  },
+  "oyun/game/img/tahta/orman_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5ecfea8dab81018d"
+  },
+  "oyun/game/img/tahta/oyma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "dcafa365b6c6efc0"
+  },
+  "oyun/game/img/tahta/oyma_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9ca84c62aacb99da"
+  },
+  "oyun/game/img/tahta/pers.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "33879d8e32a7bf04"
+  },
+  "oyun/game/img/tahta/pers_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "eb9f42706f1250d3"
+  },
+  "oyun/game/img/tahta/polinezya.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9b079c96b3adc771"
+  },
+  "oyun/game/img/tahta/polinezya_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7e48319eec07be74"
+  },
+  "oyun/game/img/tahta/robot.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "691076c8700a2435"
+  },
+  "oyun/game/img/tahta/robot_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0edb2f002f9d49c3"
+  },
+  "oyun/game/img/tahta/rock.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5a6f325a946c4f2d"
+  },
+  "oyun/game/img/tahta/rock_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9f1068b44fdd2330"
+  },
+  "oyun/game/img/tahta/roma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "7b09c6f399bedc8f"
+  },
+  "oyun/game/img/tahta/roma_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "24234cbc80c3133d"
+  },
+  "oyun/game/img/tahta/samuray.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a4d55463f82baeec"
+  },
+  "oyun/game/img/tahta/samuray_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9d746adf9669fb5b"
+  },
+  "oyun/game/img/tahta/sarikirmizi.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e4d04b7f7a069cf4"
+  },
+  "oyun/game/img/tahta/sarikirmizi_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6d984222f994267f"
+  },
+  "oyun/game/img/tahta/selcuklu.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "14846d53a459a9b1"
+  },
+  "oyun/game/img/tahta/selcuklu_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "40cfbd178ad7e498"
+  },
+  "oyun/game/img/tahta/siber.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5f00b7db9c604820"
+  },
+  "oyun/game/img/tahta/siber_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "cd90fc7bb0288524"
+  },
+  "oyun/game/img/tahta/sinema.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e3fcc82fc6bd2dfa"
+  },
+  "oyun/game/img/tahta/sinema_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c179a7e298138b4a"
+  },
+  "oyun/game/img/tahta/siyahaltin.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "15a0bdc89b7f6e4a"
+  },
+  "oyun/game/img/tahta/siyahaltin_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ab4012404260b3af"
+  },
+  "oyun/game/img/tahta/siyahbeyaz.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5b431f39cf254ebb"
+  },
+  "oyun/game/img/tahta/siyahbeyaz_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "22030d7a10b24f31"
+  },
+  "oyun/game/img/tahta/sovalye.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "383d41288bcb283c"
+  },
+  "oyun/game/img/tahta/sovalye_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d24bb61883791580"
+  },
+  "oyun/game/img/tahta/steampunk.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5af1bcc0ddecb8bd"
+  },
+  "oyun/game/img/tahta/steampunk_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "21060b2926470395"
+  },
+  "oyun/game/img/tahta/vahsibati.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8064bce08446419b"
+  },
+  "oyun/game/img/tahta/vahsibati_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "be7fc36a288cc78e"
+  },
+  "oyun/game/img/tahta/venedik.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5fc5ce395e209a3b"
+  },
+  "oyun/game/img/tahta/venedik_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "23f664f1fe486ec6"
+  },
+  "oyun/game/img/tahta/viking.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0ad570af4bcec211"
+  },
+  "oyun/game/img/tahta/viking_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "23dd2f3022d898b1"
+  },
+  "oyun/game/img/tahta/yunan.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "398ee99f65b23b4b"
+  },
+  "oyun/game/img/tahta/yunan_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6ebd217febd5e222"
+  },
+  "oyun/game/img/vitrin/saray.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5bc7874123ecca90"
+  },
+  "oyun/game/img/zar/altin_yakut_1.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "40a4340ca5e3b910"
+  },
+  "oyun/game/img/zar/altin_yakut_2.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "dce0308e595f8d2c"
+  },
+  "oyun/game/img/zar/altin_yakut_3.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d07932d602291070"
+  },
+  "oyun/game/img/zar/altin_yakut_4.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "78c4dd60ce4d3c68"
+  },
+  "oyun/game/img/zar/altin_yakut_5.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1fd2b227ae1dc66b"
+  },
+  "oyun/game/img/zar/altin_yakut_6.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "a0cbebdbdfa2e44c"
+  },
+  "oyun/game/img/zar/altin_yakut_tumble.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "9f16de01a6843bde"
+  },
+  "oyun/game/img/zar/fildisi_altin_1.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "49a4122253927e40"
+  },
+  "oyun/game/img/zar/fildisi_altin_2.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f668ad1dd228371f"
+  },
+  "oyun/game/img/zar/fildisi_altin_3.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "c1d883ce339ebd06"
+  },
+  "oyun/game/img/zar/fildisi_altin_4.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e9a2fd3d144c9fa9"
+  },
+  "oyun/game/img/zar/fildisi_altin_5.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "05945b29dfd5109d"
+  },
+  "oyun/game/img/zar/fildisi_altin_6.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8ae9df059b1978b9"
+  },
+  "oyun/game/img/zar/fildisi_altin_tumble.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "2aaeb05752514cf2"
+  },
+  "oyun/game/img/zar/kristal_1.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "698e2cb35ca9eaef"
+  },
+  "oyun/game/img/zar/kristal_2.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0c8f81236627e157"
+  },
+  "oyun/game/img/zar/kristal_3.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "2e1bb7d571b93049"
+  },
+  "oyun/game/img/zar/kristal_4.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "3ceec0c71a3f5156"
+  },
+  "oyun/game/img/zar/kristal_5.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "30febb235591ad8f"
+  },
+  "oyun/game/img/zar/kristal_6.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "1894f81a2d17f942"
+  },
+  "oyun/game/img/zar/kristal_tumble.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d1f6120ecdb9a7da"
+  },
+  "oyun/game/img/zar/obsidyen_altin_1.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "5e65c8b6d20f7f20"
+  },
+  "oyun/game/img/zar/obsidyen_altin_2.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "db13b1e4bf00bd4e"
+  },
+  "oyun/game/img/zar/obsidyen_altin_3.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "148f77c0cb27c0c5"
+  },
+  "oyun/game/img/zar/obsidyen_altin_4.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4a5430790a404923"
+  },
+  "oyun/game/img/zar/obsidyen_altin_5.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "85d85b6661c5a516"
+  },
+  "oyun/game/img/zar/obsidyen_altin_6.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "ca3a44bfdbc856f0"
+  },
+  "oyun/game/img/zar/obsidyen_altin_tumble.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "8f363b2c3359d6ba"
+  },
+  "oyun/game/img/zar/sedef_1.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "d965d0a17d1e2929"
+  },
+  "oyun/game/img/zar/sedef_2.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "6801551842abdff9"
+  },
+  "oyun/game/img/zar/sedef_3.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4ae9e2db02ca27f4"
+  },
+  "oyun/game/img/zar/sedef_4.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "0c2eeb30e8df3f9d"
+  },
+  "oyun/game/img/zar/sedef_5.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "50a3ca19c9cdef34"
+  },
+  "oyun/game/img/zar/sedef_6.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "599472d84ee6b7f4"
+  },
+  "oyun/game/img/zar/sedef_tumble.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "44ecffb1f354e930"
+  },
+  "oyun/game/vitrin.js": {
+   "modul": "tavla-varlik",
+   "ozet": "0d1d0139cfa15a3e"
+  },
+  "oyun/kit/3b/LICENSE.txt": {
+   "modul": "tavla-varlik",
+   "ozet": "4c40a1ef62450b85"
+  },
+  "oyun/kit/3b/addons/environments/RoomEnvironment.js": {
+   "modul": "tavla-varlik",
+   "ozet": "85869bdd22f7cf0b"
+  },
+  "oyun/kit/3b/addons/libs/meshopt_decoder.module.js": {
+   "modul": "tavla-varlik",
+   "ozet": "01f48524f4bac614"
+  },
+  "oyun/kit/3b/addons/loaders/GLTFLoader.js": {
+   "modul": "tavla-varlik",
+   "ozet": "45139faddd5aaf48"
+  },
+  "oyun/kit/3b/addons/utils/BufferGeometryUtils.js": {
+   "modul": "tavla-varlik",
+   "ozet": "c25b7930e570e9ec"
+  },
+  "oyun/kit/3b/goster.js": {
+   "modul": "tavla-varlik",
+   "ozet": "07e534aa512f37a8"
+  },
+  "oyun/kit/3b/three.module.min.js": {
+   "modul": "tavla-varlik",
+   "ozet": "08fd7545d13d2c7f"
+  },
+  "oyun/game/img/av/t/afrika_bilge.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "80513e57af852cd8"
+  },
+  "oyun/game/img/av/t/afrika_dijital.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "6359a9eb641747fc"
+  },
+  "oyun/game/img/av/t/and_dokumaci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "38a0b1d8a252a240"
+  },
+  "oyun/game/img/av/t/ar_tasarimci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "acd1197027ced5e4"
+  },
+  "oyun/game/img/av/t/bakirci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "555afd626f0c0b84"
+  },
+  "oyun/game/img/av/t/basusta.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "3b5d8fcec87e5bb9"
+  },
+  "oyun/game/img/av/t/camci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "7814b437dc6b8288"
+  },
+  "oyun/game/img/av/t/cayci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "0f8657445b7836f9"
+  },
+  "oyun/game/img/av/t/ciniustasi.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "2a1eb63e4ee7d15d"
+  },
+  "oyun/game/img/av/t/cirak.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "29d73a07777fef55"
+  },
+  "oyun/game/img/av/t/dede.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "99a71d54f93baef2"
+  },
+  "oyun/game/img/av/t/dijital_mimar.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "f7b000837e38ec3e"
+  },
+  "oyun/game/img/av/t/dokumaci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "8c114fef329e4681"
+  },
+  "oyun/game/img/av/t/eko_tasarimci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "4b87bde34fc0f2b9"
+  },
+  "oyun/game/img/av/t/gana_bronz.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "f6436178ca084311"
+  },
+  "oyun/game/img/av/t/hattat.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "9f86598a4c5abf94"
+  },
+  "oyun/game/img/av/t/hind_geometri.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "b1f181eae55d3fb0"
+  },
+  "oyun/game/img/av/t/incidalgici.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "b432b83504114bb9"
+  },
+  "oyun/game/img/av/t/ipekyolu_sanatci.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "fa6efc328a1d097c"
+  },
+  "oyun/game/img/av/t/japon_seramik.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "ed108eb0683f8fab"
+  },
+  "oyun/game/img/av/t/kaplan.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "0c5c5fd8bdfbf000"
+  },
+  "oyun/game/img/av/t/kedi.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "7562a11a7ccac9d2"
+  },
+  "oyun/game/img/av/t/kuantum_bilge.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "b77e4596aec9f212"
+  },
+  "oyun/game/img/av/t/kutup_gezgin.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "5c120b432d918b59"
+  },
+  "oyun/game/img/av/t/kuzey_cam.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "aa8c4538320a8669"
+  },
+  "oyun/game/img/av/t/kuzey_isik.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "5c895007774b501a"
+  },
+  "oyun/game/img/av/t/meksika_muzisyen.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "6e3df00afa631d79"
+  },
+  "oyun/game/img/av/t/mimar.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "1deb788ba0d6d98c"
+  },
+  "oyun/game/img/av/t/muneccim.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "e425dbaa4c79b6c4"
+  },
+  "oyun/game/img/av/t/nakkas.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "bfa5d9cc4cb750a3"
+  },
+  "oyun/game/img/av/t/neon_dj.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "c8d207c20bbbb233"
+  },
+  "oyun/game/img/av/t/nil_mucevher.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "4f73896f6b782c1a"
+  },
+  "oyun/game/img/av/t/okyanusya_cicek.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "84c2b48339702b46"
+  },
+  "oyun/game/img/av/t/pars.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "19f4662c7855068c"
+  },
+  "oyun/game/img/av/t/porselen.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "5036bace2870a4a0"
+  },
+  "oyun/game/img/av/t/porselen_robot.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "75b2beeec0b579df"
+  },
+  "oyun/game/img/av/t/robotik_usta.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "d474b03530856b8f"
+  },
+  "oyun/game/img/av/t/sahaf.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "cf1c37bd102db570"
+  },
+  "oyun/game/img/av/t/sampiyon.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "d9466f6864032527"
+  },
+  "oyun/game/img/av/t/sarraf.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "f3ac1ec93d35feac"
+  },
+  "oyun/game/img/av/t/sedefkar.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "c76b0dc76c98f53d"
+  },
+  "oyun/game/img/av/t/seyyah.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "537f6e953e4a312f"
+  },
+  "oyun/game/img/av/t/simurg.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "27029de8eea1d352"
+  },
+  "oyun/game/img/av/t/sultan.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "1d5eab9705d06386"
+  },
+  "oyun/game/img/av/t/ucgen.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "154cf124fc872d71"
+  },
+  "oyun/game/img/av/t/usta_nisan.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "a40e933a539b0227"
+  },
+  "oyun/game/img/av/t/uzay_gezgin.webp": {
+   "modul": "tintema-avatarlari",
+   "ozet": "26113c3a0f0a4dc7"
+  }
+ },
+ "bekleyen": {},
+ "gonderim": "d453d41"
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Limuzin Tavla</string>
+    <string name="title_activity_main">Limuzin Tavla</string>
+    <string name="package_name">com.alpaybora.limuzin</string>
+    <string name="custom_url_scheme">com.alpaybora.limuzin</string>
+</resources>

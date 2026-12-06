@@ -1,0 +1,673 @@
+/* TERS TAVLA · oyuna özel görünüm. Ortak değişkenler kit/kit.css, parçaların derinliği kit/gorsel25.css içindedir. */
+:root{
+  /* Tahta (varsayılan: gül bahçesi). Çarşıdaki görünümler ve lig teması bu değişkenleri değiştirir. */
+  --frame:#4a2a3e; --frame-hi:#7a5270; --frame-lo:#24121e; --field:#245548; --recess:#1a3d34;
+  --pt-a:#cf7f8e; --pt-a-lo:#7c3a49; --pt-a-hi:#f0bcc5; --pt-b:#dcd0b4; --pt-b-lo:#8f815c; --pt-b-hi:#f8f2e0;
+  --plate-lo:#24121e;                       /* çekirdeğin geçiş sahnesi bu rengi kullanır */
+  --p1:#fbf4e6; --p2:#6d1a36;               /* puan kutularındaki oyuncu renkleri */
+  /* Pullar ve zar (aksesuar seçimi tahtanın üstünde bu değişkenleri ezer) */
+  --c0-face:#fbf4e6; --c0-edge:#b9a57c; --c0-side:#c9b48a; --c0-ink:#4a3a22;
+  --c1-face:#6d1a36; --c1-edge:#d9929f; --c1-side:#35081a; --c1-ink:#f6d9de;
+  --die-hi:#fffdf6; --die-face:#efe3ca; --die-pip:#3a2132; --die-side:#bca97f;
+  --gb-gold:#f2b749;
+  --pc-shade:#000; --pc-sh1:.5; --pc-sh2:.26; --pc-sh3:.16;
+}
+/* Tahta sahneye sığar: genişliği sahnenin enine ve boyuna göre seçilir. */
+#stage{container-type:size;display:grid;place-items:center;overflow:visible}
+.gb{--gbm:22px;position:relative;isolation:isolate;width:min(100cqw,calc((100cqh - var(--gbm)) * 1.351));aspect-ratio:754/558;container-type:size;margin-bottom:var(--gbm)}
+/* Dik tahta: sahne uzunsa aynı tahta köşegeninden çevrilerek kurulur (game.js içinde fit). Ölçüler uzun kenara göredir (cqmax), o yüzden iki yönde aynı kalır. */
+.gb.dik{width:min(100cqw,calc((100cqh - var(--gbm)) * .74));aspect-ratio:558/754}
+/* Yatay telefon (v30, Gulbaha v69): tahtanın altındaki pay 22 → 4 piksel; tahta görseli 754:558 sabit oranlı, esnetilmez */
+@media (orientation:landscape) and (max-height:440px){.gb{--gbm:4px}
+  .hud{gap:6px;margin-bottom:4px}.hud .kum{font-size:0;gap:3px}.hud .kum b{font-size:15px}.hud .pp{gap:4px;font-size:0}.hud .pp b{font-size:15px}}   /* dar yan sütunda kum saati yazısız: simge + sayı */
+.gb.dik .ck,.gb.dik .ghost{width:var(--ckwd,9.32%)}
+#gbDice .die{rotate:var(--r,0deg);transition:rotate .25s ease-out}
+.gb.dik .ck.off{width:2.15%;aspect-ratio:1/3}
+.gb.dik .vname{writing-mode:horizontal-tb;transform:translateY(-50%)}
+.gb.dik #gbTurn,.gb.dik .cbtn.alt{transform:translate(-50%,-50%);animation-name:gbpilld}
+@keyframes gbpilld{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
+.gb svg.plate-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.brd{--pc-face:var(--frame);--pc-side:var(--frame-lo);--pc-edge:var(--frame-hi)}
+.brd>.pc-ov{opacity:.6}
+.f-field{fill:var(--field)} .f-recess{fill:var(--recess)}
+.pt-a{--pc-face:var(--pt-a);--pc-side:var(--pt-a-lo);--pc-edge:var(--pt-a-hi)}
+.pt-b{--pc-face:var(--pt-b);--pc-side:var(--pt-b-lo);--pc-edge:var(--pt-b-hi)}
+.pts .pc-l1{opacity:.55}.pts .pc-l2{opacity:.3}.pts .pc-l3{opacity:.18}
+#gbPieces,#gbGhosts,#gbHits{position:absolute;inset:0}
+#gbPieces,#gbGhosts{pointer-events:none}
+
+/* Pullar */
+.ck{position:absolute;width:var(--ckw,6.9%);aspect-ratio:1;transform:translate(-50%,-50%);
+  transition:left .32s cubic-bezier(.3,.7,.3,1),top .32s cubic-bezier(.3,.7,.3,1);
+  font-family:var(--body);font-weight:700;font-size:12px;font-size:2.3cqmax;font-variant-numeric:tabular-nums}
+.ck svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .16s ease-out}
+.ck .n{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;line-height:1;pointer-events:none}
+.ck.p0,.mck.p0{--pc-face:var(--c0-face);--pc-edge:var(--c0-edge);--pc-side:var(--c0-side);color:var(--c0-ink)}
+.ck.p1,.mck.p1{--pc-face:var(--c1-face);--pc-edge:var(--c1-edge);--pc-side:var(--c1-side);color:var(--c1-ink)}
+.ck.moving{z-index:300 !important}
+.ck.moving svg{transform:translateY(-9%) scale(1.12)}
+.ck.can .pc-face{stroke:var(--gb-gold);stroke-width:6}
+.ck.can .pc-bev{display:none}
+.ck.sel .pc-face{stroke:var(--gb-gold);stroke-width:9}
+.ck.sel .pc-bev{display:none}
+.ck.sel svg{transform:translateY(-7%) scale(1.05)}
+.ck.bad svg{animation:ckbad .3s linear}
+@keyframes ckbad{0%,100%{transform:none}25%{transform:translateX(-7%)}75%{transform:translateX(7%)}}
+.ck.off{width:4.77%;aspect-ratio:3/1;border-radius:.4cqmax}
+.ck.off svg,.ck.off .n{display:none}
+.ck.off.p0{background:var(--c0-face);box-shadow:0 .32cqmax 0 var(--c0-side),0 .55cqmax .7cqmax rgba(0,0,0,.45)}
+.ck.off.p1{background:var(--c1-face);box-shadow:0 .32cqmax 0 var(--c1-side),0 .55cqmax .7cqmax rgba(0,0,0,.5)}
+.ghost{position:absolute;width:var(--ckw,6.9%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:.4cqmax dashed var(--gb-gold);background:rgba(242,183,73,.22)}
+.ghost.iki{border-style:dotted;background:rgba(242,183,73,.1);opacity:.8}
+.hit{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:.6cqmax;-webkit-tap-highlight-color:transparent}
+.hit:focus-visible{outline:2px solid var(--gb-gold);outline-offset:-2px}
+.hit.tray{cursor:default}
+.hit.tray.dest{cursor:pointer;background:rgba(242,183,73,.22);outline:.4cqmax dashed var(--gb-gold);outline-offset:-.4cqmax}
+
+/* Zarlar, sıra bildirimi ve ortadaki düğmeler */
+#gbDice{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;gap:1.2cqmax;pointer-events:none;z-index:500}
+#gbDice.slam{animation:dslam .45s cubic-bezier(.5,0,.8,.4)}
+@keyframes dslam{0%{transform:translate(-50%,-50%) scale(2.6)}70%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(1)}}
+.die{width:6cqmax;height:6cqmax;border-radius:1.1cqmax;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.8cqmax;
+  background:linear-gradient(145deg,var(--die-hi),var(--die-face));box-shadow:0 .6cqmax 0 var(--die-side),0 1.1cqmax 1.4cqmax rgba(0,0,0,.55),inset 0 0 0 .12cqmax rgba(255,255,255,.5)}
+.die i{border-radius:50%;margin:.2cqmax}
+.die i.on{background:var(--die-pip)}
+.die.p1{background:linear-gradient(145deg,#96324f,#6a1833);box-shadow:0 .6cqmax 0 #35081a,0 1.1cqmax 1.4cqmax rgba(0,0,0,.55),inset 0 0 0 .12cqmax rgba(255,255,255,.18)}
+.die.p1 i.on{background:#fbe6ea}
+.die.used{filter:saturate(.5) brightness(.62)}
+#gbTurn{position:absolute;top:50%;transform:translateY(-50%);z-index:500;pointer-events:none;white-space:nowrap;
+  font-weight:700;font-size:clamp(11px,2.9cqmax,22px);line-height:1;color:#2a1a08;background:var(--gb-gold);padding:.55em 1em;border-radius:999px;
+  box-shadow:0 .4cqmax 0 #a87514,0 .9cqmax 1.2cqmax rgba(0,0,0,.45);animation:gbpill .45s cubic-bezier(.3,1.5,.5,1)}
+#gbTurn[hidden]{display:none}
+@keyframes gbpill{from{transform:translateY(-50%) scale(.4);opacity:0}}
+.vname{position:absolute;transform:translateX(-50%);z-index:5;pointer-events:none;writing-mode:vertical-rl;white-space:nowrap;
+  font-family:var(--display);font-weight:700;font-size:clamp(8px,2.3cqmax,19px);line-height:1;letter-spacing:.05em;color:color-mix(in srgb,var(--frame-hi) 45%,#fff);
+  text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.16)}
+.vname.on{color:var(--gb-gold)}
+.cbtn{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:600;border:0;cursor:pointer;white-space:nowrap;font-family:var(--body);
+  font-weight:700;font-size:clamp(12px,3cqmax,24px);line-height:1;color:#2a1a08;background:var(--gb-gold);padding:.6em 1.15em;border-radius:999px;
+  box-shadow:0 .45cqmax 0 #a87514,0 1cqmax 1.3cqmax rgba(0,0,0,.5);animation:gbpop .4s cubic-bezier(.3,1.5,.5,1)}
+.cbtn[hidden]{display:none}
+.cbtn:active{box-shadow:0 .15cqmax 0 #a87514,0 .5cqmax .8cqmax rgba(0,0,0,.5);filter:brightness(.95)}
+@keyframes gbpop{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
+.cbtn.alt{transform:translateY(-50%);font-size:clamp(11px,2.5cqmax,20px);background:#fbf4e6;box-shadow:0 .45cqmax 0 #b9a57c,0 1cqmax 1.3cqmax rgba(0,0,0,.5);animation-name:gbpill}
+#gbBoom{position:absolute;top:50%;width:11cqmax;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;z-index:480;
+  border:1cqmax solid var(--gb-gold);box-shadow:0 0 3cqmax 1cqmax rgba(242,183,73,.55),inset 0 0 2.4cqmax rgba(255,255,255,.7)}
+#gbBoom.go{animation:gbboom .62s ease-out}
+@keyframes gbboom{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}
+.gb.bump{animation:gbbump .36s linear}
+@keyframes gbbump{0%,100%{transform:none}15%{transform:translate(-5px,4px)}35%{transform:translate(4px,-3px)}55%{transform:translate(-3px,2px)}78%{transform:translate(1px,-1px)}}
+.gb.quake{animation:gbquake .55s linear}
+@keyframes gbquake{0%,100%{transform:none}8%{transform:translate(-9px,7px) rotate(-.6deg)}20%{transform:translate(8px,-6px) rotate(.5deg)}34%{transform:translate(-6px,4px) rotate(-.3deg)}50%{transform:translate(4px,-3px) rotate(.2deg)}68%{transform:translate(-2px,2px)}84%{transform:translate(1px,-1px)}}
+
+/* Maç içinde oyun sonu: kazanan, tebrik, sıradaki oyun */
+.gend{position:absolute;inset:0;z-index:800;display:grid;place-items:center;border-radius:1cqmax;background:rgba(18,9,18,.72);overflow:hidden;color:#f4ece4}
+.gend[hidden]{display:none}
+#gbFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gend .card{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.3cqmax;padding:2cqmax}
+.gend.pop .card{animation:gbcard .42s cubic-bezier(.3,1.4,.5,1)}
+@keyframes gbcard{from{transform:scale(.7);opacity:0}}
+.gend p{margin:0}
+.gend .eyebrow{font-size:clamp(10px,2cqmax,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--gb-gold);font-weight:700}
+.gend .big{font-family:var(--display);font-weight:700;font-size:clamp(24px,8cqmax,64px);line-height:1;color:#fbf4e6;text-shadow:0 .4cqmax 0 rgba(0,0,0,.5);text-wrap:balance}
+.gend .sub{font-size:clamp(13px,3cqmax,22px);font-weight:700;color:#f0bcc5}
+.gend .tally{font-size:clamp(12px,2.3cqmax,17px);font-variant-numeric:tabular-nums}
+.gend .btn{margin-top:1cqmax}
+
+/* Çift zar merdiveni (tahtanın altındaki şerit) */
+.extra{min-height:0}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.step{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.step b{display:inline-flex;gap:2px}
+.step b i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.step b i.f{background:var(--gold)}
+.step.now{border-color:var(--gold);color:var(--ink)}
+.step.done{opacity:.55}
+
+/* İfadeler: puan kutusunun altında beliren emoji ve seçim şeridi */
+.chip{position:relative}
+.emo{position:absolute;left:50%;top:100%;z-index:5;pointer-events:none;font-size:38px;line-height:1;opacity:0;transform:translate(-50%,4px) scale(.2);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.emo.go{animation:gbemo 2.6s ease-out}
+@keyframes gbemo{0%{opacity:0;transform:translate(-50%,4px) scale(.2)}10%{opacity:1;transform:translate(-50%,8px) scale(1.25)}18%{transform:translate(-50%,8px) scale(1)}82%{opacity:1;transform:translate(-50%,8px) scale(1)}100%{opacity:0;transform:translate(-50%,0) scale(.9)}}
+.emotray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;max-height:min(30vh,152px);overflow-y:auto}
+.emotray button{font-size:24px;line-height:1;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.inci.big{width:26px;height:26px;margin:0 4px}
+
+/* Avatar, çarşı rafları, küçük resimler */
+.av{width:20px;height:20px;border-radius:50%;flex:none;display:inline-grid;place-items:center;box-shadow:0 0 0 1.5px var(--line);overflow:hidden}
+/* Avatarın üstüne gelince büyümesi (kullanıcı, 22 Kasım 2026). Dokunmatikte dokununca da büyür (:active). */
+.av{transition:transform .18s ease-out}
+.av:hover,.av:focus-visible,.av:active{transform:scale(1.22);position:relative;z-index:4}
+.it .av:hover,.it .av:active{transform:scale(1.3)}
+@media (prefers-reduced-motion:reduce){ .av{transition:none} .av:hover,.av:focus-visible,.av:active{transform:none} }
+.av svg{width:78%;height:78%;display:block}
+.av.big{width:34px;height:34px}
+.chip .nm::before{display:none}
+.chip .sc{white-space:nowrap}
+.chip .sc small{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:2px}
+#chip0 .av{box-shadow:0 0 0 2px var(--p1)} #chip1 .av{box-shadow:0 0 0 2px var(--p2)}
+.it .prev{width:34px;height:30px;flex:none;display:flex;align-items:center;justify-content:center}
+.it .prev b{width:20px;height:20px;border-radius:50%;display:block}
+.it .prev b.dz{width:24px;height:24px;border-radius:6px;position:relative}
+.it .prev b.dz::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:currentColor}
+.stars{letter-spacing:1px;color:var(--gold)}
+.tpic .minid{display:inline-flex;gap:8px}
+.tpic .die{width:44px;height:44px;border-radius:9px;padding:6px;box-shadow:0 4px 0 var(--die-side)}
+.tpic .die.p1{box-shadow:0 4px 0 #35081a}
+.tpic .die i{margin:1.5px}
+.tpic .ladder{margin-top:10px}
+.tpic svg.minick{width:170px;height:auto;overflow:visible}
+
+@media (prefers-reduced-motion:reduce){ .ck,.ck svg{transition:none} }
+
+
+/* ---------- Görünüm: dokular, masa sahnesi, temalı arayüz, hareket ---------- */
+.tex rect,.plate-svg [mask] rect{pointer-events:none}
+/* Dokular yalnız "Usta işi görünüm" açıkken çizilir (body.lux); temel görünüm düz renktir */
+body:not(.lux) .gb .tex,body:not(.lux) .gb .texf{display:none}
+.tx-pat{opacity:var(--pat-f,0)} .tx-patc{opacity:var(--pat-c,0)}
+.tx-felt{opacity:var(--tx-felt,.5)} .tx-felt2{opacity:calc(var(--tx-felt,.5) * .45)}
+.tx-velvet{opacity:var(--tx-velvet,.15)}
+.tx-wood{opacity:var(--tx-wood,.4)} .tx-wood2{opacity:calc(var(--tx-wood,.4) * .55)}
+.tx-pearl{opacity:var(--tx-pearl,0)}
+body.lux .gb{filter:drop-shadow(0 1.6cqmax 2.4cqmax rgba(0,0,0,.55))}
+.luxprev{width:44px;height:30px;border-radius:6px;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.25);
+  background:radial-gradient(60% 70% at 50% 45%,rgba(255,255,255,.18),transparent 70%),linear-gradient(#245548,#245548) center/62% 56% no-repeat,repeating-linear-gradient(90deg,#7a4a28 0 2px,#5f3820 2px 5px,#8a5832 5px 7px)}
+
+/* Masa: oyun ekranı her zaman akşam masası; pencereler (çarşı, profil) telefonun açık ya da koyu temasında kalır */
+body.masa{background:radial-gradient(120% 90% at 50% 38%,var(--m-tbl-a,#3a2a32) 0%,var(--m-tbl-b,#120a0f) 78%) fixed,var(--m-tbl-b,#120a0f)}
+body.masa::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
+  background:repeating-linear-gradient(91deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.06) 2px 5px,rgba(255,255,255,.02) 5px 11px),radial-gradient(70% 55% at 50% 40%,rgba(255,240,215,.22),transparent 70%)}
+body.masa .app{position:relative;--ink:#f4ece2;--muted:rgba(244,236,226,.66);--panel:rgba(255,248,240,.075);--line:rgba(255,240,225,.17);--bg:var(--m-tbl-b,#120a0f);
+  --accent:var(--m-ui-acc,#eba3b1);--on-accent:#1b0f15;--gold:#e8b85a;color:var(--ink)}
+body.masa .app .btn{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.masa .app .btn.pri{background:var(--accent);color:var(--on-accent);border-color:transparent}
+body.masa .chip{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(255,248,240,.11),rgba(255,248,240,.05));box-shadow:0 6px 16px rgba(0,0,0,.25)}
+body.masa .chip.turn{border-bottom-color:var(--accent);box-shadow:0 6px 16px rgba(0,0,0,.25),0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+body.masa .purse{background:linear-gradient(180deg,rgba(255,236,190,.22),rgba(255,236,190,.1));border-color:#c9a24a;color:#f6e7c4}
+body.masa .purse .pl{color:#f5d27a}body.masa .purse .bag{color:#f5d27a}
+body.masa .mark{color:var(--accent)}
+body.masa .adband{background:rgba(0,0,0,.18)}
+body.masa .ladder .step{color:var(--ink)}
+/* Büyük yatık ekranda sağ sütun bir yan pano olur; boş kalan ortasında oyunun amblemi durur */
+@media (min-aspect-ratio:4/3) and (min-width:540px){
+  body.masa .app::before{content:"";grid-column:2;grid-row:1/-1;margin:-8px -10px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,248,240,.07),rgba(0,0,0,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.3)}
+  body.masa .app::after{content:"";grid-column:2;grid-row:6;align-self:center;justify-self:center;width:min(60%,190px);aspect-ratio:1;opacity:.13;pointer-events:none;
+    background:url(../icon.svg) center/contain no-repeat;border-radius:24%;filter:grayscale(.3)}
+}
+@media (min-aspect-ratio:4/3) and (min-width:540px) and (max-height:440px){ body.masa .app::after{display:none} }
+
+/* Pul konunca hafif sekme */
+.ck.land svg{animation:ckland .26s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ckland{0%{transform:translateY(-6%) scale(1.08)}55%{transform:scale(.95,.98)}100%{transform:none}}
+/* Yan yana kapılar parlar */
+.hit.glow{animation:kapi 1.1s ease-out both;background:radial-gradient(60% 45% at 50% 50%,rgba(255,214,120,.55),transparent 70%)}
+@keyframes kapi{0%{opacity:0}20%{opacity:1;box-shadow:inset 0 0 1.4cqmax rgba(255,214,120,.7)}100%{opacity:0;box-shadow:inset 0 0 0 rgba(255,214,120,0)}}
+/* Zar yuvarlanır: atan oyuncunun tarafından gelir, döner */
+#gbDice.tumble .die{animation:dtumble .14s linear infinite}
+#gbDice.tumble .die:nth-child(2){animation-duration:.17s;animation-direction:reverse}
+#gbDice.tumble.from0{animation:dfrom0 .45s cubic-bezier(.2,.8,.3,1)}
+#gbDice.tumble.from1{animation:dfrom1 .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes dtumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.88)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes dfrom0{from{transform:translate(-50%,-50%) translate(9cqmax,12cqmax) scale(1.2)}}
+@keyframes dfrom1{from{transform:translate(-50%,-50%) translate(9cqmax,-12cqmax) scale(1.2)}}
+/* Mars ve kapılı mars mührü */
+.gend .stamp{margin:.4cqmax 0 .8cqmax;font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:clamp(14px,4.2cqmax,34px);color:#ffd27a;
+  border:.45cqmax solid currentColor;border-radius:.8cqmax;padding:.25em .6em;transform:rotate(-7deg);text-shadow:0 .3cqmax 0 rgba(0,0,0,.4);box-shadow:0 0 2.4cqmax rgba(255,200,90,.35)}
+.gend[data-kind="mars"] .stamp{color:#ffb4c2;box-shadow:0 0 2.4cqmax rgba(255,150,170,.35)}
+.gend.pop .stamp{animation:stamp .55s .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-18deg) scale(3)}70%{opacity:1;transform:rotate(-5deg) scale(.92)}100%{transform:rotate(-7deg) scale(1)}}
+.gend[data-kind="kapili"]{background:radial-gradient(80% 70% at 50% 45%,rgba(90,52,10,.78),rgba(18,9,18,.82))}
+/* Açılış ekranı */
+#gbSplash{position:fixed;inset:0;z-index:9000;overflow:hidden;color:#f6ebe2;pointer-events:auto;transition:opacity .6s ease;
+  background:radial-gradient(90% 70% at 50% 36%,#5a2f48 0%,#2e1526 48%,#0f070d 100%)}
+#gbSplash .sk{position:absolute;inset:0}
+#gbSplash .yz{position:absolute;left:0;right:0;bottom:max(7%,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:6px;pointer-events:none}
+#gbSplash b{font-family:var(--display);font-weight:700;font-size:clamp(30px,8.4vw,60px);letter-spacing:.14em;padding-left:.14em;
+  background:linear-gradient(100deg,#b9801e 0%,#ffe08a 30%,#fff3c4 50%,#e0a935 70%,#a46f17 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:translateY(10px) scale(.96);filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));animation:splashyz .9s .95s cubic-bezier(.2,.8,.2,1) forwards,splashparla 2.2s 1.3s ease-in-out}
+#gbSplash small{font-size:clamp(11px,3vw,14px);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:splashalt .8s 1.5s ease forwards}
+#gbSplash.sabit .sk{display:grid;place-content:center}
+#gbSplash.sabit .sk img{width:min(46vw,46vh,240px);aspect-ratio:1;border-radius:22%;animation:splashin .8s cubic-bezier(.2,1.4,.4,1)}
+#gbSplash.sabit b,#gbSplash.sabit small{animation-delay:.1s,.2s}
+#gbSplash.out{opacity:0}
+@keyframes splashyz{to{opacity:1;transform:none}}
+@keyframes splashalt{to{opacity:.72}}
+@keyframes splashparla{from{background-position:100% 0}to{background-position:-60% 0}}
+@media (orientation:landscape) and (max-height:480px){#gbSplash .yz{bottom:max(4%,env(safe-area-inset-bottom))}#gbSplash b{font-size:clamp(22px,7vh,40px)}}
+@keyframes splashin{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .ck.land svg,#gbDice.tumble .die,#gbDice.tumble,.gend.pop .stamp,.hit.glow{animation:none} }
+
+/* ---------- Vitrin: önizlemeler, bayraklar, kristal zar ---------- */
+.it .swb{width:44px;height:30px;border-radius:5px;padding:0;background:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.it .swb svg{display:block;width:100%;height:100%}
+.it .flagprev{width:36px;height:24px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.2)}
+.it .flagprev svg{width:100%;height:100%;display:block}
+.gb.zar-kristal .die.p0{box-shadow:0 .6cqmax 0 var(--die-side),0 1.1cqmax 1.6cqmax rgba(80,140,200,.55),inset 0 0 0 .14cqmax rgba(255,255,255,.9),inset .6cqmax .6cqmax 1.2cqmax rgba(255,255,255,.7);backdrop-filter:blur(2px)}
+
+/* ---------- Lüks salonlar: canlı katman ---------- */
+#gbAmb{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:1cqmax;z-index:1}
+#gbAmb i{position:absolute;display:block}
+/* Saray: iki mum ışığı titrer, çerçevede altın parıltı süzülür */
+#gbAmb .mum{width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,196,110,.32),rgba(255,160,60,.08) 45%,transparent 70%);mix-blend-mode:screen;animation:mum 2.6s ease-in-out infinite alternate}
+#gbAmb .m1{left:-28%;top:-30%}#gbAmb .m2{right:-30%;bottom:-34%;animation-duration:3.3s;animation-delay:-1.2s}
+@keyframes mum{0%{opacity:.75;transform:scale(1)}30%{opacity:1;transform:scale(1.04)}55%{opacity:.82}80%{opacity:.96;transform:scale(.98)}100%{opacity:.86;transform:scale(1.02)}}
+#gbAmb .parilti{inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,234,170,.38) 48%,rgba(255,255,255,.55) 50%,rgba(255,234,170,.38) 52%,transparent 60%) no-repeat;background-size:250% 100%;animation:parilti 7s ease-in-out infinite;mix-blend-mode:overlay}
+@keyframes parilti{0%,55%{background-position:140% 0}100%{background-position:-60% 0}}
+/* Gece bahçesi: ay ışığı, süzülen gül yaprakları, ateş böcekleri */
+#gbAmb .ay{right:-12%;top:-18%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,238,255,.22),transparent 65%);animation:mum 6s ease-in-out infinite alternate}
+#gbAmb .yprk{top:-6%;width:2.2cqmax;height:1.5cqmax;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#ffb8c6,#d9405e);opacity:.85;box-shadow:0 .3cqmax .5cqmax rgba(0,0,0,.25);animation:yprk 14s linear infinite}
+@keyframes yprk{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}50%{transform:translate(6cqmax,55cqmax) rotate(calc(var(--r) * .5))}92%{opacity:.8}100%{transform:translate(-3cqmax,112cqmax) rotate(var(--r));opacity:0}}
+#gbAmb .bcek{width:.7cqmax;aspect-ratio:1;border-radius:50%;background:#fff6b0;box-shadow:0 0 1.2cqmax .4cqmax rgba(255,236,120,.75);animation:bcek 6s ease-in-out infinite}
+@keyframes bcek{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:1}50%{opacity:.35;transform:translate(2cqmax,-1.6cqmax)}75%{opacity:1;transform:translate(-1.4cqmax,-3cqmax)}}
+/* Mermer: ışık süzmesi */
+#gbAmb .isik{inset:-20%;background:linear-gradient(120deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%) no-repeat;background-size:220% 100%;animation:parilti 9s ease-in-out infinite}
+/* Anlık efektler */
+#gbAmb .fx{width:7cqmax;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+#gbAmb .halka{border:.4cqmax solid #e8c66a;box-shadow:0 0 1.4cqmax rgba(232,198,106,.7);animation:halka .9s ease-out forwards}
+@keyframes halka{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+#gbAmb .gul{background:radial-gradient(circle,#ffd0da 0 18%,#e25a78 19% 40%,#a8183c 41% 55%,transparent 56%);animation:gul 1.4s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 .3cqmax .4cqmax rgba(0,0,0,.4))}
+@keyframes gul{0%{transform:translate(-50%,-50%) scale(0) rotate(-90deg);opacity:0}35%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1) rotate(20deg)}}
+#gbAmb .kivilcim{background:radial-gradient(circle,#fff7d6 0 8%,rgba(255,214,110,.9) 9% 22%,rgba(255,190,60,.25) 23% 45%,transparent 60%);animation:halka 1s ease-out forwards}
+/* Hareketli tahtalar (kullanıcı, 22 Kasım 2026): tahtanın kendi canlı katmanı. Hepsi kodla çizilir, görsel dosyası yok. */
+#gbAmb .zerre{width:.8cqmax;aspect-ratio:1;border-radius:50%;background:rgba(190,255,240,.9);box-shadow:0 0 1.4cqmax .35cqmax rgba(120,240,215,.6);animation:zerre 10s ease-in-out infinite}
+@keyframes zerre{0%,100%{opacity:0;transform:translate(0,0)}20%{opacity:.9}50%{opacity:.5;transform:translate(1.6cqmax,-4cqmax)}80%{opacity:.85;transform:translate(-1.2cqmax,-8cqmax)}}
+#gbAmb .yldz{width:.6cqmax;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 .9cqmax .25cqmax rgba(255,255,255,.75);animation:yldz 3.4s ease-in-out infinite}
+@keyframes yldz{0%,100%{opacity:.1;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+#gbAmb .tarama{inset:-10%;background:linear-gradient(100deg,transparent 44%,rgba(150,230,255,.16) 49%,rgba(220,250,255,.3) 50%,rgba(150,230,255,.16) 51%,transparent 56%) no-repeat;background-size:240% 100%;animation:parilti 7s linear infinite}
+/* Tahtanın amblemi zaman zaman parlar (kullanıcı, 22 Kasım 2026: "tavlaların sembollerini de zaman zaman animatif yap") */
+#gbAmb .amblemBar{mix-blend-mode:screen;opacity:.85;background:linear-gradient(to bottom,transparent 34%,rgba(255,236,170,.36) 44%,rgba(255,250,222,.7) 50%,rgba(255,236,170,.36) 56%,transparent 66%) no-repeat;background-size:100% 300%;animation:amblemBar 2.4s ease-in-out forwards}
+.gb.dik #gbAmb .amblemBar{background-image:linear-gradient(to right,transparent 34%,rgba(255,236,170,.36) 44%,rgba(255,250,222,.7) 50%,rgba(255,236,170,.36) 56%,transparent 66%);background-size:300% 100%}
+@keyframes amblemBar{0%{background-position:0 -120%}100%{background-position:0 220%}}
+.gb.dik #gbAmb .amblemBar{animation-name:amblemBarDik}
+@keyframes amblemBarDik{0%{background-position:-120% 0}100%{background-position:220% 0}}
+#gbAmb .amblemHalka{width:13cqmax;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.4);border:.45cqmax solid rgba(255,226,150,.75);box-shadow:0 0 1.6cqmax rgba(255,214,120,.5),inset 0 0 1.2cqmax rgba(255,214,120,.35);opacity:0;animation:amblemHalka 2.2s ease-out .35s forwards}
+@keyframes amblemHalka{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:.95;transform:translate(-50%,-50%) scale(.95)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.75)}}
+@media (prefers-reduced-motion:reduce){ #gbAmb .amblemBar,#gbAmb .amblemHalka{display:none} }
+#gbAmb .kvlc{bottom:-4%;width:.7cqmax;aspect-ratio:1;border-radius:50%;background:#ffd38a;box-shadow:0 0 1.2cqmax .3cqmax rgba(255,150,40,.7);animation:kvlc 7s linear infinite}
+@keyframes kvlc{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:.95}60%{transform:translate(2.5cqmax,-45cqmax) scale(1)}100%{opacity:0;transform:translate(-1.5cqmax,-95cqmax) scale(.5)}}
+#gbAmb .kartn{top:-4%;width:1cqmax;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 .8cqmax rgba(255,255,255,.5);animation:kartn 11s linear infinite}
+@keyframes kartn{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:.25;transform:translate(var(--sx),108cqmax)}}
+@media (prefers-reduced-motion:reduce){ #gbAmb .zerre,#gbAmb .yldz,#gbAmb .kvlc,#gbAmb .kartn,#gbAmb .tarama{display:none} }
+@media (prefers-reduced-motion:reduce){ #gbAmb i{animation:none!important} #gbAmb .yprk,#gbAmb .bcek{display:none} }
+/* ---------- Tam ekran: sayfa içi katman (kullanıcı, 22 Kasım 2026: düğme tahtanın altında, telefonda da çalışsın) ----------
+   Üst şerit ve reklam kuşağı gizlenir, sütun genişliği serbest kalır; tahta boşalan yeri alır. Çıkış düğmesi durum satırındadır. */
+body.tamekran .adband,body.tamekran .top .mark{display:none}   /* tam ekranda üst şerit ortak çekirdekte gizlenir (kit/kit.css, Gulbaha ile aynı, 30 Kasım 2026) */
+body.tamekran .app{max-width:none;gap:6px;padding:calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))}
+body.tamekran .chip{padding:2px 8px 3px}
+.fullb{order:-1}
+/* Puan kutuları: dokunulmayan bilgi alanı, ince dursun (kullanıcı, 22 Kasım 2026: "Sen ve Yapay zeka yazan yerler etkileşimli değil, inceltip küçültebilirsin") */
+/* Puan kutuları içeriği kadar dar durur; aradaki yazı (lig adı) ortada kalır (kullanıcı, 22 Kasım 2026: "barları eninde kısalt") */
+.scores{grid-template-columns:auto 1fr auto;justify-content:space-between}
+#chip0{justify-self:start}#chip1{justify-self:end}
+.chip{max-width:min(44vw,260px)}
+.chip{padding:2px 9px 3px;border-bottom-width:2px}
+.chip .nm{font-size:12.5px;gap:5px}
+.chip .nm::before{width:8px;height:8px}
+.chip .sc{font-size:17px}
+.chip .sc small{font-size:10.5px}
+.chip .av{width:20px;height:20px}
+/* Sırası gelen oyuncunun avatarı yanıp söner ve hafifçe döner (kullanıcı, 22 Kasım 2026: "sıra kimdeyse onun avatarı yansın sönsün, dönsün") */
+.chip.turn .av{animation:sira 2.6s ease-in-out infinite}
+.chip.turn .av:hover,.chip.turn .av:active,.chip.turn .av:focus-visible{animation:none}
+@keyframes sira{
+  0%,100%{transform:scale(1) rotate(0);filter:none}
+  22%{transform:scale(1.1) rotate(-6deg);filter:drop-shadow(0 0 4px rgba(242,183,73,.9)) brightness(1.1)}
+  50%{transform:scale(1.03) rotate(0);filter:drop-shadow(0 0 1px rgba(242,183,73,.35))}
+  78%{transform:scale(1.1) rotate(6deg);filter:drop-shadow(0 0 4px rgba(242,183,73,.9)) brightness(1.1)}
+}
+@media (prefers-reduced-motion:reduce){ .chip.turn .av{animation:none} }
+.mid{font-size:12.5px}
+@media (min-aspect-ratio:4/3) and (min-width:540px){ .chip{padding:2px 8px 3px;max-width:none} .chip .sc{font-size:15px} .scores{grid-template-columns:1fr 1fr} #chip0,#chip1{justify-self:stretch} }   /* yatık yerleşimde kutular sağdaki dar sütunu paylaşır */
+
+/* Günün tahtası kartı ve "Hareketli" rozeti */
+.vitrin.gunk{box-shadow:0 0 0 2px var(--gb-gold,#e8c66a) inset}
+.vitrin .zhar.vhar{left:auto;right:6px;top:6px;bottom:auto;font-size:9px;padding:3px 6px}
+
+
+/* ---------- 3B koleksiyon: gerçek görselli pul ve zar ---------- */
+.ck .pimg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:transform .16s ease-out}
+.gb.pimg0 .ck.p0 .n,.gb.pimg1 .ck.p1 .n{left:50%;right:auto;transform:translate(-50%,-50%);min-width:1.9em;padding:.12em .3em;border-radius:999px;background:rgba(12,10,8,.72);color:#fff;box-shadow:0 0 0 .1em rgba(255,255,255,.35)}
+.gb.pimg0 .ck.p0 .n:empty,.gb.pimg1 .ck.p1 .n:empty{display:none}
+.die.dimg{background:center/contain no-repeat;box-shadow:none;padding:0;border-radius:0;filter:drop-shadow(0 .5cqmax .6cqmax rgba(0,0,0,.5))}
+.die.dimg.used{filter:drop-shadow(0 .5cqmax .6cqmax rgba(0,0,0,.5)) saturate(.45) brightness(.6)}
+.tpic .die.dimg,.minid .die.dimg{box-shadow:none;padding:0}
+.prev .pim{width:28px;height:28px;display:inline-block;background:center/contain no-repeat}
+.prev .pim+.pim{margin-left:-8px}
+.prev .zim{width:30px;height:30px;display:inline-block;background:center/contain no-repeat}
+.ck.moving .pimg{transform:translateY(-9%) scale(1.12)}
+.ck.sel .pimg{transform:translateY(-7%) scale(1.05)}
+.ck.bad .pimg{animation:ckbad .3s linear}
+.ck.off .pimg{display:none}
+.ck.land .pimg{animation:ckland .26s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){ .ck.land .pimg{animation:none} }
+.gb.pimg0 .ck.p0.can::before,.gb.pimg1 .ck.p1.can::before,.gb.pimg0 .ck.p0.sel::before,.gb.pimg1 .ck.p1.sel::before{content:"";position:absolute;left:6%;top:2%;width:88%;height:88%;border-radius:50%;box-shadow:0 0 0 .35cqmax var(--gb-gold),0 0 1.2cqmax var(--gb-gold);pointer-events:none;z-index:1}
+.gb.pimg0 .ck.p0.sel::before,.gb.pimg1 .ck.p1.sel::before{box-shadow:0 0 0 .5cqmax var(--gb-gold),0 0 1.6cqmax var(--gb-gold)}
+.gb.pimg0 .ck.p0 .n,.gb.pimg1 .ck.p1 .n{z-index:2}
+
+/* ---------- Çarşı vitrini, hediye seçimi, teklif ---------- */
+.vitrin{position:relative;min-height:150px;border-radius:14px;background:#1a1410 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px;margin-bottom:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.vitrin::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(10,6,4,.92))}
+.vitrin>*{position:relative}
+.vitrin .vt{display:flex;flex-direction:column;color:#fff;min-width:0}.vitrin .vt b{font-size:16px;color:#f5d27a}.vitrin .vt small{font-size:12.5px;color:#fff;text-shadow:0 1px 3px #000}.vitrin .vt b{text-shadow:0 1px 3px #000}
+.vitrin .btn{flex:none}
+.gifttag{display:inline-block;background:linear-gradient(135deg,#e2556f,#8e1838);color:#fff!important;border-radius:999px;padding:3px 10px;font-weight:800;letter-spacing:.04em}
+.giftpick .it{border:1.5px solid rgba(201,162,74,.6)}
+.offer{margin:12px 0 4px;padding:10px;border-radius:12px;border:1.5px solid #c9a24a;background:linear-gradient(180deg,rgba(246,227,180,.35),rgba(246,227,180,.12))}
+.offer .it{display:flex;align-items:center;gap:10px}.offer .tx{display:flex;flex-direction:column;min-width:0}.offer .tx small{opacity:.85}
+.offer .ob{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.prev.ovit{width:64px;height:44px;border-radius:8px;background:center/cover no-repeat;flex:none}
+.inci.big{width:30px;height:30px}
+/* Avatarlar: puan kutusunda daha büyük; portreler altın halkalı */
+.av{width:26px;height:26px}
+.av.big{width:44px;height:44px}
+.av.avimg{background:center/cover no-repeat;box-shadow:0 0 0 1.5px #c9a24a,0 1px 4px rgba(0,0,0,.35)}
+#chip0 .av.avimg{box-shadow:0 0 0 2px #e0b54c,0 0 0 3.5px var(--p1)} #chip1 .av.avimg{box-shadow:0 0 0 2px #e0b54c,0 0 0 3.5px var(--p2)}
+.prev .av.big+.av.big{margin-left:-12px}
+.prev.avs{display:inline-flex;flex:none}.prev.avs .av.big{width:32px;height:32px}.prev.avs .av.big+.av.big{margin-left:-14px}
+.shop .btn.sm.play{border-radius:50%}
+.it .prev.avs{width:66px;justify-content:flex-start}.it .prev.tasprev,.it .prev:has(.pim+.pim){width:auto;min-width:34px}
+/* Görselli tahta (İznik Sarayı): haneler görselin içinde; toplama yeri dar olduğu için toplanan pullar ince */
+.gb.imgb .ck.off{width:1.9%;aspect-ratio:1.7/1}
+.gb.imgb.dik .ck.off{width:1.6%;aspect-ratio:1/1.7}
+.sw.swimg{background:center/cover no-repeat}
+.gb.imgb .vname{background:rgba(20,8,8,.62);border-radius:999px;padding:.2cqmax .8cqmax;color:#f5d27a}
+
+/* ---------- VIP (kit/vip.js): üyenin avatarına altın çerçeve, VIP masasında altın vurgu ---------- */
+.av.vipf{box-shadow:0 0 0 2px #e8bd55,0 0 0 3.5px #5a3f12,0 0 8px rgba(240,200,96,.55)!important;position:relative;overflow:visible}
+
+#chip0 .nm{position:relative}
+body.vipmasa .chip{border-bottom-color:#c9982f}
+body.vipmasa #chip0{background:linear-gradient(180deg,rgba(240,200,96,.12),transparent),var(--panel)}
+
+/* Karışık paketler: önizleme ve açılır içindekiler */
+.it.karma{flex-wrap:wrap}
+.prev.karmaprev{display:flex;align-items:center;gap:8px;flex:0 0 100%;width:auto;justify-content:flex-start;margin-bottom:4px}
+.prev.karmaprev>.sw{width:52px;height:36px;flex:none}
+.it.karma>.tx{flex:1 1 140px;min-width:0}
+.prev.karmaprev .prev{margin:0}
+.prev.karmaprev .av.big{width:26px;height:26px}
+details.icind{flex-basis:100%;margin-top:6px}
+details.icind summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--muted);padding:4px 0}
+details.icind .shop{margin-top:6px}
+
+/* Görselli tahtalar: yana kaydırılan vitrin şeridi */
+.vscroll{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.vscroll .vitrin{flex:0 0 82%;min-height:140px;margin:0;scroll-snap-align:start}
+.vscroll .vitrin .vt{flex:1}
+.note.vsay{margin:0 0 4px}
+.vscroll .vitrin{flex-wrap:wrap;align-content:flex-end}
+.vscroll .vitrin .vt{flex:1 1 100%}
+.vscroll .vitrin .vt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Süreli hediye paketi kartı */
+.pdkart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;margin:2px 0 10px;border-radius:14px;background:linear-gradient(135deg,rgba(214,64,90,.14),rgba(232,184,60,.16));border:1.5px solid rgba(214,64,90,.45)}
+.pdkart b{flex:1 1 100%;font-size:15px}
+.pdkart small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.35}
+.pdkart .frb{margin-inline-start:auto}
+
+/* ---------- Kendi tahtan: tasarım ekranı ---------- */
+.ozkart{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:linear-gradient(135deg,rgba(227,196,126,.14),rgba(0,0,0,.08));border:1px solid rgba(227,196,126,.35)}
+.ozkart .tx{flex:1;min-width:0;display:flex;flex-direction:column}.ozkart .tx small{font-size:12.5px;opacity:.85}
+.ozmini{flex:none;width:96px;display:block}.ozmini svg{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ozprev{margin:4px 0 12px}.ozprev svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ozsec{margin:0 0 12px}.ozsec>span{display:block;font-weight:600;margin-bottom:6px}.ozsec>span small{font-weight:400;opacity:.75;margin-left:4px}
+.ozrow{display:flex;flex-wrap:wrap;gap:7px}
+.ozc{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;overflow:hidden;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.3)}
+.ozc svg{width:100%;height:100%;display:block}
+.ozc.on{outline:3px solid var(--accent,#e3c47e);outline-offset:2px;border-color:#fff}
+.ozin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#222)}
+.ozhak{margin:0 0 8px;font-size:14px}
+.ozlist{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.ozt{flex:none;width:72px;height:50px;padding:0;border-radius:8px;border:2px solid transparent;background:none;cursor:pointer;overflow:hidden}
+.ozt svg{width:100%;height:100%;display:block}
+.ozt.on{border-color:var(--accent,#e3c47e)}
+.ozyeni{font-weight:700;font-size:13px;color:var(--ink,#222);border:2px dashed var(--line,#bbb);background:var(--panel,transparent)}
+.ozbuy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.ozbuy .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px}
+.ozen{font-size:11px;font-weight:600;opacity:.9}
+.ozdaha{margin-top:10px}.ozdaha summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.foot .ozbuy{flex:1 1 100%;margin:0}
+.foot .ozbuy .btn{min-height:42px;padding:6px 8px}
+
+/* Kalan zar rakibe geçince: tahtanın üstünde açık yazı */
+.passban{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:620;pointer-events:none;max-width:88%;text-align:center;
+  padding:.55em 1.1em;border-radius:999px;background:rgba(18,14,10,.88);color:#fff;font-weight:700;font-size:clamp(13px,3.6cqmin,19px);line-height:1.25;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);border:1.5px solid var(--ui-acc,#e3c47e)}
+.passban.go{animation:passIn .35s ease-out}
+@keyframes passIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.passban.go{animation:none}}
+.shop.grid .sw.swb{width:72px;height:50px}
+.shop.grid .av.big{width:56px;height:56px}
+.shop.grid .prev{transform:scale(1.15)}
+.yprev{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#7fd1ff,#1c5fa8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.yprev.tam{background:radial-gradient(circle at 35% 30%,#ffe08a,#b8791c)}
+.warnbox{border-left:3px solid var(--ui-acc,#e3c47e);padding-left:8px}
+/* Çok paketli raflar yana kayar (avatar paketleri 14 tane) */
+.shop.pscroll{display:flex;flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.shop.pscroll>.it{flex:0 0 82%;max-width:330px;scroll-snap-align:start}
+.kayd{font-weight:400;opacity:.7;font-size:12px;margin-left:4px}
+/* Masa zemini: tahtanın dışında görülen zemin (seçilen ZEM öğesi --zem-bg ile gelir) */
+body.zem{background:var(--zem-bg) fixed,var(--m-tbl-b,#120a0f)}
+.zprev{width:56px;height:40px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.2)}
+/* Pul ve tahta zıtlığı: renkleri birbirine yakınsa pula zıt renkte kenar halkası (game.js kontrast) */
+.gb.ring0 .ck.p0:not(.off)>svg,.gb.ring0 .ck.p0:not(.off)>.pimg{filter:drop-shadow(0 0 .14cqmax var(--ring0)) drop-shadow(0 0 .14cqmax var(--ring0)) drop-shadow(0 .18cqmax .2cqmax rgba(0,0,0,.35))}
+.gb.ring1 .ck.p1:not(.off)>svg,.gb.ring1 .ck.p1:not(.off)>.pimg{filter:drop-shadow(0 0 .14cqmax var(--ring1)) drop-shadow(0 0 .14cqmax var(--ring1)) drop-shadow(0 .18cqmax .2cqmax rgba(0,0,0,.35))}
+.gb.ringx0 .ck.p0:not(.off)>svg,.gb.ringx0 .ck.p0:not(.off)>.pimg{filter:drop-shadow(0 0 .2cqmax var(--ring0)) drop-shadow(0 0 .2cqmax var(--ring0)) drop-shadow(0 0 .12cqmax var(--ring0)) drop-shadow(0 .18cqmax .2cqmax rgba(0,0,0,.35))}
+.gb.ringx1 .ck.p1:not(.off)>svg,.gb.ringx1 .ck.p1:not(.off)>.pimg{filter:drop-shadow(0 0 .2cqmax var(--ring1)) drop-shadow(0 0 .2cqmax var(--ring1)) drop-shadow(0 0 .12cqmax var(--ring1)) drop-shadow(0 .18cqmax .2cqmax rgba(0,0,0,.35))}
+/* Anlatıcı düğmesi: durum satırının sağında hoparlör; kapalıyken çizgili ve soluk */
+.voxb{flex:none;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:flex;align-items:center;gap:4px;padding:0 10px 0 7px;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
+.voxb svg{width:18px;height:18px;flex:none}
+.voxb.off span{text-decoration:line-through;text-decoration-thickness:1px}
+.zpk .zprev{width:30px;height:30px;margin-left:-6px;border-radius:7px}.zpk .zprev:first-child{margin-left:0}
+.voxb.off{color:var(--muted);opacity:.75}
+.voxb:active{transform:scale(.94)}
+/* Dar ekranda durum yazısına yer kalsın: önce tam ekran düğmesi, sonra anlatıcı yalnız simgeye iner */
+@media (max-width:620px){ .fullb span{display:none} .fullb{padding:0 9px} }
+@media (max-width:400px){ .voxb span{display:none} .voxb{padding:0 9px} }
+@media (min-aspect-ratio:4/3) and (min-width:540px){ .fullb span{display:none} .fullb{padding:0 9px} }
+@media (min-aspect-ratio:4/3) and (min-width:540px) and (max-width:1100px){ .voxb span{display:none} .voxb{padding:0 9px} }
+/* Hareketli zemin katmanları (game.js zemFx): zeminin üstünde, arayüzün altında; dokunmayı engellemez */
+#zemFx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body.zem .app{position:relative;z-index:1}
+.zfx{position:absolute;inset:0;pointer-events:none}
+.zprev{position:relative;overflow:hidden}
+.zprev .zfx.mini{transform-origin:center}
+.zhar{position:absolute;left:2px;bottom:2px;font-size:7.5px;line-height:1;padding:2px 3px;white-space:nowrap;border-radius:6px;background:rgba(0,0,0,.55);color:#f5d27a;font-weight:700;letter-spacing:.02em}
+/* ışık süzmesi: geniş bir parlak bant çapraz geçer */
+.zfx.parilti{inset:0 -200% 0 -100%;background:linear-gradient(105deg,transparent 42%,rgba(255,236,196,.09) 48%,rgba(255,246,220,.16) 50%,rgba(255,236,196,.09) 52%,transparent 58%);animation:zSweep 11s linear infinite}
+@keyframes zSweep{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
+/* altın tozu: iki katman farklı hızda süzülür */
+.zfx.toz{inset:-50%;background-image:radial-gradient(1.6px 1.6px at 12% 18%,rgba(255,218,140,.85),transparent 70%),radial-gradient(1.2px 1.2px at 63% 42%,rgba(255,232,170,.7),transparent 70%),radial-gradient(2px 2px at 38% 77%,rgba(255,206,120,.75),transparent 70%),radial-gradient(1.2px 1.2px at 84% 66%,rgba(255,240,190,.6),transparent 70%),radial-gradient(1.6px 1.6px at 27% 52%,rgba(255,220,150,.65),transparent 70%);background-size:260px 260px;animation:zDrift 46s linear infinite;opacity:.75}
+@keyframes zDrift{from{transform:translate(0,0)}to{transform:translate(-260px,-520px)}}
+/* mum ışığı: köşelerde sıcak ışık titrer */
+.zfx.mum{background:radial-gradient(34% 26% at 6% 8%,rgba(255,170,80,.26),transparent 70%),radial-gradient(34% 26% at 94% 92%,rgba(255,160,70,.22),transparent 70%),radial-gradient(26% 20% at 94% 6%,rgba(255,190,110,.14),transparent 70%);animation:zFlick 2.6s ease-in-out infinite alternate}
+@keyframes zFlick{0%{opacity:.62}22%{opacity:.95}41%{opacity:.74}63%{opacity:1}81%{opacity:.8}100%{opacity:.9}}
+/* duman: yavaşça yükselen ince sis */
+.zfx.duman{inset:-20%;background:radial-gradient(40% 18% at 30% 80%,rgba(255,240,220,.07),transparent 70%),radial-gradient(36% 16% at 70% 60%,rgba(255,240,220,.06),transparent 70%);animation:zSmoke 18s ease-in-out infinite alternate}
+@keyframes zSmoke{from{transform:translate(0,4%) scale(1)}to{transform:translate(3%,-6%) scale(1.08)}}
+/* yıldızlar: iki katman, sırayla göz kırpar */
+.zfx.yildiz{background-image:radial-gradient(1.4px 1.4px at 8% 14%,#fff,transparent 70%),radial-gradient(1.2px 1.2px at 33% 8%,#fff,transparent 70%),radial-gradient(1.6px 1.6px at 72% 22%,#ffe9b0,transparent 70%),radial-gradient(1.2px 1.2px at 90% 44%,#fff,transparent 70%),radial-gradient(1.4px 1.4px at 18% 70%,#fff,transparent 70%),radial-gradient(1.2px 1.2px at 56% 88%,#dfe8ff,transparent 70%),radial-gradient(1.6px 1.6px at 85% 80%,#fff,transparent 70%);background-size:420px 420px;animation:zTwinkle 3.4s ease-in-out infinite alternate}
+.zfx.yildiz::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 22% 32%,#fff,transparent 70%),radial-gradient(1.4px 1.4px at 48% 58%,#ffe9b0,transparent 70%),radial-gradient(1.2px 1.2px at 66% 12%,#fff,transparent 70%),radial-gradient(1.2px 1.2px at 4% 92%,#fff,transparent 70%);background-size:420px 420px;animation:zTwinkle 2.6s ease-in-out infinite alternate-reverse}
+@keyframes zTwinkle{from{opacity:.25}to{opacity:1}}
+/* su: yansıyan ışık bantları yavaşça kayar */
+.zfx.su{inset:-30%;background:repeating-linear-gradient(172deg,transparent 0 22px,rgba(160,215,255,.05) 22px 26px,transparent 26px 48px),repeating-linear-gradient(8deg,transparent 0 30px,rgba(255,200,150,.04) 30px 33px,transparent 33px 60px);animation:zWater 14s ease-in-out infinite alternate}
+@keyframes zWater{from{transform:translate(0,0) skewX(0deg)}to{transform:translate(-3%,2%) skewX(4deg)}}
+/* görselli katmanlar: siyah zeminli efekt görseli "screen" ile karışır */
+.zfx.img{inset:-6%;background-size:cover;background-position:center;mix-blend-mode:screen}
+.zfx.img.drift{animation:zImgDrift 40s ease-in-out infinite alternate}
+@keyframes zImgDrift{from{transform:translate(-2%,-2%) scale(1.02)}to{transform:translate(2%,2%) scale(1.06)}}
+.zfx.img.flick{animation:zFlick 2.8s ease-in-out infinite alternate}
+.zfx.img.pan{animation:zImgPan 26s linear infinite alternate}
+@keyframes zImgPan{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.zfx.img.pulse{animation:zPulse 5s ease-in-out infinite alternate}
+@keyframes zPulse{from{opacity:.45}to{opacity:1}}
+.zfx.img.spin{inset:-30%;animation:zSpin 120s linear infinite}
+@keyframes zSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .zfx{animation:none !important} }
+
+/* Tek taş seçimi: iki taşın önizlemesi ve taş ızgarası */
+.tasik .tasci{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.tasik .tasci small{font-size:11px;color:var(--muted)}
+.tasikili{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 10px}
+.tasikili span{font-size:12px;color:var(--muted);margin-right:10px}
+.prev.tek{display:flex;align-items:center;justify-content:center}
+.prev.tek .pim,.prev.tek b{width:30px;height:30px;border-radius:50%;display:block;background-size:cover}
+.shop.grid .it .tx small.warn{display:block;font-size:11px}
+.prev.zpk{display:flex;flex:none;width:72px;align-items:center}
+.zpk .zhar{display:none}
+/* Avatarlı pul ve 3B inceleme */
+.shop .it .b3d{position:absolute;top:4px;left:4px;z-index:1;font:700 10px/1 system-ui;padding:4px 5px;border-radius:7px;border:1px solid rgba(217,181,90,.7);background:rgba(20,16,10,.75);color:#f3d98a;cursor:pointer}
+.shop .it{position:relative}
+.g3d{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto 4px;border-radius:18px;background:radial-gradient(circle at 50% 42%,#3a4258,#141822 72%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.g3d canvas{width:100%!important;height:100%!important;cursor:grab;display:block}
+.g3d .g3dy,.g3d .g3dh{position:absolute;color:#dfe3ec;font-size:13px;display:none}
+.g3d.yuk .g3dy{display:block}.g3d.hata .g3dh{display:block}
+#dlg .foot,.dlg .foot,.foot{z-index:3}
+/* Orta çubuktaki adlar: çubuk rengine göre zıt renk (vnRenk) */
+.gb:not(.imgb) .vname{color:var(--vn,#fbf3e2);text-shadow:var(--vn-sh,0 1px 2px rgba(0,0,0,.8))}
+.gb:not(.imgb) .vname.on{color:var(--vn-on,#ffd66b);text-decoration:underline;text-underline-offset:.25em}
+/* Oyun tekrarı */
+.tkysvg{display:block;width:100%;max-width:520px;margin:6px auto;border-radius:12px}
+.tkydur{text-align:center;font-weight:700;margin:4px 0}
+.tkyrng{width:100%;accent-color:var(--ui-acc,#1e4442)}
+.tkybtn{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.tkybtn .btn{min-width:48px}
+.gend .gbrep{display:block;margin:10px auto 0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;opacity:.85}
+/* İzleyici */
+.izemo,.izsoz{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.izemo .btn{font-size:20px;min-width:44px}
+.izakis{list-style:none;padding:0;margin:6px 0;font-size:13px;min-height:1em}
+.izakis li{padding:2px 0}
+
+/* Kırık pullar orta çubukta biraz küçük durur. */
+.ck.bar{transform:translate(-50%,-50%)}   /* kırık pul da tam boyda (v31; eskiden .82) */
+
+/* Kum saati ve yol şeridi; joker tepsisi; çarşıdaki joker simgesi */
+.hud{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.hud .pp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hud .pp i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1.5px var(--line)}
+.hud .pp.p0 i{background:var(--p1,#f3ead8)} .hud .pp.p1 i{background:var(--p2,#7a1f1f)}
+.hud .pp b,.hud .kum b{font-size:16px;color:var(--ink)}
+.hud .fill{flex:1}
+.hud .kum{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--muted)}
+.hud .kum svg{width:13px;height:13px;flex:none}
+.hud .kum.low,.hud .kum.low b{color:#d2442f}
+.joktray{display:flex;gap:8px;justify-content:center;margin-bottom:4px}
+.joktray button{flex:1;max-width:150px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:start;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.joktray button svg{grid-row:1 / 3;width:22px;height:22px;color:#c58a1e}
+.joktray button b{font-size:13.5px;line-height:1.15}
+.joktray button small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.joktray button:disabled{opacity:.5;cursor:default}
+.jokn{margin:0 2px 8px;font-size:12px;color:var(--muted);text-align:center}
+.jokic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px var(--line);color:#c58a1e}
+.jokic svg{width:22px;height:22px}
+
+/* Giriş liginin halkaları: sarı kesik (fırsat: kırılabilecek kendi pulun), kırmızı kesik (kaçın: bu turda kırılabilecek rakip pul) */
+.ck.risk::before,.ck.prey::before{content:"";position:absolute;left:-4%;top:-4%;width:108%;height:108%;box-sizing:border-box;border-radius:50%;pointer-events:none;border:3px dashed #ff7a5c;z-index:2}
+.ck.prey::before{border-color:#f0a93b}
+
+/* Görselli tahtada dış çerçevenin yarısı kırpılır (game.js CERCEVE_KIRP): kutu, görünen bölge sahneye sığacak kadar büyür; taşan çerçeve eksi kenar
+   boşluğuyla sahnenin dışına alınır ve kesilir. --cl/--ct/--cr/--cb: sol, üst, sağ, alt kırpma oranı (kutunun eni ve boyuna göre). */
+.gb.kirp{--fx:calc(1 - var(--cl,0) - var(--cr,0));--fy:calc(1 - var(--ct,0) - var(--cb,0));--gw:min(calc(100cqw / var(--fx)),calc((100cqh - 22px) * 1.351 / var(--fy)));--gh:calc(var(--gw) / 1.351);
+  width:var(--gw);margin:calc(var(--gh) * var(--ct,0) * -1) calc(var(--gw) * var(--cr,0) * -1) calc(22px - var(--gh) * var(--cb,0)) calc(var(--gw) * var(--cl,0) * -1);
+  clip-path:inset(calc(var(--ct,0) * 100%) calc(var(--cr,0) * 100%) calc(var(--cb,0) * 100%) calc(var(--cl,0) * 100%) round 1.1cqmax)}
+/* Kırpılan kenar bıçakla kesilmiş gibi durmasın (kullanıcı, 22 Kasım 2026: "tahtaların dış köşesi 3B kaybetmiş"):
+   kesilen yüze pah verilir — içeride ince bir aydınlık çizgi, çevresinde yumuşak gölge, dışarıda tahtanın kendi gölgesi. */
+.gb.kirp{filter:drop-shadow(0 .45cqmax .85cqmax rgba(0,0,0,.5))}   /* tek gölge: her hamlede yeniden çizildiği için ucuz tutulur */
+.gb.kirp::after{content:"";position:absolute;z-index:3;pointer-events:none;border-radius:1.1cqmax;
+  left:calc(var(--cl,0) * 100%);top:calc(var(--ct,0) * 100%);right:calc(var(--cr,0) * 100%);bottom:calc(var(--cb,0) * 100%);
+  box-shadow:inset 0 0 0 .16cqmax rgba(255,236,200,.16),inset 0 .22cqmax .5cqmax rgba(255,240,210,.09),
+    inset 0 -.3cqmax .7cqmax rgba(0,0,0,.4),inset .3cqmax 0 .7cqmax rgba(0,0,0,.26),inset -.3cqmax 0 .7cqmax rgba(0,0,0,.26)}
+.gb.kirp.dik{--gw:min(calc(100cqw / var(--fx)),calc((100cqh - 22px) * .74 / var(--fy)));--gh:calc(var(--gw) / .74)}
+
+/* 3B zar (v19): altı yüzlü küp. Boyut .die'den (6cqmax), yarısı 3cqmax. Kurallar #gbDice altında: dersler ve küçük zar görselleri eski düz zarı kullanır. */
+#gbDice .die.d3{background:none;box-shadow:none;padding:0;display:block;position:relative;border-radius:0;perspective:26cqmax;overflow:visible}
+#gbDice .die.d3::before{content:"";position:absolute;left:4%;right:4%;bottom:-18%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(.15cqmax)}
+#gbDice .die.d3 .kup{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-15deg) rotateY(13deg) rotateX(var(--fx)) rotateY(var(--fy))}
+#gbDice .die.d3 .yz{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.8cqmax;border-radius:.9cqmax;backface-visibility:hidden;
+  background:linear-gradient(145deg,var(--die-hi),var(--die-face));box-shadow:inset 0 0 0 .12cqmax rgba(255,255,255,.45),inset 0 0 .9cqmax rgba(0,0,0,.18)}
+#gbDice .die.d3.p1 .yz{background:linear-gradient(145deg,#96324f,#6a1833);box-shadow:inset 0 0 0 .12cqmax rgba(255,255,255,.18),inset 0 0 .9cqmax rgba(0,0,0,.3)}
+#gbDice .die.d3 .y1{transform:translateZ(3cqmax)}
+#gbDice .die.d3 .y6{transform:rotateY(180deg) translateZ(3cqmax)}
+#gbDice .die.d3 .y2{transform:rotateY(90deg) translateZ(3cqmax)}
+#gbDice .die.d3 .y5{transform:rotateY(-90deg) translateZ(3cqmax)}
+#gbDice .die.d3 .y3{transform:rotateX(90deg) translateZ(3cqmax)}
+#gbDice .die.d3 .y4{transform:rotateX(-90deg) translateZ(3cqmax)}
+#gbDice .die.d3 .y2,#gbDice .die.d3 .y5{filter:brightness(.86)}
+#gbDice .die.d3 .y3,#gbDice .die.d3 .y4{filter:brightness(1.06)}
+#gbDice.tumble .die.d3{animation:none}
+#gbDice .die.d3.don .kup{animation:d3don .5s linear infinite}
+#gbDice .die.d3.don:nth-child(2) .kup{animation-duration:.62s;animation-direction:reverse}
+#gbDice .die.d3.otur .kup{animation:d3otur .42s cubic-bezier(.2,.75,.3,1.15)}
+@keyframes d3don{from{transform:rotateX(0) rotateY(0) rotateZ(0)}to{transform:rotateX(360deg) rotateY(720deg) rotateZ(180deg)}}
+@keyframes d3otur{from{transform:rotateX(-15deg) rotateY(13deg) rotateX(calc(var(--fx) + 270deg)) rotateY(calc(var(--fy) - 180deg))}}
+@media (prefers-reduced-motion:reduce){ #gbDice .die.d3 .kup{animation:none!important} }
+#gbDice:has(.d3){gap:2.6cqmax}
+#gbDice .die.d3:not(.don) .yz:not(.cur) i.on{background:none}   /* v20: durunca yalnız sayılan yüzde nokta */
+#gbDice .die.d3:not(.don) .yz:not(.cur){filter:brightness(.8)}
+
+/* Tahta eğimi (v24): oyuncunun bakış açısı. Perspektif #stage'te (JS, tahta boyunun 2,4 katı), dönüş tahtanın alt kenarından. */
+#stage{perspective-origin:50% 100%}
+.gb.egik{rotate:x var(--egim,0deg);scale:var(--egimS,1);translate:0 var(--egimY,0px);transform-origin:50% 100%}
+.gb{transition:rotate .35s ease-out,scale .35s ease-out,translate .35s ease-out}
+.gb.egimcanli{transition:none}   /* sürüklerken açı parmağı gecikmesiz izler */
+.egimb{touch-action:none;user-select:none;-webkit-user-select:none}
+.egimb{order:-1}
+@media (prefers-reduced-motion:reduce){ .gb{transition:none} }
+
+/* Gerçek 3B (v27): Three.js katmanı #stage'in üstünde, dokunmaya kapalı. DOM'daki pul ve zar görünümü gizlenir, yeri ve dokunma alanı kalır. */
+#stage{position:relative}
+#gb3d{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
+.gb.g3 #gbPieces .ck:not(.off)>svg,.gb.g3 #gbPieces .ck:not(.off)>.pimg,.gb.g3 #gbPieces .ck:not(.off) .n{visibility:hidden}
+.gb.g3 #gbPieces .ck:not(.off)::before,.gb.g3 #gbPieces .ck:not(.off)::after{display:none}
+.gb.g3 #gbDice{opacity:0}
+
+/* Ters T (v29): adın T harfleri dikine ters. Ters çevirme harfin büyük harf yüksekliğinin ortasından (yazı çizgisi yerinde kalsın). */
+.tt{display:inline-block;transform:scaleY(-1);transform-origin:50% 43%}
+/* açılışta altın yazı: ana öğe boyanmaz (ters harfin düz gölgesi kalırdı), her parça kendi altın boyasını taşır */
+#gbSplash b:has(.tt){background:none;color:inherit}
+#gbSplash b>span{display:inline-block;white-space:pre;background:linear-gradient(100deg,#b9801e 0%,#ffe08a 30%,#fff3c4 50%,#e0a935 70%,#a46f17 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:splashparla 2.2s 1.3s ease-in-out}
+#gbSplash b>span.tt{transform:scaleY(-1)}
+
+#gbAyna.on{border-color:var(--accent);color:var(--accent)}   /* tahta çevrilmiş (v30) */
+
+/* v37: gerçek 3B modelli pul takımı (3B katman çiziyor): o oyuncunun DOM görseli gizlenir, dokunma alanı ve sayılar DOM'da kalır */
+.gb.g3p0 #gbPieces .ck.p0:not(.off)>svg,.gb.g3p0 #gbPieces .ck.p0:not(.off)>.pimg,.gb.g3p0 #gbPieces .ck.p0:not(.off) .n,
+.gb.g3p1 #gbPieces .ck.p1:not(.off)>svg,.gb.g3p1 #gbPieces .ck.p1:not(.off)>.pimg,.gb.g3p1 #gbPieces .ck.p1:not(.off) .n{visibility:hidden}
+.gb.g3p0 #gbPieces .ck.p0:not(.off)::before,.gb.g3p0 #gbPieces .ck.p0:not(.off)::after,.gb.g3p1 #gbPieces .ck.p1:not(.off)::before,.gb.g3p1 #gbPieces .ck.p1:not(.off)::after{display:none}
+
+/* v43: 3B katman ad şeritlerini yükseltilmiş çıtanın dokusuna çiziyor; DOM'daki altta kalıp çift görünmesin */
+.gb.g3cerc .vname{visibility:hidden}
+
+/* v48: oyun sonu penceresi ve pas şeridi sahnede, 3B katmanın (#gb3d, z 4) üstünde */
+#stage>.gend,#stage>.passban{z-index:30}
+#stage>.gend{border-radius:12px}
+
+/* Rakibin zarı (Gulbaha v92'den, v52): oyuncu rakibin zarını ayrı seçtiyse p1 zarı bordo yerine o zarın renkleriyle çizilir */
+.gb.zar1 .die.p1{background:linear-gradient(145deg,var(--die1-hi),var(--die1-face));box-shadow:0 .6cqmax 0 var(--die1-side),0 1.1cqmax 1.4cqmax rgba(0,0,0,.55),inset 0 0 0 .12cqmax rgba(255,255,255,.5)}
+.gb.zar1 .die.p1 i.on{background:var(--die1-pip)}
+.gb.zar1 #gbDice .die.d3.p1{background:none;box-shadow:none}
+.gb.zar1 #gbDice .die.d3.p1 .yz{background:linear-gradient(145deg,var(--die1-hi),var(--die1-face));box-shadow:inset 0 0 0 .12cqmax rgba(255,255,255,.45),inset 0 0 .9cqmax rgba(0,0,0,.18)}
+.gb.zar1-kristal .die.p1:not(.d3){box-shadow:0 .6cqmax 0 var(--die1-side),0 1.1cqmax 1.6cqmax rgba(80,140,200,.55),inset 0 0 0 .14cqmax rgba(255,255,255,.9),inset .6cqmax .6cqmax 1.2cqmax rgba(255,255,255,.7);backdrop-filter:blur(2px)}
+.gb.zar1 .die.p1.dimg,.gb .die.p1.dimg{background:center/contain no-repeat;box-shadow:none}
+.zarik .tasci .prev{width:34px;height:30px}
+.tasikili .prev{width:34px;height:30px;display:flex;align-items:center;justify-content:center;flex:none}
+.tasikili .prev b.dz{width:24px;height:24px;border-radius:6px;position:relative;display:block}
+.tasikili .prev b.dz::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:currentColor}
+
+/* ---------- Limuzin Tavla "Arka kabin" açılışı (game/giris-limuzin.js, 9,2 sn): başlık dünya düzelip geniş plan başlarken gelir, en altta geliştirici ---------- */
+#gbSplash.limuzin{background:#020203}
+#gbSplash.limuzin::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}   /* sinema vinyeti */
+#gbSplash.limuzin .yz{bottom:max(13%,calc(env(safe-area-inset-bottom) + 64px));z-index:1}
+#gbSplash.limuzin .yz b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(34px,9.6vw,72px);letter-spacing:.26em;padding-left:.26em;animation:splashyz 1.4s 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+#gbSplash.limuzin .yz b>span{animation:splashparla 2.6s 1.6s ease-in-out}
+#gbSplash.limuzin small{animation:splashalt .9s 2.0s ease forwards;letter-spacing:.42em;color:#e6d3ad}
+#gbSplash.limuzin .dev{z-index:1}
+#gbSplash .dev{position:absolute;left:0;right:0;bottom:max(3.5%,calc(env(safe-area-inset-bottom) + 14px));margin:0;text-align:center;pointer-events:none;
+  font-size:clamp(10.5px,2.8vw,13px);letter-spacing:.32em;text-transform:uppercase;color:rgba(246,235,226,.62);opacity:0;animation:splashalt 1s 5.8s ease forwards}
+#gbSplash .dev b{font:inherit;font-weight:700;letter-spacing:.32em;padding:0;color:#e8c46a;background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none;opacity:1;transform:none;animation:none}
+#gbSplash.sabit .dev,#gbSplash.sabit.limuzin .yz b,#gbSplash.sabit.limuzin small{animation-delay:.3s}
+@keyframes tersDon{from{transform:scaleY(1)}to{transform:scaleY(-1)}}   /* T harfleri önce düz gelir, sonra ters döner */
+@media (orientation:landscape) and (max-height:480px){#gbSplash.limuzin .yz{bottom:max(14%,60px)}#gbSplash.limuzin .yz b{font-size:clamp(28px,9vh,52px)}}

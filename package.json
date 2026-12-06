@@ -1,0 +1,33 @@
+{
+  "name": "limuzin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Limuzin Tavla: arka kabinde lüks klasik tavla",
+  "scripts": {
+    "www": "node tools/www.js",
+    "sync": "node tools/www.js && npx cap sync android",
+    "sync:ios": "node tools/www.js && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "8.4.2",
+    "@capacitor-community/in-app-review": "8.0.0",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/app-launcher": "8.0.1",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/network": "8.0.1",
+    "@capacitor/screen-orientation": "^8.0.2",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4",
+    "cordova-plugin-purchase": "13.20.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}
