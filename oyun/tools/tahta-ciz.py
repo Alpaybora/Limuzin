@@ -52,6 +52,7 @@ def birlestir():
     bw = PW - 24; bh = round(yari * bw / KW); bh = min(bh, TH // 2 - 24); bw = round(KW * bh / yari)
     x0 = TW + (PW - bw) // 2; y1 = (TH // 2 - bh) // 2; y2 = TH // 2 + y1
     out.alpha_composite(ust.resize((bw, bh), Image.LANCZOS), (x0, y1)); out.alpha_composite(alt.resize((bw, bh), Image.LANCZOS), (x0, y2))
+    zem = Image.new('RGBA', out.size, (74, 44, 26, 255)); zem.alpha_composite(out); out = zem.convert('RGB')   # saydam kenar kalmasın: 3B kalınlık katmanı kenar şeridini dokuya alır
     out.save(os.path.join(KOK, 'game/limuzin/tahta.webp'), quality=88)
     out.resize((out.size[0] // 4, out.size[1] // 4), Image.LANCZOS).save(os.path.join(KOK, 'game/limuzin/tahta_k.webp'), quality=82)
     ox, oy = bx[0], bx[1]; px = lambda x: round((x - X0) * K) - ox; py = lambda z: round((z - Z0) * K) - oy

@@ -3,7 +3,6 @@
 // ---- af.js
 addLang("af", {
  "Lig teması": "Ligakleure",
- "Her ligde tahtanın rengi değişir": "Elke liga het sy eie bordkleur",
  "Gül bahçesi": "Rosetuin",
  "Erik rengi çerçeve, çam yeşili keçe": "Pruimkleurige raam, dennegroen laken",
  "Ceviz": "Okkerneut",
@@ -1015,7 +1014,6 @@ addLang("ar", {
  "Ceviz çerçevede sekiz kollu yıldız örgüsü, firuze zemin.": "نجمة ثمانية متشابكة على إطار من الجوز، وأرضية فيروزية.",
  "Senin dilinin salonu.": "قاعة لغتك.",
  "Lig teması": "سمة الدوري",
- "Her ligde tahtanın rengi değişir": "تتغير ألوان اللوحة في كل دوري",
  "Gül bahçesi": "حديقة الورد",
  "Erik rengi çerçeve, çam yeşili keçe": "إطار برقوقي، لباد أخضر صنوبري",
  "Ceviz": "جوز",
@@ -2023,7 +2021,6 @@ addLang("ar", {
 // ---- az.js
 addLang("az", {
  "Lig teması": "Liqaların rəngləri",
- "Her ligde tahtanın rengi değişir": "Hər liqanın öz taxta rəngi var",
  "Gül bahçesi": "Qızılgül bağı",
  "Erik rengi çerçeve, çam yeşili keçe": "Gavalı rəngli çərçivə, şam yaşılı mahud",
  "Ceviz": "Qoz",
@@ -3032,7 +3029,6 @@ addLang("az", {
 // ---- be.js
 addLang("be", {
  "Lig teması": "Колеры ліг",
- "Her ligde tahtanın rengi değişir": "У кожнай лігі свой колер дошкі",
  "Gül bahçesi": "Ружовы сад",
  "Erik rengi çerçeve, çam yeşili keçe": "Рама колеру слівы, сасновае зялёнае сукно",
  "Ceviz": "Арэх",
@@ -4041,7 +4037,6 @@ addLang("be", {
 // ---- bg.js
 addLang("bg", {
  "Lig teması": "Цветове на лигите",
- "Her ligde tahtanın rengi değişir": "Всяка лига има свой цвят на дъската",
  "Gül bahçesi": "Розова градина",
  "Erik rengi çerçeve, çam yeşili keçe": "Рамка в цвят слива, борово зелено сукно",
  "Ceviz": "Орех",
@@ -5050,7 +5045,6 @@ addLang("bg", {
 // ---- bs.js
 addLang("bs", {
  "Lig teması": "Boje liga",
- "Her ligde tahtanın rengi değişir": "Svaka liga ima svoju boju table",
  "Gül bahçesi": "Ružičnjak",
  "Erik rengi çerçeve, çam yeşili keçe": "Okvir boje šljive, borovozeleno sukno",
  "Ceviz": "Orah",
@@ -6059,7 +6053,6 @@ addLang("bs", {
 // ---- cnr.js
 addLang("cnr", {
  "Lig teması": "Boje liga",
- "Her ligde tahtanın rengi değişir": "Svaka liga ima svoju boju table",
  "Gül bahçesi": "Ružičnjak",
  "Erik rengi çerçeve, çam yeşili keçe": "Okvir boje šljive, borovozeleno sukno",
  "Ceviz": "Orah",
@@ -7068,7 +7061,6 @@ addLang("cnr", {
 // ---- cs.js
 addLang("cs", {
  "Lig teması": "Barvy lig",
- "Her ligde tahtanın rengi değişir": "Každá liga má vlastní barvu desky",
  "Gül bahçesi": "Růžová zahrada",
  "Erik rengi çerçeve, çam yeşili keçe": "Švestkový rám, borově zelené sukno",
  "Ceviz": "Ořech",
@@ -8077,7 +8069,6 @@ addLang("cs", {
 // ---- da.js
 addLang("da", {
  "Lig teması": "Ligafarver",
- "Her ligde tahtanın rengi değişir": "Hver liga har sin egen brætfarve",
  "Gül bahçesi": "Rosenhave",
  "Erik rengi çerçeve, çam yeşili keçe": "Blommefarvet ramme, grangrøn filt",
  "Ceviz": "Valnød",
@@ -9089,7 +9080,6 @@ addLang("de", {
  "Oyma gürgen çerçeve, yosun yeşili keçe.": "Geschnitzter Holzrahmen, moosgrüner Filz.",
  "Senin dilinin salonu.": "Der Saal deiner Sprache.",
  "Lig teması": "Liga-Thema",
- "Her ligde tahtanın rengi değişir": "Das Brett wechselt in jeder Liga die Farbe",
  "Gül bahçesi": "Rosengarten",
  "Erik rengi çerçeve, çam yeşili keçe": "Pflaumenrahmen, tannengrüner Filz",
  "Ceviz": "Walnuss",
@@ -10097,7 +10087,6 @@ addLang("de", {
 // ---- el.js
 addLang("el", {
  "Lig teması": "Χρώματα πρωταθλημάτων",
- "Her ligde tahtanın rengi değişir": "Κάθε πρωτάθλημα έχει το δικό του χρώμα ταμπλό",
  "Gül bahçesi": "Τριανταφυλλόκηπος",
  "Erik rengi çerçeve, çam yeşili keçe": "Κορνίζα χρώματος δαμάσκηνου, τσόχα πράσινη του πεύκου",
  "Ceviz": "Καρυδιά",
@@ -11108,7 +11097,6 @@ addLang("en", {
  "Çarşı": "Bazaar",
  "Yapay zeka": "AI",
  "Lig teması": "League theme",
- "Her ligde tahtanın rengi değişir": "The board changes colour in every league",
  "Gül bahçesi": "Rose garden",
  "Erik rengi çerçeve, çam yeşili keçe": "Plum frame, pine-green felt",
  "Ceviz": "Walnut",
@@ -12218,7 +12206,10 @@ addLang("en", {
  "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Type your name or tap Skip for now.",
  "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Hello {0}! You can change your name in the New game window.",
  "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "You can type your name any time in the New game window.",
- "Fildişi ve abanoz": "Ivory and ebony",
+ "Fildişi ve kara mermer": "Ivory and black marble",
+ "Limuzin": "Limousine",
+ "Arka kabin": "Back cabin",
+ "Arka kabindeki ceviz balıksırtı tahta, krom orta menteşe ve iki toplama kutusu.": "The walnut chevron board from the back cabin, with a chrome centre hinge and two bear-off boxes.",
  "İyi kırma!": "Nice hit!",
  "Orta lig": "Intermediate league",
  "Yeni lig: zarı artık sen atarsın, oynanabilen pullar işaretlenmez ve süre başlar. Maçlar 5 puan.": "New league: you roll the dice yourself now, playable checkers are no longer marked and the timer starts. Matches go to 5 points.",
@@ -12285,7 +12276,6 @@ addLang("es", {
  "Pişmiş toprak çerçeve, kobalt ve sarı çiniler.": "Marco de terracota, azulejos cobalto y amarillos.",
  "Senin dilinin salonu.": "El salón de tu idioma.",
  "Lig teması": "Tema de liga",
- "Her ligde tahtanın rengi değişir": "El tablero cambia de color en cada liga",
  "Gül bahçesi": "Rosaleda",
  "Erik rengi çerçeve, çam yeşili keçe": "Marco ciruela, fieltro verde pino",
  "Ceviz": "Nogal",
@@ -13293,7 +13283,6 @@ addLang("es", {
 // ---- et.js
 addLang("et", {
  "Lig teması": "Liigade värvid",
- "Her ligde tahtanın rengi değişir": "Igal liigal on oma laua värv",
  "Gül bahçesi": "Roosiaed",
  "Erik rengi çerçeve, çam yeşili keçe": "Ploomivärvi raam, männiroheline kalev",
  "Ceviz": "Pähklipuu",
@@ -14302,7 +14291,6 @@ addLang("et", {
 // ---- fa.js
 addLang("fa", {
  "Lig teması": "رنگ‌های مجموعه‌ها",
- "Her ligde tahtanın rengi değişir": "هر مجموعه رنگ تخته خودش را دارد",
  "Gül bahçesi": "باغ گل سرخ",
  "Erik rengi çerçeve, çam yeşili keçe": "قاب آلویی، ماهوت سبز کاجی",
  "Ceviz": "گردو",
@@ -15311,7 +15299,6 @@ addLang("fa", {
 // ---- fi.js
 addLang("fi", {
  "Lig teması": "Liigojen värit",
- "Her ligde tahtanın rengi değişir": "Jokaisella liigalla on oma laudan värinsä",
  "Gül bahçesi": "Ruusutarha",
  "Erik rengi çerçeve, çam yeşili keçe": "Luumunvärinen kehys, kuusenvihreä huopa",
  "Ceviz": "Pähkinäpuu",
@@ -16323,7 +16310,6 @@ addLang("fr", {
  "Patlıcan moru çerçeve, adaçayı keçe, kamçı kıvrımları.": "Cadre aubergine, feutre vert sauge, courbes en coup de fouet.",
  "Senin dilinin salonu.": "Le salon de ta langue.",
  "Lig teması": "Thème de ligue",
- "Her ligde tahtanın rengi değişir": "Le plateau change de couleur à chaque ligue",
  "Gül bahçesi": "Roseraie",
  "Erik rengi çerçeve, çam yeşili keçe": "Cadre prune, feutre vert sapin",
  "Ceviz": "Noyer",
@@ -17331,7 +17317,6 @@ addLang("fr", {
 // ---- ga.js
 addLang("ga", {
  "Lig teması": "Dathanna na sraitheanna",
- "Her ligde tahtanın rengi değişir": "Tá a dath cláir féin ag gach sraith",
  "Gül bahçesi": "Gairdín rósanna",
  "Erik rengi çerçeve, çam yeşili keçe": "Fráma ar dhath plumaí, éadach glas giúise",
  "Ceviz": "Gallchnó",
@@ -18343,7 +18328,6 @@ addLang("he", {
  "Kireçtaşı çerçeve, zeytin yeşili zemin, zeytin dalları.": "מסגרת אבן גיר, משטח ירוק זית וענפי זית.",
  "Senin dilinin salonu.": "האולם של השפה שלך.",
  "Lig teması": "צבעי הליגות",
- "Her ligde tahtanın rengi değişir": "לכל ליגה צבע לוח משלה",
  "Gül bahçesi": "גן ורדים",
  "Erik rengi çerçeve, çam yeşili keçe": "מסגרת בצבע שזיף, לבד ירוק אורן",
  "Ceviz": "אגוז",
@@ -19354,7 +19338,6 @@ addLang("hi", {
  "Beyaz mermere kakılmış lal, zümrüt ve lacivert taş çiçekler.": "सफ़ेद संगमरमर में जड़े माणिक, पन्ना और लाजवर्द के फूल।",
  "Senin dilinin salonu.": "आपकी भाषा का हॉल।",
  "Lig teması": "लीग के रंग",
- "Her ligde tahtanın rengi değişir": "हर लीग का बोर्ड रंग अलग है",
  "Gül bahçesi": "गुलाब बाग़",
  "Erik rengi çerçeve, çam yeşili keçe": "बेर रंग का फ़्रेम, चीड़-हरा फ़ेल्ट",
  "Ceviz": "अखरोट",
@@ -20362,7 +20345,6 @@ addLang("hi", {
 // ---- hr.js
 addLang("hr", {
  "Lig teması": "Boje liga",
- "Her ligde tahtanın rengi değişir": "Svaka liga ima svoju boju ploče",
  "Gül bahçesi": "Ružičnjak",
  "Erik rengi çerçeve, çam yeşili keçe": "Okvir boje šljive, borovozeleno sukno",
  "Ceviz": "Orah",
@@ -21371,7 +21353,6 @@ addLang("hr", {
 // ---- hu.js
 addLang("hu", {
  "Lig teması": "Ligaszínek",
- "Her ligde tahtanın rengi değişir": "Minden ligának saját táblaszíne van",
  "Gül bahçesi": "Rózsakert",
  "Erik rengi çerçeve, çam yeşili keçe": "Szilvaszínű keret, fenyőzöld posztó",
  "Ceviz": "Dió",
@@ -22380,7 +22361,6 @@ addLang("hu", {
 // ---- hy.js
 addLang("hy", {
  "Lig teması": "Հավաքածուների գույները",
- "Her ligde tahtanın rengi değişir": "Յուրաքանչյուր հավաքածու ունի իր տախտակի գույնը",
  "Gül bahçesi": "Վարդերի այգի",
  "Erik rengi çerçeve, çam yeşili keçe": "Սալորագույն շրջանակ, եղևնականաչ մահուդ",
  "Ceviz": "Ընկույզ",
@@ -23392,7 +23372,6 @@ addLang("id", {
  "Soga kahvesi çerçevede kawung deseni, çivit zemin.": "Motif kawung pada bingkai cokelat soga, latar nila.",
  "Senin dilinin salonu.": "Aula bahasamu.",
  "Lig teması": "Warna liga",
- "Her ligde tahtanın rengi değişir": "Setiap liga punya warna papan sendiri",
  "Gül bahçesi": "Taman mawar",
  "Erik rengi çerçeve, çam yeşili keçe": "Bingkai plum, laken hijau pinus",
  "Ceviz": "Walnut",
@@ -24400,7 +24379,6 @@ addLang("id", {
 // ---- is.js
 addLang("is", {
  "Lig teması": "Litir deildanna",
- "Her ligde tahtanın rengi değişir": "Hver deild hefur sinn eigin borðlit",
  "Gül bahçesi": "Rósagarður",
  "Erik rengi çerçeve, çam yeşili keçe": "Plómulitaður rammi, furugrænt klæði",
  "Ceviz": "Valhneta",
@@ -25412,7 +25390,6 @@ addLang("it", {
  "Bordo çerçeve, damarlı yeşil mermer zemin.": "Cornice bordeaux, piano in marmo verde venato.",
  "Senin dilinin salonu.": "La sala della tua lingua.",
  "Lig teması": "Tema della lega",
- "Her ligde tahtanın rengi değişir": "La plancia cambia colore in ogni lega",
  "Gül bahçesi": "Roseto",
  "Erik rengi çerçeve, çam yeşili keçe": "Cornice prugna, feltro verde pino",
  "Ceviz": "Noce",
@@ -26423,7 +26400,6 @@ addLang("ja", {
  "Siyah lake çerçeve, çivit zemin, kiraz çiçekleri.": "黒漆の枠、藍の盤面、桜の花。",
  "Senin dilinin salonu.": "あなたの言語のホール。",
  "Lig teması": "リーグのテーマ",
- "Her ligde tahtanın rengi değişir": "リーグごとにボードの色が変わります",
  "Gül bahçesi": "ローズガーデン",
  "Erik rengi çerçeve, çam yeşili keçe": "プラム色の枠、松葉色のフェルト",
  "Ceviz": "ウォールナット",
@@ -27431,7 +27407,6 @@ addLang("ja", {
 // ---- ka.js
 addLang("ka", {
  "Lig teması": "ნაკრებების ფერები",
- "Her ligde tahtanın rengi değişir": "თითოეულ ნაკრებს თავისი დაფის ფერი აქვს",
  "Gül bahçesi": "ვარდების ბაღი",
  "Erik rengi çerçeve, çam yeşili keçe": "ქლიავისფერი ჩარჩო, ნაძვისფერი მწვანე მაუდი",
  "Ceviz": "კაკალი",
@@ -28440,7 +28415,6 @@ addLang("ka", {
 // ---- kk.js
 addLang("kk", {
  "Lig teması": "Лигалар түстері",
- "Her ligde tahtanın rengi değişir": "Әр лиганың өз тақта түсі бар",
  "Gül bahçesi": "Раушан бағы",
  "Erik rengi çerçeve, çam yeşili keçe": "Алхоры түсті жиек, қарағай жасыл шұға",
  "Ceviz": "Жаңғақ",
@@ -29452,7 +29426,6 @@ addLang("ko", {
  "Siyah lake üstünde sedef bulutlar.": "검은 옻칠 위의 자개 구름.",
  "Senin dilinin salonu.": "당신의 언어 홀.",
  "Lig teması": "리그 테마",
- "Her ligde tahtanın rengi değişir": "리그마다 보드 색이 바뀝니다",
  "Gül bahçesi": "장미 정원",
  "Erik rengi çerçeve, çam yeşili keçe": "자두색 프레임, 소나무색 펠트",
  "Ceviz": "월넛",
@@ -30460,7 +30433,6 @@ addLang("ko", {
 // ---- lt.js
 addLang("lt", {
  "Lig teması": "Lygų spalvos",
- "Her ligde tahtanın rengi değişir": "Kiekviena lyga turi savo lentos spalvą",
  "Gül bahçesi": "Rožių sodas",
  "Erik rengi çerçeve, çam yeşili keçe": "Slyvų spalvos rėmas, pušų žalumo gelumbė",
  "Ceviz": "Riešutmedis",
@@ -31469,7 +31441,6 @@ addLang("lt", {
 // ---- lv.js
 addLang("lv", {
  "Lig teması": "Līgu krāsas",
- "Her ligde tahtanın rengi değişir": "Katrai līgai ir sava galdiņa krāsa",
  "Gül bahçesi": "Rožu dārzs",
  "Erik rengi çerçeve, çam yeşili keçe": "Plūmju krāsas rāmis, priežu zaļš audums",
  "Ceviz": "Riekstkoks",
@@ -32478,7 +32449,6 @@ addLang("lv", {
 // ---- mk.js
 addLang("mk", {
  "Lig teması": "Бои на лигите",
- "Her ligde tahtanın rengi değişir": "Секоја лига има своја боја на таблата",
  "Gül bahçesi": "Градина со рози",
  "Erik rengi çerçeve, çam yeşili keçe": "Рамка во боја на слива, борово зелена чоја",
  "Ceviz": "Орев",
@@ -33487,7 +33457,6 @@ addLang("mk", {
 // ---- ms.js
 addLang("ms", {
  "Lig teması": "Warna liga",
- "Her ligde tahtanın rengi değişir": "Setiap liga ada warna papan sendiri",
  "Gül bahçesi": "Taman mawar",
  "Erik rengi çerçeve, çam yeşili keçe": "Bingkai plum, fel hijau pinus",
  "Ceviz": "Walnut",
@@ -34499,7 +34468,6 @@ addLang("nl", {
  "Beyaz porselen çerçevede Delft çinileri.": "Delftse tegels op een wit porseleinen kader.",
  "Senin dilinin salonu.": "De hal van jouw taal.",
  "Lig teması": "Competitiekleuren",
- "Her ligde tahtanın rengi değişir": "Elke competitie heeft een eigen bordkleur",
  "Gül bahçesi": "Rozentuin",
  "Erik rengi çerçeve, çam yeşili keçe": "Pruimkleurige rand, dennengroen vilt",
  "Ceviz": "Notenhout",
@@ -35507,7 +35475,6 @@ addLang("nl", {
 // ---- no.js
 addLang("no", {
  "Lig teması": "Ligafarger",
- "Her ligde tahtanın rengi değişir": "Hver liga har sin egen brettfarge",
  "Gül bahçesi": "Rosehage",
  "Erik rengi çerçeve, çam yeşili keçe": "Plommefarget ramme, grangrønn filt",
  "Ceviz": "Valnøtt",
@@ -36519,7 +36486,6 @@ addLang("pl", {
  "Siyah çerçevede renkli kâğıt oyma rozetleri.": "Kolorowe rozety wycinanek na czarnej ramie.",
  "Senin dilinin salonu.": "Sala twojego języka.",
  "Lig teması": "Kolory lig",
- "Her ligde tahtanın rengi değişir": "Każda liga ma własny kolor planszy",
  "Gül bahçesi": "Ogród różany",
  "Erik rengi çerçeve, çam yeşili keçe": "Śliwkowa rama, sosnowozielony filc",
  "Ceviz": "Orzech",
@@ -37530,7 +37496,6 @@ addLang("pt", {
  "Mavi beyaz çini çerçeve, okyanus mavisi zemin.": "Moldura de azulejos azuis e brancos, fundo azul-oceano.",
  "Senin dilinin salonu.": "O salão do seu idioma.",
  "Lig teması": "Tema da liga",
- "Her ligde tahtanın rengi değişir": "O tabuleiro muda de cor em cada liga",
  "Gül bahçesi": "Roseiral",
  "Erik rengi çerçeve, çam yeşili keçe": "Moldura ameixa, feltro verde-pinho",
  "Ceviz": "Nogueira",
@@ -38538,7 +38503,6 @@ addLang("pt", {
 // ---- ro.js
 addLang("ro", {
  "Lig teması": "Culorile ligilor",
- "Her ligde tahtanın rengi değişir": "Fiecare ligă are propria culoare a tablei",
  "Gül bahçesi": "Grădina de trandafiri",
  "Erik rengi çerçeve, çam yeşili keçe": "Ramă culoarea prunei, postav verde ca bradul",
  "Ceviz": "Nuc",
@@ -39550,7 +39514,6 @@ addLang("ru", {
  "Siyah lake, kırmızı yemişler ve altın yapraklar.": "Чёрный лак, красные ягоды и золотые листья.",
  "Senin dilinin salonu.": "Зал твоего языка.",
  "Lig teması": "Тема лиги",
- "Her ligde tahtanın rengi değişir": "Доска меняет цвет в каждой лиге",
  "Gül bahçesi": "Розовый сад",
  "Erik rengi çerçeve, çam yeşili keçe": "Сливовая рама, сукно цвета хвои",
  "Ceviz": "Орех",
@@ -40558,7 +40521,6 @@ addLang("ru", {
 // ---- sl.js
 addLang("sl", {
  "Lig teması": "Barve lig",
- "Her ligde tahtanın rengi değişir": "Vsaka liga ima svojo barvo plošče",
  "Gül bahçesi": "Rožni vrt",
  "Erik rengi çerçeve, çam yeşili keçe": "Okvir slivove barve, borovo zeleno sukno",
  "Ceviz": "Oreh",
@@ -41567,7 +41529,6 @@ addLang("sl", {
 // ---- sq.js
 addLang("sq", {
  "Lig teması": "Ngjyrat e ligave",
- "Her ligde tahtanın rengi değişir": "Çdo ligë ka ngjyrën e vet të tabelës",
  "Gül bahçesi": "Kopsht me trëndafila",
  "Erik rengi çerçeve, çam yeşili keçe": "Kornizë ngjyrë kumbulle, çohë jeshile pishe",
  "Ceviz": "Arrë",
@@ -42576,7 +42537,6 @@ addLang("sq", {
 // ---- sr.js
 addLang("sr", {
  "Lig teması": "Боје лига",
- "Her ligde tahtanın rengi değişir": "Свака лига има своју боју табле",
  "Gül bahçesi": "Ружичњак",
  "Erik rengi çerçeve, çam yeşili keçe": "Оквир боје шљиве, боровозелено сукно",
  "Ceviz": "Орах",
@@ -43585,7 +43545,6 @@ addLang("sr", {
 // ---- sv.js
 addLang("sv", {
  "Lig teması": "Ligafärger",
- "Her ligde tahtanın rengi değişir": "Varje liga har sin egen brädfärg",
  "Gül bahçesi": "Rosenträdgård",
  "Erik rengi çerçeve, çam yeşili keçe": "Plommonfärgad ram, tallgrön filt",
  "Ceviz": "Valnöt",
@@ -44594,7 +44553,6 @@ addLang("sv", {
 // ---- ta.js
 addLang("ta", {
  "Lig teması": "தொகுப்புகளின் நிறங்கள்",
- "Her ligde tahtanın rengi değişir": "ஒவ்வொரு தொகுப்புக்கும் தனக்கென பலகை நிறம் உண்டு",
  "Gül bahçesi": "ரோஜா தோட்டம்",
  "Erik rengi çerçeve, çam yeşili keçe": "பிளம் நிறச் சட்டம், பைன் பச்சை துணி",
  "Ceviz": "வால்நட்",
@@ -45603,7 +45561,6 @@ addLang("ta", {
 // ---- uk.js
 addLang("uk", {
  "Lig teması": "Кольори ліг",
- "Her ligde tahtanın rengi değişir": "Кожна ліга має свій колір дошки",
  "Gül bahçesi": "Трояндовий сад",
  "Erik rengi çerçeve, çam yeşili keçe": "Сливова рамка, сосново-зелене сукно",
  "Ceviz": "Горіх",
@@ -46612,7 +46569,6 @@ addLang("uk", {
 // ---- uz.js
 addLang("uz", {
  "Lig teması": "Ligalar ranglari",
- "Her ligde tahtanın rengi değişir": "Har bir liganing o‘z taxta rangi bor",
  "Gül bahçesi": "Atirgul bog‘i",
  "Erik rengi çerçeve, çam yeşili keçe": "Olxo‘ri rangli ramka, qarag‘ay yashil movut",
  "Ceviz": "Yong‘oq",
@@ -47624,7 +47580,6 @@ addLang("zh", {
  "Kırmızı lake çerçeve, yeşim zemin, altın meander.": "朱漆边框，玉色盘面，金色回纹。",
  "Senin dilinin salonu.": "你的语言大厅。",
  "Lig teması": "联赛主题",
- "Her ligde tahtanın rengi değişir": "每个联赛的棋盘颜色都不同",
  "Gül bahçesi": "玫瑰园",
  "Erik rengi çerçeve, çam yeşili keçe": "梅子色边框，松绿色毛毡",
  "Ceviz": "胡桃木",

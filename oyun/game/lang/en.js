@@ -1113,6 +1113,7 @@ addLang("en", {
  "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "You can type your name any time in the New game window.",
  "Fildişi ve kara mermer": "Ivory and black marble",
  "Limuzin": "Limousine",
+ "Arka kabin": "Back cabin",
  "Arka kabindeki ceviz balıksırtı tahta, krom orta menteşe ve iki toplama kutusu.": "The walnut chevron board from the back cabin, with a chrome centre hinge and two bear-off boxes.",
  "İyi kırma!": "Nice hit!",
  "Orta lig": "Intermediate league",

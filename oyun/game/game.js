@@ -275,6 +275,7 @@
   // game/img/zemin/<id>.webp olarak img alanına eklenir ve kodla çizilenin yerine geçer.
   const ZG = (a, b, ek) => (ek ? ek + ',' : '') + 'radial-gradient(120% 90% at 50% 38%,' + a + ' 0%,' + b + ' 80%)';
   const ZEM = {
+    kabin: { name: tx('Arka kabin'), price: 0, tier: 'basit', a: '#3a2416', b: '#0a0605', img: 'game/limuzin/zemin.webp' },   // Limuzin (7 Aralık 2026): varsayılan zemin, 3B sahnedeki kabin (tools/zemin-ciz.py)
     acik: { name: tx('Açık ekran'), price: 0, tier: 'basit', bg: '', a: '', b: '' },
     ceviz: { name: tx('Ceviz masa'), price: 0, tier: 'basit', a: '#5a3a24', b: '#1e120a', bg: ZG('#5a3a24', '#1e120a', 'repeating-linear-gradient(91deg,rgba(255,220,180,.05) 0 3px,rgba(0,0,0,.08) 3px 9px,rgba(255,220,180,.03) 9px 17px)') },
     cuha: { name: tx('Yeşil çuha'), price: 0, tier: 'basit', a: '#2f6b4c', b: '#0c2418', bg: ZG('#2f6b4c', '#0c2418', 'repeating-radial-gradient(circle at 30% 30%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)') },
@@ -291,7 +292,7 @@
     v_obsidyen: { name: tx('✦ VIP Obsidyen ve altın'), price: 0, vip: true, tier: 'vip', fx: ['parilti', 'toz'],  a: '#2a2622', b: '#000000', bg: 'linear-gradient(135deg,transparent 46%,rgba(232,184,90,.22) 49%,transparent 52%) 0 0/90px 90px,' + ZG('#2a2622', '#000') },
     v_zumrut: { name: tx('✦ VIP Zümrüt köşk'), price: 0, vip: true, tier: 'vip', fx: ['mum', 'toz'],  a: '#0f5a47', b: '#021510', bg: 'radial-gradient(circle at 50% 50%,transparent 30%,rgba(232,184,90,.14) 31% 33%,transparent 34%) 0 0/70px 70px,' + ZG('#0f5a47', '#021510') }
   };
-  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM }, DEF = { pul: 'klasik', zar: 'klasik', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'ceviz' };
+  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM }, DEF = { pul: 'klasik', zar: 'klasik', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'kabin' };
   BAY[DEF.bay].price = 0;
   function aks() {
     const r = Kit.eco.p.rec = Kit.eco.p.rec || {}, a = r.aks = r.aks || {};
@@ -479,10 +480,11 @@
   const LUX_INCI = 40;
   const luxOwn = () => !!(Kit.eco.p.full || rec().lux);
   const luxOn = () => (luxOwn() && !rec().luxOff) || !!ui.luxTry || !!sceneOf() || (!!Kit.eco.p && !!trial() && trial().kind === 'lux');   // lüks salon kendi dokusu ve masasıyla gelir
+  // Limuzin: görselli zeminin adresi tam yazılır; değişkendeki göreli adres game.css'e göre çözülüyordu (404).
   function applyZem() {   // seçili masa zemini oyun ekranının arkasına; "Açık ekran" seçilirse eski açık görünüm
     const z = ZEM[Kit.eco.p ? onOf('zem') : DEF.zem] || ZEM[DEF.zem], b = document.body, on = !!(z.bg || z.img);
     b.classList.toggle('zem', on);
-    if (on) { b.style.setProperty('--zem-bg', z.img ? 'url(' + z.img + ') center/cover no-repeat' : z.bg); b.style.setProperty('--m-tbl-a', z.a); b.style.setProperty('--m-tbl-b', z.b); }
+    if (on) { b.style.setProperty('--zem-bg', z.img ? 'url(' + new URL(z.img, document.baseURI).href + ') center/cover no-repeat' : z.bg); b.style.setProperty('--m-tbl-a', z.a); b.style.setProperty('--m-tbl-b', z.b); }
     else ['--zem-bg', '--m-tbl-a', '--m-tbl-b'].forEach(v => b.style.removeProperty(v));
     zemFx(on ? z : null);
     return on;
