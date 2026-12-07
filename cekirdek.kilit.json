@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "3",
+ "surum": "9",
  "dosyalar": {
   "oyun/kit/ai.js": {
    "modul": "cekirdek",
@@ -12,7 +12,7 @@
   },
   "oyun/kit/economy.js": {
    "modul": "cekirdek",
-   "ozet": "d4d9b886e8623bf8"
+   "ozet": "c492363c2e2ca00c"
   },
   "oyun/kit/ek.css": {
    "modul": "cekirdek",
@@ -64,7 +64,7 @@
   },
   "oyun/kit/shell.js": {
    "modul": "cekirdek",
-   "ozet": "6219e3bd6251def4"
+   "ozet": "fb44a4e94ade40e8"
   },
   "oyun/kit/ui.js": {
    "modul": "cekirdek",
@@ -72,7 +72,7 @@
   },
   "oyun/kit/vip.js": {
    "modul": "cekirdek",
-   "ozet": "34c9e8d5e3e53b3b"
+   "ozet": "b66f8da4940933d4"
   },
   "oyun/kit/lang/en.js": {
    "modul": "cekirdek",
@@ -120,203 +120,203 @@
   },
   "oyun/kit/lang/af.js": {
    "modul": "diller",
-   "ozet": "bc18be6f5c67cf78"
+   "ozet": "fb3c838e72db52b1"
   },
   "oyun/kit/lang/ar.js": {
    "modul": "diller",
-   "ozet": "1fe400d2312affa3"
+   "ozet": "cbde1f0a01ff9b79"
   },
   "oyun/kit/lang/az.js": {
    "modul": "diller",
-   "ozet": "969ed331e596d63e"
+   "ozet": "97cd96547561efd2"
   },
   "oyun/kit/lang/be.js": {
    "modul": "diller",
-   "ozet": "a3aa667b62d31e25"
+   "ozet": "94a07d5a0a381c20"
   },
   "oyun/kit/lang/bg.js": {
    "modul": "diller",
-   "ozet": "44bf01563db865b2"
+   "ozet": "03bb820e69afd4ea"
   },
   "oyun/kit/lang/bs.js": {
    "modul": "diller",
-   "ozet": "e98084d02ad11431"
+   "ozet": "325a770a469f02d6"
   },
   "oyun/kit/lang/cnr.js": {
    "modul": "diller",
-   "ozet": "3cccc520cb1baba3"
+   "ozet": "c15329281232f293"
   },
   "oyun/kit/lang/cs.js": {
    "modul": "diller",
-   "ozet": "ede23124fdece191"
+   "ozet": "58297b34b3631e10"
   },
   "oyun/kit/lang/da.js": {
    "modul": "diller",
-   "ozet": "6787bb0c94e4e262"
+   "ozet": "c385357d620ccd57"
   },
   "oyun/kit/lang/de.js": {
    "modul": "diller",
-   "ozet": "56e246350abb8709"
+   "ozet": "a27f2a6166a7c6a4"
   },
   "oyun/kit/lang/el.js": {
    "modul": "diller",
-   "ozet": "b644505cc01f2b9d"
+   "ozet": "2b0243da5eb84639"
   },
   "oyun/kit/lang/es.js": {
    "modul": "diller",
-   "ozet": "778f9152a5697940"
+   "ozet": "af426889767c9fa7"
   },
   "oyun/kit/lang/et.js": {
    "modul": "diller",
-   "ozet": "a8bb2f815422f29f"
+   "ozet": "0348e317ac1b2bf7"
   },
   "oyun/kit/lang/fa.js": {
    "modul": "diller",
-   "ozet": "aae4627c1b0a52b3"
+   "ozet": "ba18e03b494fe034"
   },
   "oyun/kit/lang/fi.js": {
    "modul": "diller",
-   "ozet": "03a7776eb2cb51a0"
+   "ozet": "96b915dc1255ed50"
   },
   "oyun/kit/lang/fr.js": {
    "modul": "diller",
-   "ozet": "2e9d96703d9d684d"
+   "ozet": "0ddcfb1e3043f218"
   },
   "oyun/kit/lang/ga.js": {
    "modul": "diller",
-   "ozet": "df2d9c12d3108929"
+   "ozet": "518918c4111bfc04"
   },
   "oyun/kit/lang/he.js": {
    "modul": "diller",
-   "ozet": "f011e5074c9ba994"
+   "ozet": "6ae18d9c176afe79"
   },
   "oyun/kit/lang/hi.js": {
    "modul": "diller",
-   "ozet": "d1e914109e9052ca"
+   "ozet": "134abd92e1fc7289"
   },
   "oyun/kit/lang/hr.js": {
    "modul": "diller",
-   "ozet": "3d1fa11426bca7bf"
+   "ozet": "b77c5a4ae3f8846c"
   },
   "oyun/kit/lang/hu.js": {
    "modul": "diller",
-   "ozet": "d01a7d8b4e2210b4"
+   "ozet": "ce8cc7922314edc5"
   },
   "oyun/kit/lang/hy.js": {
    "modul": "diller",
-   "ozet": "ffefc3a267279c8b"
+   "ozet": "374954e55c077463"
   },
   "oyun/kit/lang/id.js": {
    "modul": "diller",
-   "ozet": "aba46f9f25fc14ab"
+   "ozet": "a4f6b97acb168a1d"
   },
   "oyun/kit/lang/is.js": {
    "modul": "diller",
-   "ozet": "aedf545008c2b834"
+   "ozet": "90adec348a5ffa6e"
   },
   "oyun/kit/lang/it.js": {
    "modul": "diller",
-   "ozet": "adc123ee861ab587"
+   "ozet": "8119d57c601e0869"
   },
   "oyun/kit/lang/ja.js": {
    "modul": "diller",
-   "ozet": "1f5b01c46176f224"
+   "ozet": "867c7377b2c74136"
   },
   "oyun/kit/lang/ka.js": {
    "modul": "diller",
-   "ozet": "2689c35830b4df7e"
+   "ozet": "25c8f0f975476526"
   },
   "oyun/kit/lang/kk.js": {
    "modul": "diller",
-   "ozet": "b7414d8df8e02cec"
+   "ozet": "a7bd07cd7374ca85"
   },
   "oyun/kit/lang/ko.js": {
    "modul": "diller",
-   "ozet": "758964aa303572a4"
+   "ozet": "b495524a892a521e"
   },
   "oyun/kit/lang/lt.js": {
    "modul": "diller",
-   "ozet": "ba2edf9c0a1bba9e"
+   "ozet": "9fc6f2634a61091b"
   },
   "oyun/kit/lang/lv.js": {
    "modul": "diller",
-   "ozet": "91159ecfbe2203cc"
+   "ozet": "5b6ecde1d6ee35be"
   },
   "oyun/kit/lang/mk.js": {
    "modul": "diller",
-   "ozet": "2954fbc81935856e"
+   "ozet": "4f05b38b78981b94"
   },
   "oyun/kit/lang/ms.js": {
    "modul": "diller",
-   "ozet": "0cff13a7f7117ba8"
+   "ozet": "90fdc8f375825b16"
   },
   "oyun/kit/lang/nl.js": {
    "modul": "diller",
-   "ozet": "0b22242898d861c1"
+   "ozet": "1fe6ca0884f383b4"
   },
   "oyun/kit/lang/no.js": {
    "modul": "diller",
-   "ozet": "f7b6c8c5d0027c70"
+   "ozet": "9c8a231f559c7071"
   },
   "oyun/kit/lang/pl.js": {
    "modul": "diller",
-   "ozet": "72cc992506c0f70f"
+   "ozet": "f6b217f033d2d516"
   },
   "oyun/kit/lang/pt.js": {
    "modul": "diller",
-   "ozet": "23a1b67435c4804d"
+   "ozet": "3383a6969d202dfe"
   },
   "oyun/kit/lang/ro.js": {
    "modul": "diller",
-   "ozet": "112e8242c0880775"
+   "ozet": "5da7dd1d71ad2ae4"
   },
   "oyun/kit/lang/ru.js": {
    "modul": "diller",
-   "ozet": "cf638252add3d603"
+   "ozet": "0fdc36c795b4eb09"
   },
   "oyun/kit/lang/sl.js": {
    "modul": "diller",
-   "ozet": "92ea8ddec5bbf953"
+   "ozet": "0591cbea1e27ba58"
   },
   "oyun/kit/lang/sq.js": {
    "modul": "diller",
-   "ozet": "50644ba31e510dd2"
+   "ozet": "fff0de332b6b537b"
   },
   "oyun/kit/lang/sr.js": {
    "modul": "diller",
-   "ozet": "2960959061d624b1"
+   "ozet": "5f07d509037b66db"
   },
   "oyun/kit/lang/sv.js": {
    "modul": "diller",
-   "ozet": "871583daba329d73"
+   "ozet": "0e90e35f0f26ab90"
   },
   "oyun/kit/lang/ta.js": {
    "modul": "diller",
-   "ozet": "d30b2a60d7d1af7f"
+   "ozet": "c47ef2c90f092679"
   },
   "oyun/kit/lang/uk.js": {
    "modul": "diller",
-   "ozet": "bab7a959ca77b849"
+   "ozet": "981527620d6874e5"
   },
   "oyun/kit/lang/uz.js": {
    "modul": "diller",
-   "ozet": "e41e633aaf442e7c"
+   "ozet": "91c1eb096963a61a"
   },
   "oyun/kit/lang/zh.js": {
    "modul": "diller",
-   "ozet": "8082675c667c52a5"
+   "ozet": "bb429fd3a2907639"
   },
   "oyun/kit/alpaybora-network.js": {
    "modul": "ag",
-   "ozet": "f2a5a21ce6c3e912"
+   "ozet": "48a61ebf3e39e206"
   },
   "tools/ag_yerel.py": {
    "modul": "ag",
-   "ozet": "b3f11301e7984bf6"
+   "ozet": "731de665273c59f9"
   },
   "oyun/kit/gorunum.css": {
    "modul": "tavla",
-   "ozet": "e8064331a8a3ed76"
+   "ozet": "a51c33af82c05bd2"
   },
   "oyun/kit/gorunum.js": {
    "modul": "tavla",
@@ -2040,5 +2040,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "d453d41"
+ "gonderim": "0672344"
 }

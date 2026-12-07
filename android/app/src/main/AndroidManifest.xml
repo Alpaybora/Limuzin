@@ -6,6 +6,7 @@
         <package android:name="com.cintemani.cintemani" />
         <package android:name="com.izkapan.izkapan" />
         <package android:name="com.alpaybora.gulbaha" />
+        <package android:name="com.alpaybora.terstavla" />
         <package android:name="com.alpaybora.hapis" />
     </queries>
 
