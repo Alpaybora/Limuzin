@@ -1,4 +1,6 @@
 addLang("pl", {
+ "Wycinanki": "Wycinanki",
+ "Siyah çerçevede renkli kâğıt oyma rozetleri.": "Kolorowe rozety wycinanek na czarnej ramie.",
  "Senin dilinin salonu.": "Sala twojego języka.",
  "Lig teması": "Kolory lig",
  "Her ligde tahtanın rengi değişir": "Każda liga ma własny kolor planszy",
@@ -534,6 +536,7 @@ addLang("pl", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Komentator wyłączony. Dotknij głośnika, aby włączyć go ponownie.",
  "Tebrikler!": "Gratulacje!",
  "Tebrikler! Kazandın!": "Gratulacje! Wygrałeś!",
+ "Kör kum": "Ślepy piasek",
  "Yeniden at": "Ponowny rzut",
  "Hamle oynamadan önce iki zarı yeniden at.": "Rzuć ponownie obiema kośćmi przed ruchem.",
  "Pas": "Pas",
@@ -760,6 +763,9 @@ addLang("pl", {
  "Üç yıldız için": "Warunki trzech gwiazdek",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "Wygraj, zanim przeciwnik zdobędzie {0} punktów; wygraj, nie oddając przeciwnikowi żadnego punktu",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Gratulacje! Wygrałeś mecz {0} – {1}.",
+ "Bedava inci": "Darmowe perły",
+ "Bugün {0} hakkın kaldı": "Dziś zostało {0}",
+ "Reklam izle": "Obejrzyj reklamę",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "Stół wokół planszy. Ruchome stoły delikatnie się poruszają.",
  "Zemin paketleri": "Pakiety stołów",
  "Bütün zeminler": "Wszystkie stoły",
@@ -804,6 +810,7 @@ addLang("pl", {
  "Liglere göre değişenler": "Co zmienia się w każdej lidze",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Na poziomach z czasem każda tura ma własny zegar. Gdy czas minie, tura się kończy, a pozostałe kości przepadają.",
  "Adil zar": "Uczciwe kości",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Kości powstają po kolei z ziarna ustalonego na początku każdej partii; nie zależą od wyniku, poziomu ani zakupów. Twoje własne liczby są w Statystykach kości w profilu.",
  "Dersleri baştan oyna": "Powtórz lekcje",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("pl", {
  "Rakibin zarı": "Kości przeciwnika",
  "Rakibin zarını ayrı seç": "Wybierz kości przeciwnika",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Przeciwnik rzuca kośćmi, które wybierzesz spośród swoich.",
- "Bordo zar": "Bordowe kości"
+ "Bordo zar": "Bordowe kości",
+ "Adın": "Twoje imię",
+ "Kaydet": "Zapisz",
+ "Şimdilik geç": "Na razie pomiń",
+ "Eğitim bitti! Adın ne?": "Trening ukończony! Jak masz na imię?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Wpisz swoje imię; w grze zamiast „Ty” pojawi się twoje imię. Później możesz je zmienić w oknie Nowa gra.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Wpisz imię albo dotknij Na razie pomiń.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Cześć, {0}! Imię możesz zmienić w oknie Nowa gra.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Imię możesz wpisać w dowolnej chwili w oknie Nowa gra."
 });

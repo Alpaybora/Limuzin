@@ -1,4 +1,6 @@
 addLang("id", {
+ "Batik": "Batik",
+ "Soga kahvesi çerçevede kawung deseni, çivit zemin.": "Motif kawung pada bingkai cokelat soga, latar nila.",
  "Senin dilinin salonu.": "Aula bahasamu.",
  "Lig teması": "Warna liga",
  "Her ligde tahtanın rengi değişir": "Setiap liga punya warna papan sendiri",
@@ -534,6 +536,7 @@ addLang("id", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Komentator mati. Ketuk pengeras suara untuk menyalakannya lagi.",
  "Tebrikler!": "Selamat!",
  "Tebrikler! Kazandın!": "Selamat! Kamu menang!",
+ "Kör kum": "Pasir buta",
  "Yeniden at": "Lempar ulang",
  "Hamle oynamadan önce iki zarı yeniden at.": "Lempar ulang kedua dadu sebelum melangkah.",
  "Pas": "Lewati",
@@ -760,6 +763,9 @@ addLang("id", {
  "Üç yıldız için": "Syarat tiga bintang",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "Menang sebelum lawan mencapai {0} poin; menang tanpa memberi lawan satu poin pun",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Selamat! Kamu memenangkan pertandingan {0} – {1}.",
+ "Bedava inci": "Mutiara gratis",
+ "Bugün {0} hakkın kaldı": "Sisa {0} hari ini",
+ "Reklam izle": "Tonton iklan",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "Meja di sekitar papan. Meja bergerak bergerak perlahan.",
  "Zemin paketleri": "Paket meja",
  "Bütün zeminler": "Semua meja",
@@ -804,6 +810,7 @@ addLang("id", {
  "Liglere göre değişenler": "Apa yang berubah di setiap liga",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Di level berwaktu, setiap giliran punya jamnya sendiri. Saat waktu habis giliran berakhir dan sisa dadu hangus.",
  "Adil zar": "Dadu yang adil",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Dadu dibuat berurutan dari benih yang ditetapkan di awal setiap babak; tidak bergantung pada skor, level, atau pembelian. Angkamu sendiri ada di Statistik dadu di profil.",
  "Dersleri baştan oyna": "Ulangi pelajaran",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("id", {
  "Rakibin zarı": "Dadu lawan",
  "Rakibin zarını ayrı seç": "Pilih dadu lawan",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Lawanmu melempar dengan dadu yang kamu pilih dari milikmu.",
- "Bordo zar": "Dadu merah marun"
+ "Bordo zar": "Dadu merah marun",
+ "Adın": "Namamu",
+ "Kaydet": "Simpan",
+ "Şimdilik geç": "Lewati dulu",
+ "Eğitim bitti! Adın ne?": "Latihan selesai! Siapa namamu?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Tulis namamu; di permainan namamu akan muncul menggantikan \"Kamu\". Nanti kamu bisa mengubahnya di jendela Permainan baru.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Tulis namamu atau ketuk Lewati dulu.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Halo {0}! Kamu bisa mengubah namamu di jendela Permainan baru.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Kamu bisa menulis namamu kapan saja di jendela Permainan baru."
 });

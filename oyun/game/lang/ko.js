@@ -1,4 +1,6 @@
 addLang("ko", {
+ "Najeon": "나전칠기",
+ "Siyah lake üstünde sedef bulutlar.": "검은 옻칠 위의 자개 구름.",
  "Senin dilinin salonu.": "당신의 언어 홀.",
  "Lig teması": "리그 테마",
  "Her ligde tahtanın rengi değişir": "리그마다 보드 색이 바뀝니다",
@@ -534,6 +536,7 @@ addLang("ko", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "내레이터를 껐습니다. 스피커를 탭하면 다시 켜집니다.",
  "Tebrikler!": "축하해요!",
  "Tebrikler! Kazandın!": "축하해요! 이겼어요!",
+ "Kör kum": "보이지 않는 모래",
  "Yeniden at": "다시 굴리기",
  "Hamle oynamadan önce iki zarı yeniden at.": "움직이기 전에 두 주사위를 다시 굴립니다.",
  "Pas": "패스",
@@ -760,6 +763,9 @@ addLang("ko", {
  "Üç yıldız için": "별 세 개 조건",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "상대가 {0}점에 이르기 전에 이기기, 1점도 주지 않고 이기기",
  "Tebrikler! Maçı {0} – {1} kazandın.": "축하해요! {0} – {1}(으)로 매치에서 이겼어요.",
+ "Bedava inci": "무료 진주",
+ "Bugün {0} hakkın kaldı": "오늘 {0}회 남음",
+ "Reklam izle": "광고 보기",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "보드 주변의 테이블 면. 라이브 면은 부드럽게 움직입니다.",
  "Zemin paketleri": "테이블 면 팩",
  "Bütün zeminler": "모든 테이블 면",
@@ -804,6 +810,7 @@ addLang("ko", {
  "Liglere göre değişenler": "리그별 차이",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "시간 제한이 있는 레벨에서는 차례마다 시계가 따로 갑니다. 시간이 다하면 차례가 끝나고 남은 주사위는 사라집니다.",
  "Adil zar": "공정한 주사위",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "주사위는 각 게임 시작 때 정해진 시드로부터 차례로 만들어집니다. 점수, 레벨, 구매에 따라 달라지지 않습니다. 내 수치는 프로필의 ‘주사위 통계’에서 볼 수 있습니다.",
  "Dersleri baştan oyna": "레슨 다시 하기",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("ko", {
  "Rakibin zarı": "상대의 주사위",
  "Rakibin zarını ayrı seç": "상대의 주사위 고르기",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "상대는 내가 가진 주사위 중에서 고른 것으로 굴립니다.",
- "Bordo zar": "버건디 주사위"
+ "Bordo zar": "버건디 주사위",
+ "Adın": "내 이름",
+ "Kaydet": "저장",
+ "Şimdilik geç": "지금은 건너뛰기",
+ "Eğitim bitti! Adın ne?": "훈련 완료! 이름이 뭐예요?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "이름을 입력하세요. 게임에서 '나' 대신 이름이 표시됩니다. 나중에 새 게임 창에서 바꿀 수 있어요.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "이름을 입력하거나 '지금은 건너뛰기'를 누르세요.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "안녕하세요, {0}님! 이름은 새 게임 창에서 바꿀 수 있어요.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "이름은 언제든 새 게임 창에서 입력할 수 있어요."
 });

@@ -1,4 +1,6 @@
 addLang("he", {
+ "Akdeniz taşı": "אבן ים תיכונית",
+ "Kireçtaşı çerçeve, zeytin yeşili zemin, zeytin dalları.": "מסגרת אבן גיר, משטח ירוק זית וענפי זית.",
  "Senin dilinin salonu.": "האולם של השפה שלך.",
  "Lig teması": "צבעי הליגות",
  "Her ligde tahtanın rengi değişir": "לכל ליגה צבע לוח משלה",
@@ -534,6 +536,7 @@ addLang("he", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "הפרשן כבוי. הקש על הרמקול כדי להפעיל אותו שוב.",
  "Tebrikler!": "מזל טוב!",
  "Tebrikler! Kazandın!": "מזל טוב! ניצחת!",
+ "Kör kum": "חול עיוור",
  "Yeniden at": "הטלה חוזרת",
  "Hamle oynamadan önce iki zarı yeniden at.": "הטל שוב את שתי הקוביות לפני שאתה זז.",
  "Pas": "דילוג",
@@ -760,6 +763,9 @@ addLang("he", {
  "Üç yıldız için": "תנאים לשלושה כוכבים",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "נצח לפני שהיריב מגיע ל־{0} נקודות; נצח בלי לתת ליריב אף נקודה",
  "Tebrikler! Maçı {0} – {1} kazandın.": "מזל טוב! ניצחת במשחק {0} – {1}.",
+ "Bedava inci": "פנינים בחינם",
+ "Bugün {0} hakkın kaldı": "נותרו היום {0}",
+ "Reklam izle": "צפה בפרסומת",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "השולחן מסביב ללוח. שולחנות נעים זזים בעדינות.",
  "Zemin paketleri": "חבילות שולחנות",
  "Bütün zeminler": "כל השולחנות",
@@ -804,6 +810,7 @@ addLang("he", {
  "Liglere göre değişenler": "מה משתנה בכל ליגה",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "בשלבים עם זמן לכל תור יש שעון משלו. כשהזמן נגמר, התור מסתיים והקוביות שנותרו מתבטלות.",
  "Adil zar": "קוביות הוגנות",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "הקוביות נוצרות לפי הסדר מזרע שנקבע בתחילת כל משחקון; הן לא תלויות בתוצאה, בשלב או ברכישות. המספרים שלך מופיעים בסטטיסטיקת הקוביות בפרופיל.",
  "Dersleri baştan oyna": "חזור על השיעורים",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("he", {
  "Rakibin zarı": "הקוביות של היריב",
  "Rakibin zarını ayrı seç": "בחר את הקוביות של היריב",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "היריב מטיל את הקוביות שתבחר מבין שלך.",
- "Bordo zar": "קוביות בורדו"
+ "Bordo zar": "קוביות בורדו",
+ "Adın": "השם שלך",
+ "Kaydet": "שמירה",
+ "Şimdilik geç": "דלג בינתיים",
+ "Eğitim bitti! Adın ne?": "האימון הסתיים! איך קוראים לך?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "כתוב את שמך; במשחק יופיע שמך במקום „אתה”. אפשר לשנות אותו אחר כך בחלון משחק חדש.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "כתוב את שמך או הקש על „דלג בינתיים”.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "שלום {0}! אפשר לשנות את שמך בחלון משחק חדש.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "אפשר לכתוב את שמך בכל עת בחלון משחק חדש."
 });

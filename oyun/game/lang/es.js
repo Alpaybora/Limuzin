@@ -1,4 +1,6 @@
 addLang("es", {
+ "Talavera": "Talavera",
+ "Pişmiş toprak çerçeve, kobalt ve sarı çiniler.": "Marco de terracota, azulejos cobalto y amarillos.",
  "Senin dilinin salonu.": "El salón de tu idioma.",
  "Lig teması": "Tema de liga",
  "Her ligde tahtanın rengi değişir": "El tablero cambia de color en cada liga",
@@ -534,6 +536,7 @@ addLang("es", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Narrador desactivado. Toca el altavoz para volver a activarlo.",
  "Tebrikler!": "¡Enhorabuena!",
  "Tebrikler! Kazandın!": "¡Enhorabuena! ¡Ganaste!",
+ "Kör kum": "Arena ciega",
  "Yeniden at": "Volver a tirar",
  "Hamle oynamadan önce iki zarı yeniden at.": "Vuelve a tirar ambos dados antes de mover.",
  "Pas": "Pasar",
@@ -760,6 +763,9 @@ addLang("es", {
  "Üç yıldız için": "Para tres estrellas",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "gana antes de que tu rival llegue a {0} puntos; gana sin ceder ningún punto",
  "Tebrikler! Maçı {0} – {1} kazandın.": "¡Enhorabuena! Ganaste el partido {0} – {1}.",
+ "Bedava inci": "Perlas gratis",
+ "Bugün {0} hakkın kaldı": "quedan {0} hoy",
+ "Reklam izle": "Ver un anuncio",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "La superficie de la mesa alrededor del tablero. Las vivas se mueven suavemente.",
  "Zemin paketleri": "Packs de superficies",
  "Bütün zeminler": "Todas las superficies",
@@ -804,6 +810,7 @@ addLang("es", {
  "Liglere göre değişenler": "Qué cambia según la liga",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "En los niveles con tiempo, el reloj corre aparte para cada turno. Cuando se acaba, el turno termina y los dados restantes se pierden.",
  "Adil zar": "Dados justos",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Los dados se generan en orden a partir de una semilla fijada al inicio de cada partida; no dependen del marcador, del nivel ni de las compras. Tus propias cifras están en «Estadísticas de dados» en el Perfil.",
  "Dersleri baştan oyna": "Repetir las lecciones",
  "Şeş beş!": "¡Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("es", {
  "Rakibin zarı": "Dados del rival",
  "Rakibin zarını ayrı seç": "Elige los dados del rival",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Tu rival tira con los dados que elijas entre los tuyos.",
- "Bordo zar": "Dados burdeos"
+ "Bordo zar": "Dados burdeos",
+ "Adın": "Tu nombre",
+ "Kaydet": "Guardar",
+ "Şimdilik geç": "Saltar por ahora",
+ "Eğitim bitti! Adın ne?": "¡Entrenamiento terminado! ¿Cómo te llamas?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Escribe tu nombre; en el juego aparecerá tu nombre en lugar de «Tú». Puedes cambiarlo luego en la ventana Nueva partida.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Escribe tu nombre o toca Saltar por ahora.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "¡Hola, {0}! Puedes cambiar tu nombre en la ventana Nueva partida.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Puedes escribir tu nombre cuando quieras en la ventana Nueva partida."
 });

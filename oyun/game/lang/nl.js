@@ -1,4 +1,6 @@
 addLang("nl", {
+ "Delft mavisi": "Delfts blauw",
+ "Beyaz porselen çerçevede Delft çinileri.": "Delftse tegels op een wit porseleinen kader.",
  "Senin dilinin salonu.": "De hal van jouw taal.",
  "Lig teması": "Competitiekleuren",
  "Her ligde tahtanın rengi değişir": "Elke competitie heeft een eigen bordkleur",
@@ -534,6 +536,7 @@ addLang("nl", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Commentator uit. Tik op de luidspreker om hem weer aan te zetten.",
  "Tebrikler!": "Gefeliciteerd!",
  "Tebrikler! Kazandın!": "Gefeliciteerd! Je hebt gewonnen!",
+ "Kör kum": "Blind zand",
  "Yeniden at": "Opnieuw gooien",
  "Hamle oynamadan önce iki zarı yeniden at.": "Gooi beide dobbelstenen opnieuw voordat je zet.",
  "Pas": "Overslaan",
@@ -760,6 +763,9 @@ addLang("nl", {
  "Üç yıldız için": "Voorwaarden voor drie sterren",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "Win voordat je tegenstander {0} punten haalt; win zonder je tegenstander één punt te geven",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Gefeliciteerd! Je hebt de partij gewonnen met {0} – {1}.",
+ "Bedava inci": "Gratis parels",
+ "Bugün {0} hakkın kaldı": "Nog {0} vandaag",
+ "Reklam izle": "Advertentie bekijken",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "De tafel rond het bord. Bewegende tafels bewegen zachtjes.",
  "Zemin paketleri": "Tafelpakketten",
  "Bütün zeminler": "Alle tafels",
@@ -804,6 +810,7 @@ addLang("nl", {
  "Liglere göre değişenler": "Wat er per competitie verandert",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Op niveaus met tijd heeft elke beurt een eigen klok. Is de tijd op, dan eindigt de beurt en vervallen de resterende dobbelstenen.",
  "Adil zar": "Eerlijke dobbelstenen",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Dobbelstenen worden op volgorde gemaakt uit een zaad dat aan het begin van elk spel vastligt; ze hangen niet af van de stand, het niveau of aankopen. Je eigen cijfers staan onder Dobbelsteenstatistieken in je profiel.",
  "Dersleri baştan oyna": "Lessen opnieuw volgen",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("nl", {
  "Rakibin zarı": "Dobbelstenen van de tegenstander",
  "Rakibin zarını ayrı seç": "Kies de dobbelstenen van je tegenstander",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Je tegenstander gooit met de dobbelstenen die jij uit je eigen kiest.",
- "Bordo zar": "Bordeauxrode dobbelstenen"
+ "Bordo zar": "Bordeauxrode dobbelstenen",
+ "Adın": "Je naam",
+ "Kaydet": "Opslaan",
+ "Şimdilik geç": "Nu overslaan",
+ "Eğitim bitti! Adın ne?": "Training klaar! Hoe heet je?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Typ je naam; in het spel staat dan je naam in plaats van ‘Jij’. Je kunt hem later wijzigen in het venster Nieuwe partij.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Typ je naam of tik op Nu overslaan.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Hallo {0}! Je kunt je naam wijzigen in het venster Nieuwe partij.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Je kunt je naam altijd typen in het venster Nieuwe partij."
 });

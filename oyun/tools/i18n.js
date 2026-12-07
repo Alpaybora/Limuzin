@@ -12,11 +12,16 @@ R.STAGES.forEach(s => { if (s) keys.add(s.name); }); R.LIGS.forEach(l => { if (l
 if (process.argv[2] === '--keys') { console.log(JSON.stringify([...keys], null, 1)); process.exit(0); }
 let bad = 0;
 // Çekirdeğin ortak sözlüğünde bulunan anahtarlar (Sen, Usta gibi) oyunun sözlüğünde aranmaz.
+// Oyunun sözlüğünde olup oyunun öteki dosyalarında (game/*.js: kurallar, vitrin, dönem, dersler) ya da ortak çekirdekte (kit/*.js) geçen metinler de kullanılıyor sayılır:
+// adları çalışma anında tx() ile çevrilir; çekirdek sözlüğünde çevirisi olmayan çekirdek metinleri oyunun sözlüğünden çevrilir.
+const disSrc = fs.readdirSync(path.join(root, 'game')).filter(f => f.endsWith('.js') && f !== 'diller.js').map(f => path.join(root, 'game', f)).concat([path.join(root, 'config.js')]).concat(fs.readdirSync(path.join(root, 'kit')).filter(f => f.endsWith('.js') && f !== 'diller.js').map(f => path.join(root, 'kit', f)))
+  .filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+const disarida = k => disSrc.includes(k) || disSrc.includes(JSON.stringify(k).slice(1, -1)) || disSrc.includes(k.replace(/'/g, "\\'"));
 const kitEn = (() => { let d = {}; new Function('addLang', fs.readFileSync(path.join(root, 'kit', 'lang', 'en.js'), 'utf8'))((c, x) => { Object.assign(d, x); }); return d; })();
 for (const f of fs.readdirSync(path.join(root, 'game', 'lang'))) {
   const dict = {}; const addLang = (code, d) => { Object.assign(dict, d); };   // birden çok blok birleşir
   new Function('addLang', fs.readFileSync(path.join(root, 'game', 'lang', f), 'utf8'))(addLang);
-  const full = f === 'en.js', miss = [...keys].filter(k => !(k in dict) && !(k in kitEn)), extra = Object.keys(dict).filter(k => !keys.has(k)), broken = [];
+  const full = f === 'en.js', miss = [...keys].filter(k => !(k in dict) && !(k in kitEn)), extra = Object.keys(dict).filter(k => !keys.has(k) && !disarida(k)), broken = [];
   for (const k in dict) { const a = (k.match(/\{\d\}/g) || []).sort().join(), b = (dict[k].match(/\{\d\}/g) || []).sort().join(); if (a !== b) broken.push(k); }
   if (full && miss.length) { bad++; console.log(f, 'EKSİK', miss.length); miss.forEach(k => console.log('   ', JSON.stringify(k))); }
   if (extra.length) { bad++; console.log(f, 'KULLANILMAYAN', extra.length); extra.forEach(k => console.log('   ', JSON.stringify(k))); }

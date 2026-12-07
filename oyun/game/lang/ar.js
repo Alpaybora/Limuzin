@@ -1,4 +1,6 @@
 addLang("ar", {
+ "Arabesk": "أرابيسك",
+ "Ceviz çerçevede sekiz kollu yıldız örgüsü, firuze zemin.": "نجمة ثمانية متشابكة على إطار من الجوز، وأرضية فيروزية.",
  "Senin dilinin salonu.": "قاعة لغتك.",
  "Lig teması": "سمة الدوري",
  "Her ligde tahtanın rengi değişir": "تتغير ألوان اللوحة في كل دوري",
@@ -534,6 +536,7 @@ addLang("ar", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "الراوي متوقف. المس مكبر الصوت لتشغيله مجددًا.",
  "Tebrikler!": "تهانينا!",
  "Tebrikler! Kazandın!": "تهانينا! لقد فزت!",
+ "Kör kum": "الرمل الأعمى",
  "Yeniden at": "إعادة الرمي",
  "Hamle oynamadan önce iki zarı yeniden at.": "أعد رمي النردين قبل أن تنقل.",
  "Pas": "تمرير",
@@ -760,6 +763,9 @@ addLang("ar", {
  "Üç yıldız için": "لثلاث نجوم",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "افز قبل أن يبلغ خصمك {0} نقاط؛ افز دون أن تتنازل عن نقطة",
  "Tebrikler! Maçı {0} – {1} kazandın.": "تهانينا! فزت بالمباراة {0} – {1}.",
+ "Bedava inci": "لؤلؤ مجاني",
+ "Bugün {0} hakkın kaldı": "تبقّى {0} اليوم",
+ "Reklam izle": "شاهد إعلانًا",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "سطح الطاولة حول اللوحة. الحية منها تتحرك بلطف.",
  "Zemin paketleri": "حزم الأسطح",
  "Bütün zeminler": "كل الأسطح",
@@ -804,6 +810,7 @@ addLang("ar", {
  "Liglere göre değişenler": "ما يتغيّر في كل دوري",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "في المستويات المؤقتة يجري المؤقت لكل دورة على حدة. حين ينتهي تنتهي الدورة ويضيع النرد المتبقي.",
  "Adil zar": "نرد عادل",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "يُولَّد النرد بالترتيب من بذرة تُحدَّد في بداية كل دور؛ ولا يعتمد على النتيجة ولا المستوى ولا المشتريات. أرقامك في «إحصاءات النرد» في الملف الشخصي.",
  "Dersleri baştan oyna": "أعد الدروس",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("ar", {
  "Rakibin zarı": "نرد الخصم",
  "Rakibin zarını ayrı seç": "اختر نرد خصمك",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "يرمي خصمك بالنرد الذي تختاره مما تملكه.",
- "Bordo zar": "نرد عنابي"
+ "Bordo zar": "نرد عنابي",
+ "Adın": "اسمك",
+ "Kaydet": "حفظ",
+ "Şimdilik geç": "تخطَّ الآن",
+ "Eğitim bitti! Adın ne?": "انتهى التدريب! ما اسمك؟",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "اكتب اسمك؛ سيظهر اسمك في اللعبة بدلًا من «أنت». يمكنك تغييره لاحقًا من نافذة «لعبة جديدة».",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "اكتب اسمك أو اضغط «تخطَّ الآن».",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "مرحبًا {0}! يمكنك تغيير اسمك من نافذة «لعبة جديدة».",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "يمكنك كتابة اسمك في أي وقت من نافذة «لعبة جديدة»."
 });

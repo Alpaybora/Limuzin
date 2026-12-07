@@ -1,4 +1,6 @@
 addLang("ja", {
+ "Sakura lakesi": "桜の漆",
+ "Siyah lake çerçeve, çivit zemin, kiraz çiçekleri.": "黒漆の枠、藍の盤面、桜の花。",
  "Senin dilinin salonu.": "あなたの言語のホール。",
  "Lig teması": "リーグのテーマ",
  "Her ligde tahtanın rengi değişir": "リーグごとにボードの色が変わります",
@@ -534,6 +536,7 @@ addLang("ja", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "ナレーターをオフにしました。スピーカーをタップすると再びオンになります。",
  "Tebrikler!": "おめでとう！",
  "Tebrikler! Kazandın!": "おめでとう！ 勝利です！",
+ "Kör kum": "見えない砂",
  "Yeniden at": "振り直し",
  "Hamle oynamadan önce iki zarı yeniden at.": "動かす前に両方のダイスを振り直します。",
  "Pas": "パス",
@@ -760,6 +763,9 @@ addLang("ja", {
  "Üç yıldız için": "星3つの条件",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "相手が{0}点に達する前に勝つ。1点も与えずに勝つ",
  "Tebrikler! Maçı {0} – {1} kazandın.": "おめでとう！ {0} – {1}でマッチに勝ちました。",
+ "Bedava inci": "無料の真珠",
+ "Bugün {0} hakkın kaldı": "今日あと{0}回",
+ "Reklam izle": "広告を見る",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "ボードの周りのテーブル面。ライブのものはゆっくり動きます。",
  "Zemin paketleri": "テーブル面パック",
  "Bütün zeminler": "すべてのテーブル面",
@@ -804,6 +810,7 @@ addLang("ja", {
  "Liglere göre değişenler": "リーグごとの違い",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "時間制限のあるレベルでは、時計は手番ごとに別々に進みます。時間切れになると手番は終わり、残りのダイスは失われます。",
  "Adil zar": "公正なダイス",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "ダイスは各ゲームの開始時に決まるシードから順番に生成されます。スコア、レベル、購入には左右されません。自分の数値はプロフィールの「ダイス統計」で確認できます。",
  "Dersleri baştan oyna": "レッスンをやり直す",
  "Şeş beş!": "Şeş beş！",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("ja", {
  "Rakibin zarı": "相手のサイコロ",
  "Rakibin zarını ayrı seç": "相手のサイコロを選ぶ",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "相手は、あなたが持っているサイコロから選んだもので振ります。",
- "Bordo zar": "ボルドーのサイコロ"
+ "Bordo zar": "ボルドーのサイコロ",
+ "Adın": "あなたの名前",
+ "Kaydet": "保存",
+ "Şimdilik geç": "今はスキップ",
+ "Eğitim bitti! Adın ne?": "トレーニング完了！お名前は？",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "名前を入力してください。ゲーム内で「あなた」の代わりに名前が表示されます。あとで「新しいゲーム」画面で変更できます。",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "名前を入力するか、「今はスキップ」をタップしてください。",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "こんにちは、{0}さん！名前は「新しいゲーム」画面で変更できます。",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "名前はいつでも「新しいゲーム」画面で入力できます。"
 });

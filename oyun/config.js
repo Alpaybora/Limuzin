@@ -4,6 +4,7 @@ window.GAMECFG = {
   DEV_TOOLS: false,    // "Test: ..." kısayollarını gösterir (tüm seviyeleri aç, akçe ve inci ekle, ilerlemeyi sıfırla). Test grubu ve mağaza sürümünde false.
   DENEME_ALIM: false,  // mağaza bağlantısı yokken deneme satın alımı ve prototip reklamı. Test grubunda true; MAĞAZA SÜRÜMÜNDE MUTLAKA false (yoksa her şey bedava alınır).
   SINIRSIZ_INCI: false, // geliştirme dönemi: inci harcanınca azalmaz, kesede ∞ yazar (kit/economy.js). MAĞAZA SÜRÜMÜNDE MUTLAKA false; kapatılınca bu ayarla oynanmış kayıtlar sıfırlanır.
+  TUM_ESYA: false,     // yayın öncesi önizleme (kullanıcı, 6 Aralık 2026): bütün eşyalar satın almadan kullanılır (kit/economy.js). MAĞAZA SÜRÜMÜNDE MUTLAKA false; kapatılınca bu ayarla oynanmış kayıtlar sıfırlanır.
   // Yasal bağlantılar (App Store 3.1.2 ve 5.1.1(i)): Profil'de ve üyelik satın alınan her yerde görünür.
   // gizlilik: Gizlilik politikası adresi. YAYINDAN ÖNCE DOLDURULMALI (App Store Connect'teki adresle aynı). Boşken bağlantı görünmez.
   // kosullar: boşsa Apple'ın standart kullanıcı sözleşmesi (EULA) açılır.

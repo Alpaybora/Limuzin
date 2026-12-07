@@ -142,6 +142,7 @@
   PKA('pk_zeytin', 'karma20', tx('Madalyon · Kahve'), 'kahve'); PKA('pk_fener', 'karma20', tx('Madalyon · Tavus'), 'tavus');
   // ---------- VIP görünüm (kit/vip.js): yalnız Kulüp üyelerine; satılmaz, hediye edilmez. Üyelik bitince seçim varsayılana döner ----------
   const vipOn = () => !!(Kit.vip && Kit.vip.on());
+  const vipEsya = () => !!(Kit.vip && (Kit.vip.gorunum ? Kit.vip.gorunum() : Kit.vip.on()));   // VIP görünüm öğeleri: üyelikle; yayın öncesi önizlemede (TUM_ESYA) herkese
   const VIPSET = { name: tx('✦ VIP salonu'), desc: tx('Siyah lake çerçevede altın rumi, zümrüt kadife, altın ve fildişi haneler, mum ışığı. Yalnız VIP üyelerine.'), price: 0, tier: 'vip', vip: true, scene: 'saray', mat: ['metal', 'sedef'], pat: 'rumi', patc: ['#d9b04c', '#fff1c4'], swatch: '--frame',
     vars: GV.vars({ frame: '#0d0b0a', field: '#0f2c24', a: '#dcb455', b: '#efe6d2', tbl: ['#1e170e', '#050403'], acc: '#f0cf6a', tx: [0.2, 0.3, 0.55, 0], pf: 0.9, pc: 0 }) };
   { const o = Object.assign({}, SETS); Object.keys(SETS).forEach(k => delete SETS[k]); SETS.lig = o.lig; SETS.vip = VIPSET; Object.assign(SETS, o); }   // çarşıda lig temasından hemen sonra
@@ -292,7 +293,7 @@
   BAY[DEF.bay].price = 0;
   function aks() {
     const r = Kit.eco.p.rec = Kit.eco.p.rec || {}, a = r.aks = r.aks || {};
-    for (const k in DEF) { if (!a[k]) a[k] = { own: [DEF[k]], on: DEF[k] }; if (!AKS[k][a[k].on] || (AKS[k][a[k].on].vip && !vipOn())) a[k].on = DEF[k]; }
+    for (const k in DEF) { if (!a[k]) a[k] = { own: [DEF[k]], on: DEF[k] }; if (!AKS[k][a[k].on] || (AKS[k][a[k].on].vip && !vipEsya())) a[k].on = DEF[k]; }
     if (!a.ses.yeni) {   // kaldırılan anlatıcılar: inciyle alınmış olanların bedeli bir kez geri
       const GONE = { s_usta: 60, s_sultan: 60, s_beyefendi: 60 }; let n = 0;
       a.ses.own = a.ses.own.filter(id => { if (SES[id]) return true; n += GONE[id] || 0; return false; }); if (!a.ses.own.length) a.ses.own = [DEF.ses];
@@ -308,7 +309,7 @@
   }
   // pdHas: süreli hediye paketindeki öğe (aşağıda "Süreli hediye paketi"). pdReal > 0 iken yalnız gerçek sahiplik sayılır (fiyat, "Sahipsin" yazısı).
   let pdReal = 0, pdHas = () => false;
-  const owns = (k, id) => AKS[k][id].vip ? vipOn() : Kit.eco.p.full || AKS[k][id].price === 0 || aks()[k].own.indexOf(id) >= 0 || (!pdReal && pdHas(k, id));
+  const owns = (k, id) => AKS[k][id].vip ? vipEsya() : Kit.eco.p.full || AKS[k][id].price === 0 || aks()[k].own.indexOf(id) >= 0 || (!pdReal && pdHas(k, id));
   const rec = () => (Kit.eco.p.rec = Kit.eco.p.rec || {});
   // Hediye denemesi: bir maçlığına seçilen zar, pul ya da tahta. Kayıt maçın zar tohumuna bağlıdır; maç bitince ya da başka maç başlayınca kendiliğinden düşer.
   const trial = () => { if (!Kit.eco.p || !S) return null; const t = rec().deneme; return t && S && S.G && S.G.seed === t.seed && !S.G.ders ? t : null; };
@@ -789,7 +790,7 @@
       + '<span class="frb"><button class="btn sm pri" data-act="zar-o-sec" type="button">' + tx('Rakibin zarı') + '</button></span></div></div></div>';
   }
   function showZarO() {
-    const sec = zarO(), ids = Object.keys(ZAR).filter(id => owns('zar', id) && !(ZAR[id].vip && !vipOn()));
+    const sec = zarO(), ids = Object.keys(ZAR).filter(id => owns('zar', id) && !(ZAR[id].vip && !vipEsya()));
     const kart = (id, prev, ad) => { const on = (id || null) === sec; return '<div class="it">' + prev + '<div class="tx"><b>' + esc(ad) + '</b></div>'
       + (on ? '<button class="btn sm" type="button" disabled>' + tx('Seçili') + '</button>' : '<button class="btn sm" data-act="zar-o" data-val="' + (id || '') + '" type="button">' + tx('Seç') + '</button>') + '</div>'; };
     Kit.openDlg('<h2 id="dlgT">' + tx('Rakibin zarını ayrı seç') + '</h2>'
@@ -809,7 +810,7 @@
   }
   function showTas(P, msg) {
     const a = aks(), sec = tasRef(P), diger = tasRef(1 - P), h = tasHak();
-    const grup = ui.tasGrup || 'tas', refs = []; Object.keys(PUL).forEach(id => { if (PUL[id].flag || (PUL[id].vip && !vipOn()) || (PUL[id].pk && !owns('pul', id)) || !PUL[id].ava !== (grup === 'tas')) return; (PUL[id].ava ? [0] : [0, 1]).forEach(i => refs.push(id + ':' + i)); });
+    const grup = ui.tasGrup || 'tas', refs = []; Object.keys(PUL).forEach(id => { if (PUL[id].flag || (PUL[id].vip && !vipEsya()) || (PUL[id].pk && !owns('pul', id)) || !PUL[id].ava !== (grup === 'tas')) return; (PUL[id].ava ? [0] : [0, 1]).forEach(i => refs.push(id + ':' + i)); });
     refs.sort((x, y) => (tasSahip(y) ? 1 : 0) - (tasSahip(x) ? 1 : 0));
     const dc = PUL[diger.split(':')[0]].c[+diger.split(':')[1]][0], benz = r => kOran(PUL[r.split(':')[0]].c[+r.split(':')[1]][0], dc) < 1.5;
     const kart = r => { const id = r.split(':')[0], own = tasSahip(r), on = r === sec, fiyat = tasFiyat(id);
@@ -1106,7 +1107,7 @@
     gb.style.setProperty('--vn-sh', acik ? '0 1px 0 rgba(255,255,255,.55)' : '0 1px 2px rgba(0,0,0,.8)');
   }
   function skin(G) {
-    if (Kit.eco.p && SETS[Kit.eco.p.set] && SETS[Kit.eco.p.set].vip && !vipOn()) { Kit.eco.p.set = 'lig'; Kit.eco.save(); }   // üyelik bitti: VIP tahtası bırakılır
+    if (Kit.eco.p && SETS[Kit.eco.p.set] && SETS[Kit.eco.p.set].vip && !vipEsya()) { Kit.eco.p.set = 'lig'; Kit.eco.save(); }   // üyelik bitti: VIP tahtası bırakılır
     document.body.classList.toggle('vipmasa', !!(G && G.vip));
     const a = aks(), pon = onOf('pul'), zon = onOf('zar'), TP = [tasOf(0), tasOf(1)], pc = TP.map(t => PUL[t[0]].c[t[1]]), zc = ZAR[zon].c, root = document.documentElement.style;
     pc.forEach((c, P) => {
@@ -2349,7 +2350,7 @@
     else if (v === 'ac') delete r.luxOff;
     Kit.eco.save(); Kit.eco.paint(); applyLux(); S.render(); S.showShop();
   });
-  Kit.on('vip-giy', () => { if (!vipOn()) return; const a = aks(); ['pul', 'zar', 'av'].forEach(k => { a[k].on = 'vip'; }); Kit.eco.useSet('vip'); Kit.eco.save(); Kit.sfx('take'); skin(S.G); S.render(); Kit.vip.show(); });
+  Kit.on('vip-giy', () => { if (!vipEsya()) return; const a = aks(); ['pul', 'zar', 'av'].forEach(k => { a[k].on = 'vip'; }); Kit.eco.useSet('vip'); Kit.eco.save(); Kit.sfx('take'); skin(S.G); S.render(); Kit.vip.show(); });
   Kit.on('aks', b => { const fromOwn = Kit.dlg.kind === 'sahip', fromVip = Kit.dlg.kind === 'vip';
     const q = b.dataset.val.split(':'), kind = q[0], id = q[1], a = aks(), it = AKS[kind][id];
     if (kind === 'pul' && it.ava) { if (!tasSahip(id + ':0')) return; tasUygula(0, id + ':0'); (fromOwn ? S.showOwned() : S.showShop()); return; }   // avatarlı pul tek taştır: kendi taşın olur
@@ -2407,9 +2408,32 @@
     if (Kit.olc) Kit.olc('ders_cikis', { son: rec().ders || 0, ilk: rec().okul ? 0 : 1 });   // son: tamamlanan ders sayısı; ilk: ilk açılış dersleri mi
     rec().okul = 1;
     const back = rec().askida; delete rec().askida; Kit.eco.save();
-    if (back) { Kit.gen++; Kit.closeDlg(); S.G = back; window.GAME.reset(back); S.say(tx('Eğitim bitti; maçın kaldığı yerden sürüyor.')); S.render(); S.proceed(); return; }
-    S.opts.train = true; S.startGame();
+    if (back) { Kit.gen++; Kit.closeDlg(); S.G = back; window.GAME.reset(back); S.say(tx('Eğitim bitti; maçın kaldığı yerden sürüyor.')); S.render(); S.proceed(); adSor(); return; }
+    S.opts.train = true; S.startGame(); adSor();
   }
+  // Gulbaha v81'den (Ters Tavla v83). Eğitimden sonra bir kez: oyuncu adını yazar; ad "Sen" yerine görünür. Boş bırakılırsa "Sen" kalır. Ad yalnız cihazda tutulur.
+  function adSor(n) {
+    const r = rec(); if (r.adSordu || Kit.adTemiz(r.myName)) return;
+    n = n || 0;
+    setTimeout(() => {
+      if (n > 20 || Kit.adTemiz(r.myName)) return;
+      if (Kit.dlg.kind || !S.G || S.G.ders != null) { adSor(n + 1); return; }   // başka pencere açıksa (hediye, teklif) kapanınca sorulur
+      r.adSordu = 1; Kit.eco.save();
+      Kit.openDlg('<h2 id="dlgT">' + tx('Eğitim bitti! Adın ne?') + '</h2><p>' + tx('Adını yaz; oyunda "Sen" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.') + '</p>'
+        + '<div class="fld"><label for="adSorInp">' + tx('Adın') + '</label><input class="adin" id="adSorInp" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="' + esc(tx('Sen')) + '" aria-label="' + esc(tx('Adın')) + '"></div>'
+        + '<div class="foot"><button class="btn" data-act="ad-gec" type="button">' + tx('Şimdilik geç') + '</button><button class="btn pri" data-act="ad-kaydet" type="button">' + tx('Kaydet') + '</button></div>', 'adsor', { sticky: true });
+      const inp = document.getElementById('adSorInp'); if (inp) { inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); adKaydet(); } }); setTimeout(() => inp.focus({ preventScroll: true }), 60); }
+    }, n ? 1500 : 500);
+  }
+  function adKaydet() {
+    const inp = document.getElementById('adSorInp'), v = Kit.adTemiz(inp ? inp.value : '');
+    if (!v) { if (inp) { inp.focus(); } Kit.toast(tx('Adını yaz ya da Şimdilik geç düğmesine dokun.'), 2500); return; }
+    rec().myName = v; Kit.eco.save(); Kit.closeDlg();
+    const G = S.G; if (G && G.mode === 'ai' && G.players && G.players[0]) { G.players[0].name = v; S.render(); }
+    Kit.toast(tx('Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.', v), 3500);
+  }
+  Kit.on('ad-kaydet', adKaydet);
+  Kit.on('ad-gec', () => { Kit.closeDlg(); Kit.toast(tx('Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.'), 3500); });
   // Eğitim düğmesi: dersler baştan açılır. 1. seviyede süren maç bekletilir, dersler bitince ya da geçilince kaldığı yerden sürer.
   function lessonStart() {
     const G = S.G;

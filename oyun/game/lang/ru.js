@@ -1,4 +1,6 @@
 addLang("ru", {
+ "Hohloma": "Хохлома",
+ "Siyah lake, kırmızı yemişler ve altın yapraklar.": "Чёрный лак, красные ягоды и золотые листья.",
  "Senin dilinin salonu.": "Зал твоего языка.",
  "Lig teması": "Тема лиги",
  "Her ligde tahtanın rengi değişir": "Доска меняет цвет в каждой лиге",
@@ -534,6 +536,7 @@ addLang("ru", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Рассказчик выключен. Нажми на динамик, чтобы снова включить.",
  "Tebrikler!": "Поздравляем!",
  "Tebrikler! Kazandın!": "Поздравляем! Ты победил!",
+ "Kör kum": "Слепой песок",
  "Yeniden at": "Перебросить",
  "Hamle oynamadan önce iki zarı yeniden at.": "Перебрось обе кости до хода.",
  "Pas": "Пас",
@@ -760,6 +763,9 @@ addLang("ru", {
  "Üç yıldız için": "Для трёх звёзд",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "выиграй, пока у соперника меньше {0} очков; выиграй, не отдав ни одного очка",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Поздравляем! Ты выиграл матч {0} – {1}.",
+ "Bedava inci": "Бесплатный жемчуг",
+ "Bugün {0} hakkın kaldı": "сегодня осталось {0}",
+ "Reklam izle": "Смотреть рекламу",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "Поверхность стола вокруг доски. Живые плавно двигаются.",
  "Zemin paketleri": "Наборы поверхностей",
  "Bütün zeminler": "Все поверхности",
@@ -804,6 +810,7 @@ addLang("ru", {
  "Liglere göre değişenler": "Что меняется по лигам",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "На уровнях с таймером время идёт отдельно на каждый ход. Когда оно выходит, ход заканчивается, а оставшиеся кости сгорают.",
  "Adil zar": "Честные кости",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Кости выдаются по порядку из зерна, заданного в начале каждой партии; они не зависят от счёта, уровня или покупок. Твои цифры — в «Статистике костей» в профиле.",
  "Dersleri baştan oyna": "Пройти уроки заново",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("ru", {
  "Rakibin zarı": "Кости соперника",
  "Rakibin zarını ayrı seç": "Выбери кости соперника",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Соперник бросает кости, которые ты выберешь из своих.",
- "Bordo zar": "Бордовые кости"
+ "Bordo zar": "Бордовые кости",
+ "Adın": "Твоё имя",
+ "Kaydet": "Сохранить",
+ "Şimdilik geç": "Пока пропустить",
+ "Eğitim bitti! Adın ne?": "Обучение пройдено! Как тебя зовут?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Напиши своё имя; в игре вместо «Ты» будет твоё имя. Позже его можно изменить в окне «Новая игра».",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Напиши имя или нажми «Пока пропустить».",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Привет, {0}! Имя можно изменить в окне «Новая игра».",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Имя можно написать в любое время в окне «Новая игра»."
 });

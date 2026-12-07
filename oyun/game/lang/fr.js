@@ -1,4 +1,6 @@
 addLang("fr", {
+ "Art Nouveau": "Art nouveau",
+ "Patlıcan moru çerçeve, adaçayı keçe, kamçı kıvrımları.": "Cadre aubergine, feutre vert sauge, courbes en coup de fouet.",
  "Senin dilinin salonu.": "Le salon de ta langue.",
  "Lig teması": "Thème de ligue",
  "Her ligde tahtanın rengi değişir": "Le plateau change de couleur à chaque ligue",
@@ -534,6 +536,7 @@ addLang("fr", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Narrateur désactivé. Touche le haut-parleur pour le réactiver.",
  "Tebrikler!": "Félicitations !",
  "Tebrikler! Kazandın!": "Félicitations ! Tu as gagné !",
+ "Kör kum": "Sable aveugle",
  "Yeniden at": "Relancer",
  "Hamle oynamadan önce iki zarı yeniden at.": "Relance les deux dés avant de jouer un coup.",
  "Pas": "Passer",
@@ -760,6 +763,9 @@ addLang("fr", {
  "Üç yıldız için": "Pour trois étoiles",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "gagne avant que ton adversaire atteigne {0} points ; gagne sans concéder un point",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Félicitations ! Tu as gagné le match {0} – {1}.",
+ "Bedava inci": "Perles gratuites",
+ "Bugün {0} hakkın kaldı": "encore {0} aujourd’hui",
+ "Reklam izle": "Regarder une pub",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "La surface de table autour du plateau. Les vivantes bougent doucement.",
  "Zemin paketleri": "Packs de surfaces",
  "Bütün zeminler": "Toutes les surfaces",
@@ -804,6 +810,7 @@ addLang("fr", {
  "Liglere göre değişenler": "Ce qui change selon la ligue",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Aux niveaux chronométrés, le chrono tourne séparément pour chaque tour. Quand il s’écoule, le tour se termine et les dés restants sont perdus.",
  "Adil zar": "Dés équitables",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Les dés sont produits dans l’ordre à partir d’une graine fixée au début de chaque partie ; ils ne dépendent ni du score, ni du niveau, ni des achats. Tes propres chiffres sont dans « Statistiques des dés » du Profil.",
  "Dersleri baştan oyna": "Rejouer les leçons",
  "Şeş beş!": "Şeş beş !",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("fr", {
  "Rakibin zarı": "Dés de l’adversaire",
  "Rakibin zarını ayrı seç": "Choisis les dés de l’adversaire",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Ton adversaire lance les dés que tu choisis parmi les tiens.",
- "Bordo zar": "Dés bordeaux"
+ "Bordo zar": "Dés bordeaux",
+ "Adın": "Ton nom",
+ "Kaydet": "Enregistrer",
+ "Şimdilik geç": "Passer pour l’instant",
+ "Eğitim bitti! Adın ne?": "Entraînement terminé ! Comment t’appelles-tu ?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Écris ton nom ; dans le jeu, ton nom s’affichera à la place de « Toi ». Tu pourras le changer plus tard dans la fenêtre Nouvelle partie.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Écris ton nom ou touche Passer pour l’instant.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Bonjour {0} ! Tu peux changer ton nom dans la fenêtre Nouvelle partie.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Tu peux écrire ton nom à tout moment dans la fenêtre Nouvelle partie."
 });

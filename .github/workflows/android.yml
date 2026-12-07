@@ -37,8 +37,10 @@ jobs:
       - name: Deneme APK (debug imzalı, telefona doğrudan kurulur)
         working-directory: android
         run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+      # Depolama kotası dolunca (7 Aralık 2026'da oldu) yayın AAB'si engellenmesin: deneme APK yüklemesi hatada durmaz, 5 gün saklanır (APK apk dalında da var).
       - uses: actions/upload-artifact@v4
-        with: { name: limuzin-apk, path: android/app/build/outputs/apk/debug/*.apk }
+        continue-on-error: true
+        with: { name: limuzin-apk, path: android/app/build/outputs/apk/debug/*.apk, retention-days: 5 }
       # APK ayrıca "apk" dalına konur: Actions artifact adresi (blob.core.windows.net) bazı ortamlardan
       # kapalı, dal github.com üzerinden git ile indirilebiliyor. Dal her derlemede baştan yazılır.
       - name: APK'yı apk dalına koy
@@ -70,4 +72,4 @@ jobs:
           GB_KEYSTORE=$RUNNER_TEMP/limuzin.jks ./gradlew --no-daemon bundleRelease
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('android/app/build/outputs/bundle/release/*.aab') != '' }}
-        with: { name: limuzin-aab, path: android/app/build/outputs/bundle/release/*.aab }
+        with: { name: limuzin-aab, path: android/app/build/outputs/bundle/release/*.aab, retention-days: 30 }

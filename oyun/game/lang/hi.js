@@ -1,4 +1,6 @@
 addLang("hi", {
+ "Mermer kakma": "पच्चीकारी",
+ "Beyaz mermere kakılmış lal, zümrüt ve lacivert taş çiçekler.": "सफ़ेद संगमरमर में जड़े माणिक, पन्ना और लाजवर्द के फूल।",
  "Senin dilinin salonu.": "आपकी भाषा का हॉल।",
  "Lig teması": "लीग के रंग",
  "Her ligde tahtanın rengi değişir": "हर लीग का बोर्ड रंग अलग है",
@@ -534,6 +536,7 @@ addLang("hi", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "कमेंटेटर बंद। फिर चालू करने के लिए स्पीकर पर टैप करें।",
  "Tebrikler!": "बधाई हो!",
  "Tebrikler! Kazandın!": "बधाई हो! आप जीत गए!",
+ "Kör kum": "अंधी रेत",
  "Yeniden at": "दोबारा फेंक",
  "Hamle oynamadan önce iki zarı yeniden at.": "चाल से पहले दोनों पासे दोबारा फेंकें।",
  "Pas": "छोड़ो",
@@ -760,6 +763,9 @@ addLang("hi", {
  "Üç yıldız için": "तीन सितारों की शर्तें",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "विरोधी के {0} अंक पाने से पहले जीतें; विरोधी को एक भी अंक दिए बिना जीतें",
  "Tebrikler! Maçı {0} – {1} kazandın.": "बधाई हो! आपने मैच {0} – {1} से जीता।",
+ "Bedava inci": "मुफ़्त मोती",
+ "Bugün {0} hakkın kaldı": "आज {0} बचे",
+ "Reklam izle": "विज्ञापन देखें",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "बोर्ड के चारों ओर की मेज़। चलती मेज़ें धीरे-धीरे हिलती हैं।",
  "Zemin paketleri": "मेज़ पैक",
  "Bütün zeminler": "सभी मेज़ें",
@@ -804,6 +810,7 @@ addLang("hi", {
  "Liglere göre değişenler": "हर लीग में क्या बदलता है",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "समय वाले स्तरों में हर बारी की अपनी घड़ी है। समय ख़त्म होने पर बारी ख़त्म होती है और बचे पासे रद्द हो जाते हैं।",
  "Adil zar": "निष्पक्ष पासे",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "पासे हर खेल की शुरुआत में तय बीज से क्रम में बनते हैं; वे स्कोर, स्तर या ख़रीदारी पर निर्भर नहीं करते। आपके अपने आँकड़े प्रोफ़ाइल में पासा आँकड़ों में हैं।",
  "Dersleri baştan oyna": "पाठ फिर से पढ़ें",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("hi", {
  "Rakibin zarı": "प्रतिद्वंद्वी के पासे",
  "Rakibin zarını ayrı seç": "प्रतिद्वंद्वी के पासे चुनो",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "प्रतिद्वंद्वी उन पासों से फेंकता है जो तुम अपने पासों में से चुनते हो।",
- "Bordo zar": "मरून पासे"
+ "Bordo zar": "मरून पासे",
+ "Adın": "आपका नाम",
+ "Kaydet": "सहेजें",
+ "Şimdilik geç": "अभी छोड़ें",
+ "Eğitim bitti! Adın ne?": "प्रशिक्षण पूरा हुआ! आपका नाम क्या है?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "अपना नाम लिखें; खेल में \"आप\" की जगह आपका नाम दिखेगा। बाद में इसे नया गेम विंडो में बदल सकते हैं।",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "अपना नाम लिखें या \"अभी छोड़ें\" पर टैप करें।",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "नमस्ते {0}! आप अपना नाम नया गेम विंडो में बदल सकते हैं।",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "आप कभी भी नया गेम विंडो में अपना नाम लिख सकते हैं।"
 });

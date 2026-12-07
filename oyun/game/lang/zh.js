@@ -1,4 +1,6 @@
 addLang("zh", {
+ "Yeşim ve lake": "玉与漆",
+ "Kırmızı lake çerçeve, yeşim zemin, altın meander.": "朱漆边框，玉色盘面，金色回纹。",
  "Senin dilinin salonu.": "你的语言大厅。",
  "Lig teması": "联赛主题",
  "Her ligde tahtanın rengi değişir": "每个联赛的棋盘颜色都不同",
@@ -534,6 +536,7 @@ addLang("zh", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "解说员已关闭。点按扬声器可重新开启。",
  "Tebrikler!": "恭喜！",
  "Tebrikler! Kazandın!": "恭喜！你赢了！",
+ "Kör kum": "盲沙",
  "Yeniden at": "重掷",
  "Hamle oynamadan önce iki zarı yeniden at.": "移动前重掷两颗骰子。",
  "Pas": "跳过",
@@ -760,6 +763,9 @@ addLang("zh", {
  "Üç yıldız için": "三星条件",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "在对手达到{0}分之前获胜；不让对手得一分获胜",
  "Tebrikler! Maçı {0} – {1} kazandın.": "恭喜！你以{0} – {1}赢得了比赛。",
+ "Bedava inci": "免费珍珠",
+ "Bugün {0} hakkın kaldı": "今天还剩{0}次",
+ "Reklam izle": "观看广告",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "棋盘周围的桌面。动态桌面会轻轻移动。",
  "Zemin paketleri": "桌面包",
  "Bütün zeminler": "所有桌面",
@@ -804,6 +810,7 @@ addLang("zh", {
  "Liglere göre değişenler": "各联赛的变化",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "有时限的级别中，每回合单独计时。时间用完时回合结束，剩余骰子作废。",
  "Adil zar": "公平的骰子",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "骰子从每局开始时确定的种子依次生成；与比分、级别或购买无关。你自己的数据在个人资料的“骰子统计”中。",
  "Dersleri baştan oyna": "重新学习课程",
  "Şeş beş!": "Şeş beş！",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("zh", {
  "Rakibin zarı": "对手的骰子",
  "Rakibin zarını ayrı seç": "选择对手的骰子",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "对手会用你从自己拥有的骰子中选出的那一副来掷。",
- "Bordo zar": "酒红色骰子"
+ "Bordo zar": "酒红色骰子",
+ "Adın": "你的名字",
+ "Kaydet": "保存",
+ "Şimdilik geç": "暂时跳过",
+ "Eğitim bitti! Adın ne?": "训练完成！你叫什么名字？",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "写下你的名字；游戏中会用你的名字代替“你”。之后可以在“新对局”窗口里修改。",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "写下名字，或点“暂时跳过”。",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "你好，{0}！可以在“新对局”窗口里修改名字。",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "随时可以在“新对局”窗口里写下名字。"
 });

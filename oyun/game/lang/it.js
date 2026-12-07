@@ -1,4 +1,6 @@
 addLang("it", {
+ "Venedik mermeri": "Marmo veneziano",
+ "Bordo çerçeve, damarlı yeşil mermer zemin.": "Cornice bordeaux, piano in marmo verde venato.",
  "Senin dilinin salonu.": "La sala della tua lingua.",
  "Lig teması": "Tema della lega",
  "Her ligde tahtanın rengi değişir": "La plancia cambia colore in ogni lega",
@@ -534,6 +536,7 @@ addLang("it", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Narratore disattivato. Tocca l’altoparlante per riattivarlo.",
  "Tebrikler!": "Complimenti!",
  "Tebrikler! Kazandın!": "Complimenti! Hai vinto!",
+ "Kör kum": "Sabbia cieca",
  "Yeniden at": "Ritira",
  "Hamle oynamadan önce iki zarı yeniden at.": "Ritira entrambi i dadi prima di muovere.",
  "Pas": "Passa",
@@ -760,6 +763,9 @@ addLang("it", {
  "Üç yıldız için": "Per tre stelle",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "vinci prima che l’avversario arrivi a {0} punti; vinci senza concedere un punto",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Complimenti! Hai vinto la partita {0} – {1}.",
+ "Bedava inci": "Perle gratis",
+ "Bugün {0} hakkın kaldı": "ancora {0} oggi",
+ "Reklam izle": "Guarda una pubblicità",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "La superficie del tavolo intorno alla plancia. Quelle animate si muovono dolcemente.",
  "Zemin paketleri": "Pacchetti di superfici",
  "Bütün zeminler": "Tutte le superfici",
@@ -804,6 +810,7 @@ addLang("it", {
  "Liglere göre değişenler": "Cosa cambia in ogni lega",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Nei livelli a tempo il cronometro corre separatamente per ogni turno. Quando scade, il turno finisce e i dadi rimasti vanno persi.",
  "Adil zar": "Dadi equi",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "I dadi sono generati in ordine da un seme fissato all’inizio di ogni gioco; non dipendono dal punteggio, dal livello né dagli acquisti. I tuoi numeri sono in «Statistiche dei dadi» nel Profilo.",
  "Dersleri baştan oyna": "Rigioca le lezioni",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("it", {
  "Rakibin zarı": "Dadi dell’avversario",
  "Rakibin zarını ayrı seç": "Scegli i dadi dell’avversario",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "L’avversario lancia con i dadi che scegli tra i tuoi.",
- "Bordo zar": "Dadi bordeaux"
+ "Bordo zar": "Dadi bordeaux",
+ "Adın": "Il tuo nome",
+ "Kaydet": "Salva",
+ "Şimdilik geç": "Salta per ora",
+ "Eğitim bitti! Adın ne?": "Allenamento finito! Come ti chiami?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Scrivi il tuo nome; nel gioco apparirà al posto di «Tu». Potrai cambiarlo in seguito nella finestra Nuova partita.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Scrivi il tuo nome o tocca Salta per ora.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Ciao {0}! Puoi cambiare il tuo nome nella finestra Nuova partita.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Puoi scrivere il tuo nome quando vuoi nella finestra Nuova partita."
 });

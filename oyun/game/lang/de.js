@@ -1,4 +1,6 @@
 addLang("de", {
+ "Kara Orman": "Schwarzwald",
+ "Oyma gürgen çerçeve, yosun yeşili keçe.": "Geschnitzter Holzrahmen, moosgrüner Filz.",
  "Senin dilinin salonu.": "Der Saal deiner Sprache.",
  "Lig teması": "Liga-Thema",
  "Her ligde tahtanın rengi değişir": "Das Brett wechselt in jeder Liga die Farbe",
@@ -534,6 +536,7 @@ addLang("de", {
  "Anlatıcı kapalı. Yeniden açmak için hoparlöre dokun.": "Erzähler aus. Tippe auf den Lautsprecher, um ihn wieder einzuschalten.",
  "Tebrikler!": "Glückwunsch!",
  "Tebrikler! Kazandın!": "Glückwunsch! Du hast gewonnen!",
+ "Kör kum": "Blinder Sand",
  "Yeniden at": "Neu würfeln",
  "Hamle oynamadan önce iki zarı yeniden at.": "Würfle beide Würfel erneut, bevor du ziehst.",
  "Pas": "Passen",
@@ -760,6 +763,9 @@ addLang("de", {
  "Üç yıldız için": "Für drei Sterne",
  "rakip {0} puana ulaşamadan kazan; rakibe hiç puan vermeden kazan": "gewinne, bevor dein Gegner {0} Punkte erreicht; gewinne ohne Punktverlust",
  "Tebrikler! Maçı {0} – {1} kazandın.": "Glückwunsch! Du hast das Match {0} – {1} gewonnen.",
+ "Bedava inci": "Gratis-Perlen",
+ "Bugün {0} hakkın kaldı": "Heute noch {0}",
+ "Reklam izle": "Werbung ansehen",
  "Tahtanın çevresinde görünen masa zemini. Canlı olanlar yavaşça hareket eder.": "Die Tischfläche rund um das Brett. Lebendige bewegen sich sanft.",
  "Zemin paketleri": "Flächenpakete",
  "Bütün zeminler": "Alle Flächen",
@@ -804,6 +810,7 @@ addLang("de", {
  "Liglere göre değişenler": "Was sich je Liga ändert",
  "Süreli seviyelerde süre her tur için ayrı işler. Süre dolarsa tur kapanır, kalan zar yanar.": "Auf Stufen mit Zeitlimit läuft die Uhr für jeden Zug getrennt. Läuft sie ab, endet der Zug und die verbleibenden Würfel verfallen.",
  "Adil zar": "Faire Würfel",
+ "Zarlar her oyunun başında belirlenen bir tohumdan sırayla üretilir; skora, seviyeye ya da satın alımlara bakmaz. Kendi sayıların Profil'deki \"Zar istatistiği\"nde durur.": "Die Würfel werden der Reihe nach aus einem Startwert erzeugt, der zu Beginn jedes Spiels feststeht; sie hängen nicht vom Spielstand, der Stufe oder Käufen ab. Deine eigenen Zahlen findest du unter „Würfelstatistik“ im Profil.",
  "Dersleri baştan oyna": "Lektionen wiederholen",
  "Şeş beş!": "Şeş beş!",
  "Se Yek": "Se Yek",
@@ -990,5 +997,13 @@ addLang("de", {
  "Rakibin zarı": "Würfel des Gegners",
  "Rakibin zarını ayrı seç": "Würfel des Gegners wählen",
  "Rakip, sahip olduğun zarlardan seçtiğinle atar.": "Dein Gegner würfelt mit den Würfeln, die du aus deinen eigenen wählst.",
- "Bordo zar": "Bordeaux-Würfel"
+ "Bordo zar": "Bordeaux-Würfel",
+ "Adın": "Dein Name",
+ "Kaydet": "Speichern",
+ "Şimdilik geç": "Jetzt überspringen",
+ "Eğitim bitti! Adın ne?": "Training geschafft! Wie heißt du?",
+ "Adını yaz; oyunda \"Sen\" yerine adın görünür. Sonra Yeni oyun penceresinden değiştirebilirsin.": "Gib deinen Namen ein; im Spiel steht dann dein Name statt „Du“. Du kannst ihn später im Fenster „Neues Spiel“ ändern.",
+ "Adını yaz ya da Şimdilik geç düğmesine dokun.": "Gib deinen Namen ein oder tippe auf „Jetzt überspringen“.",
+ "Merhaba {0}! Adını Yeni oyun penceresinden değiştirebilirsin.": "Hallo {0}! Deinen Namen kannst du im Fenster „Neues Spiel“ ändern.",
+ "Adını istediğin zaman Yeni oyun penceresinden yazabilirsin.": "Deinen Namen kannst du jederzeit im Fenster „Neues Spiel“ eingeben."
 });
