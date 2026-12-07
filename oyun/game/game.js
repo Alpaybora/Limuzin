@@ -1283,7 +1283,7 @@
     return DIK ? { l: y0 / H, r: (H - y1) / H, t: x0 / W, b: (W - x1) / W, bar: bar[1] > bar[0] + 2 ? [bar[0] / W, bar[1] / W] : null, yon: 'y' }
                : { l: x0 / W, r: (W - x1) / W, t: y0 / H, b: (H - y1) / H, bar: bar[1] > bar[0] + 2 ? [bar[0] / W, bar[1] / W] : null, yon: 'x' };
   }
-  const pulBilgi = () => [0, 1].map(P => { const t = tasOf(P), T = PUL[t[0]], c = T.c[t[1]] || T.c[0]; return { img: T.img ? T.img[t[1]] : null, glb: T.glb ? T.glb[t[1]] : null, face: c[0], edge: c[1], side: c[2] }; });
+  const pulBilgi = () => [0, 1].map(P => { const t = tasOf(P), T = PUL[t[0]], c = T.c[t[1]] || T.c[0]; return { img: T.img ? T.img[t[1]] : null, glb: T.glb ? T.glb[t[1]] : null, face: c[0], edge: c[1], side: c[2], kabin: t[0] === 'klasik' }; });   // kabin: Limuzin'in varsayılan takımı 3B katmanda kabindeki mermer pul olarak çizilir
   function s3Kapat() { if (s3) { s3.kapat(); s3 = null; } if (gb) gb.classList.remove('g3'); }
   function s3Durum(ac) {
     if (!ac || ui.s3yok) { s3Kapat(); return; }
@@ -1291,7 +1291,7 @@
     const v = ((document.querySelector('script[src*="game/game.js"]') || {}).src || '').split('v=')[1] || '1';
     import(new URL('game/sahne3b.js?v=' + v, document.baseURI).href).then(m => {
       s3Yuk = false; if (!egimAcik() || s3) return;
-      s3 = m.kur({ stage: $('#stage'), gb, pul: pulBilgi, alan: s3Alan, yalnizTahta: S3_YALNIZ_TAHTA, kayip: () => { ui.s3yok = true; s3Kapat(); } });
+      s3 = m.kur({ stage: $('#stage'), gb, pul: pulBilgi, zarKabin: () => zarOf(0) === 'klasik' && (!zarO() || zarO() === 'klasik'), alan: s3Alan, yalnizTahta: S3_YALNIZ_TAHTA, kayip: () => { ui.s3yok = true; s3Kapat(); } });
       if (!s3) { ui.s3yok = true; return; }
       if (!S3_YALNIZ_TAHTA) gb.classList.add('g3'); if (Kit.olc) Kit.olc('tahta_3b_gercek');
     }).catch(() => { s3Yuk = false; ui.s3yok = true; });

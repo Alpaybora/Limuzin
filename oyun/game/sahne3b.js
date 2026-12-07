@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from '../kit/3b/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from '../kit/3b/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../kit/3b/addons/libs/meshopt_decoder.module.js';
+import { kur as kabinKur } from './limuzin/kabin.js';   // Limuzin (7 Aralık 2026): kabindeki mermer pullar ve kehribar zarlar
 
 // Gerçek 3B pul modelleri (v29; kullanıcı: "kalan işleri de tamamla" — paketteki 96 model). Takımın modeli varsa (PUL[id].glb: renkli taşlar ve
 // avatarlı pullar) silindir yerine o model çizilir; model inene kadar, ya da inmezse, silindir kalır. Paket dosyası bir kez iner (çarşıdaki
@@ -51,6 +52,7 @@ export function kur(o) {
   stage.appendChild(cv);
 
   const scene = new THREE.Scene();
+  let KB = null; const kabin = () => KB || (KB = kabinKur(R, matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600));   // ilk kabin takımında pişirilir
   const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   const cam = new THREE.PerspectiveCamera(30, 1, 1, 20000);
   const grup = new THREE.Group(); scene.add(grup);
@@ -261,7 +263,7 @@ export function kur(o) {
     [0, 1].forEach(P => gb.classList.toggle('g3p' + P, !!o.yalnizTahta));
     els.forEach(e => {
       if (e.classList.contains('off') || !e.offsetWidth) return;
-      const P = e.classList.contains('p1') ? 1 : 0, kut = e.offsetWidth, r = kut / 2 * DOLGU, T = r * KALIN;
+      const P = e.classList.contains('p1') ? 1 : 0, kut = e.offsetWidth, r = kut / 2 * DOLGU, kb = !!(bilgi[P] && bilgi[P].kabin), T = kb ? r * kabin().PUL_KAL * 1.25 : r * KALIN;
       let d = pulMesh.get(e);
       if (!d) { d = { m: new THREE.Mesh(silindir, pulMalz(P).liste), halka: new THREE.Mesh(halkaG, halkaM.can), sayi: new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false })), t0: 0, hareket: false };
         d.m.castShadow = true; d.m.receiveShadow = true; grup.add(d.m); grup.add(d.halka); grup.add(d.sayi); pulMesh.set(e, d); }
@@ -270,6 +272,8 @@ export function kur(o) {
       if (md && d.url !== u) { if (d.g) grup.remove(d.g); d.g = md.g.clone(); d.yari = md.yari; grup.add(d.g); d.url = u; }
       if (!md && d.g) { grup.remove(d.g); d.g = null; d.url = null; }
       gorulen.add(e);
+      if (kb && !d.km) { d.km = new THREE.Mesh(kabin().pulGeo, kabin().pulMalz(P, pulMesh.size)); d.km.castShadow = true; d.km.receiveShadow = true; d.kmP = P; grup.add(d.km); }
+      if (d.km && d.kmP !== P) { d.km.material = kabin().pulMalz(P, pulMesh.size); d.kmP = P; }
       const hr = e.classList.contains('moving');
       if (hr && !d.hareket) d.t0 = now; if (!hr && d.hareket) d.oturT = now; d.hareket = hr;
       let z = T / 2 + (+e.style.zIndex || 1) * 0.04 + (e.classList.contains('bar') && cerc[4].visible ? cercH : 0);   // v43: kırık pul yükseltilmiş orta çubuğun üstünde
@@ -277,7 +281,8 @@ export function kur(o) {
       else if (d.oturT && now - d.oturT < 260) { const p = (now - d.oturT) / 260; z += Math.abs(Math.sin(p * Math.PI * 2)) * r * 0.18 * (1 - p); anim = Math.max(anim, now + 30); }   // düşüp oturur
       const sel = e.classList.contains('sel'); if (sel) z += T * 1.2;
       const [lx, ly] = yerel(e.offsetLeft, e.offsetTop - kut * 0.04, wh);   // 2.5B diskin merkezi kutunun %46'sında
-      d.m.position.set(lx, ly, z); d.m.scale.set(r, r, T); d.m.visible = !d.g;
+      d.m.position.set(lx, ly, z); d.m.scale.set(r, r, T); d.m.visible = !d.g && !kb;
+      if (d.km) { d.km.visible = kb; if (kb) { d.km.position.set(lx, ly, z - T / 2); d.km.scale.set(r, r, T / kabin().PUL_KAL); } }
       if (d.g) { d.g.visible = true; d.g.position.set(lx, ly, z - T / 2 + d.yari * r * MODEL_KAL); d.g.scale.set(r, r, r * MODEL_KAL); }   // v38: model kalınlığı abartılır, yatık tahtada yan yüzü görünsün
       const ust = d.g ? z - T / 2 + 2 * d.yari * r * MODEL_KAL : z + T / 2;   // pulun üst yüzü (halka ve sayı bunun üstüne)
       const hk = ['sel', 'can', 'risk', 'prey'].find(k => e.classList.contains(k));
@@ -285,12 +290,14 @@ export function kur(o) {
       const n = e.lastChild && e.lastChild.textContent;
       d.sayi.visible = !!n; if (n) { d.sayi.material.map = sayiDoku(n); d.sayi.position.set(lx, ly, ust + r * 0.2); d.sayi.scale.set(r * 1.1, r * 0.55, 1); }
     });
-    pulMesh.forEach((d, e) => { if (!gorulen.has(e)) { d.m.visible = d.halka.visible = d.sayi.visible = false; if (d.g) d.g.visible = false; } });
+    pulMesh.forEach((d, e) => { if (!gorulen.has(e)) { d.m.visible = d.halka.visible = d.sayi.visible = false; if (d.g) d.g.visible = false; if (d.km) d.km.visible = false; } });
   }
 
   function zarlar(wh, now) {
     const kutu = gb.querySelector('#gbDice'), dz = kutu && kutu.style.visibility !== 'hidden' ? [...kutu.querySelectorAll('.die')] : [];
+    const kz = !!(o.zarKabin && o.zarKabin()); gb.classList.toggle('g3z', kz && o.yalnizTahta);   // Limuzin: kehribar zar (DOM zarı gizlenir)
     while (zarMesh.length < dz.length) { const m = new THREE.Mesh(zarG, []); m.castShadow = true; grup.add(m); zarMesh.push({ m, k: '' }); }
+    zarMesh.forEach(z => { if (kz && !z.kg) { z.kg = kabin().zar(); grup.add(z.kg); } if (z.kg) z.kg.visible = false; });
     zarMesh.forEach((z, i) => { z.m.visible = i < dz.length; });
     dz.forEach((e, i) => {
       const z = zarMesh[i], cs = getComputedStyle(e), p1 = e.classList.contains('p1'), don = e.classList.contains('don') || (kutu.classList.contains('tumble'));
@@ -309,6 +316,7 @@ export function kur(o) {
         z.m.position.set(lx, ly, h);
       }
       z.m.scale.setScalar(s);
+      if (kz && z.kg) { z.m.visible = false; z.kg.visible = true; z.kg.position.copy(z.m.position); z.kg.scale.setScalar(s); z.kg.quaternion.copy(z.m.quaternion).multiply(kabin().zarYon(v, 0)); }
       const used = e.classList.contains('used'); z.m.material.forEach && z.m.material.forEach(mt => { mt.color.setScalar(used ? 0.55 : 1); });
     });
   }
@@ -324,7 +332,7 @@ export function kur(o) {
     s += o.pul().map(b => b ? (b.img || '') + (b.glb || '') + (b.face || '') + (b.side || '') : '').join('|');   // v59 (29 Kasım 2026): seçilen pul takımı da imzada; yoksa Çarşı'da takım değişince 3B tahta eski pullarla kalıyordu
     const kutu = gb.querySelector('#gbDice'); if (kutu) s += kutu.className + kutu.style.left + kutu.style.top + kutu.style.visibility + kutu.innerHTML.length + (kutu.dataset.h || '').length + (kutu.querySelector('.die') ? kutu.querySelector('.die').style.cssText : '');
     if (s === imza && now > anim) return; imza = s;
-    kenarKur(); const wh = kurKamera(css); pullar(wh, now); if (!o.yalnizTahta) zarlar(wh, now);   // v37: yalnizTahta'da da gerçek 3B modeli olan pullar çizilir   // yalnizTahta (v33): pul ve zar DOM'daki gerçek görselleriyle kalır, burada yalnız tahta kalınlığı
+    kenarKur(); const wh = kurKamera(css); pullar(wh, now); if (!o.yalnizTahta || (o.zarKabin && o.zarKabin())) zarlar(wh, now); else gb.classList.remove('g3z');   // v37: yalnizTahta'da da gerçek 3B modeli olan pullar çizilir   // yalnizTahta (v33): pul ve zar DOM'daki gerçek görselleriyle kalır, burada yalnız tahta kalınlığı
     R.render(scene, cam);
   }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (acik && o.kayip) o.kayip(); });   // v34: kapat()'ın kendi bıraktığı bağlam "kayıp" sayılmaz (önceden 3B bir kez kapatılınca o oturumda bir daha açılmıyordu)
@@ -333,7 +341,7 @@ export function kur(o) {
   return {
     yenile() { imza = ''; iste(); },
     kapat() {
-      acik = false; cancelAnimationFrame(kare); cv.remove(); gb.classList.remove('g3p0', 'g3p1', 'g3cerc');
+      acik = false; cancelAnimationFrame(kare); cv.remove(); gb.classList.remove('g3p0', 'g3p1', 'g3cerc', 'g3z');
       pulMesh.clear(); Object.values(dokular).forEach(t => t.dispose && t.dispose()); Object.values(zarDoku).forEach(t => t.dispose());
       kenarM.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); cercM.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); R.dispose(); try { R.forceContextLoss(); } catch (e) {}
     }

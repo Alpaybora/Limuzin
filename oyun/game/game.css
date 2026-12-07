@@ -671,3 +671,6 @@ body.zem .app{position:relative;z-index:1}
 #gbSplash.sabit .dev,#gbSplash.sabit.limuzin .yz b,#gbSplash.sabit.limuzin small{animation-delay:.3s}
 @keyframes tersDon{from{transform:scaleY(1)}to{transform:scaleY(-1)}}   /* T harfleri önce düz gelir, sonra ters döner */
 @media (orientation:landscape) and (max-height:480px){#gbSplash.limuzin .yz{bottom:max(14%,60px)}#gbSplash.limuzin .yz b{font-size:clamp(28px,9vh,52px)}}
+
+/* Limuzin (7 Aralık 2026): 3B katman kabindeki kehribar zarları çizerken DOM zarı görünmez kalır (yer ve dokunma için durur) */
+.gb.g3z #gbDice .die{opacity:0}
