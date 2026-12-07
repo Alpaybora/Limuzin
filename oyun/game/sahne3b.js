@@ -112,7 +112,12 @@ export function kur(o) {
       const serit = (w, h, f) => { const d = document.createElement('canvas'); d.width = Math.max(1, w); d.height = Math.max(1, h); f(d.getContext('2d')); const t = new THREE.CanvasTexture(d); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
       const dik1 = (y0) => q => { q.translate(0, S); q.scale(1, -1); q.drawImage(c, 0, y0, cw, s, 0, 0, cw, S); };   // dış satır yüzeye bitişik
       const yat1 = (x0) => q => { q.translate(S, 0); q.scale(-1, 1); q.drawImage(c, x0, 0, s, ch, 0, 0, S, ch); };
-      const yeni = [serit(S, ch, yat1(cw - s)), serit(S, ch, yat1(0)), serit(cw, S, dik1(0)), serit(cw, S, dik1(ch - s))];   // +x sağ, -x sol, +y uzak, -y ön
+      // Limuzin (7 Aralık 2026): orta çubuk (krom menteşe) çerçevenin dış satırına kadar uzandığı için yan yüzde aşağı sarkan bir boru gibi görünüyordu.
+      // Yan yüz şeridinde çubuğun düştüğü bölüm, hemen yanındaki çerçeve parçasıyla örtülür.
+      const barOrt = (f, yat) => q => { f(q); if (!A || !A.bar || (A.yon === 'x') === yat) return; q.setTransform(1, 0, 0, 1, 0, 0);
+        const n = yat ? ch : cw, b0 = Math.round(A.bar[0] * n) - 3, b1 = Math.round(A.bar[1] * n) + 3, g = b1 - b0, k0 = Math.max(0, b0 - g);
+        if (yat) q.drawImage(q.canvas, 0, k0, S, g, 0, b0, S, g); else q.drawImage(q.canvas, k0, 0, g, S, b0, 0, g, S); };
+      const yeni = [serit(S, ch, barOrt(yat1(cw - s), true)), serit(S, ch, barOrt(yat1(0), true)), serit(cw, S, barOrt(dik1(0), false)), serit(cw, S, barOrt(dik1(ch - s), false))];   // +x sağ, -x sol, +y uzak, -y ön
       kenarM.forEach((m, i) => { if (m.map) m.map.dispose(); m.map = yeni[i]; m.color.set(0xe6e6e6); m.needsUpdate = true; });
       blok.material = [kenarM[0], kenarM[1], kenarM[2], kenarM[3], gizli, ahsap];
       cercM.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); cercM.length = 0;
