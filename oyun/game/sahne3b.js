@@ -93,15 +93,21 @@ export function kur(o) {
     const tk = (im ? im.getAttribute('href') : 'svg') + '|' + sv.innerHTML.length + '|' + vb.join(',');
     const k = tk + '|' + JSON.stringify(A) + '|' + JSON.stringify(ad) + '|' + gb.offsetWidth;
     if (k === kenarK) return; kenarK = k;
-    const cw = 1024, ch = Math.round(cw * vb[3] / vb[2]);
+    const cwT = 1024, chT = Math.round(cwT * vb[3] / vb[2]);
     const bitti = base => {
       if (kenarK !== k || !acik) return;
-      const c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'); x.drawImage(base, 0, 0, cw, ch);
+      let cw = cwT, ch = chT, c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'); x.drawImage(base, 0, 0, cw, ch);
       const gw = gb.offsetWidth || 1, gh = gb.offsetHeight || 1;
       ad.forEach(([t, l, tp, w, h, font, col, wm]) => {   // ad şeritleri
         x.save(); x.font = font.replace(/([\d.]+)px/, (m, n) => (n * cw / gw).toFixed(1) + 'px'); x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowOffsetY = -1; x.translate((l + w / 2) * cw / gw, (tp + h / 2) * ch / gh); if (/vertical/.test(wm)) x.rotate(Math.PI / 2); x.fillText(t, 0, 0); x.restore();
+        x.translate((l + w / 2) * cw / gw, (tp + h / 2) * ch / gh); if (/vertical/.test(wm)) x.rotate(Math.PI / 2);
+        { const tw = x.measureText(t).width, fh = parseFloat(x.font.match(/([\d.]+)px/)[1]) || 12; x.fillStyle = 'rgba(14,8,4,.72)'; x.beginPath(); x.roundRect(-tw / 2 - fh * .45, -fh * .68, tw + fh * .9, fh * 1.36, fh * .68); x.fill(); x.fillStyle = '#f3e7cf'; }   // Limuzin: ad, menteşeli çubuğun üstünde okunsun diye koyu levhada
+        x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowOffsetY = -1; x.fillText(t, 0, 0); x.restore();
       });
+      // Limuzin (7 Aralık 2026): doku, kırpılmış (görünen) tahtadan alınır. Görsel alandan genişse üstte ve altta boşluk kalır; eski kod yan yüzü ve
+      // çerçeveyi bu boşluktan (kara) kesiyordu. Kesirler (o.alan) de görünen tahtaya göre.
+      { const kv = n => parseFloat(gb.style.getPropertyValue(n)) || 0, x0 = Math.round(kv('--cl') * cw), y0 = Math.round(kv('--ct') * ch), kw = Math.max(8, cw - x0 - Math.round(kv('--cr') * cw)), kh = Math.max(8, ch - y0 - Math.round(kv('--cb') * ch));
+        if (x0 || y0 || kw !== cw || kh !== ch) { const c2 = document.createElement('canvas'); c2.width = kw; c2.height = kh; c2.getContext('2d').drawImage(c, x0, y0, kw, kh, 0, 0, kw, kh); c = c2; cw = kw; ch = kh; } }
       const s = Math.round(Math.min(cw, ch) * 0.012), S = 96;   // yan yüz: çerçevenin en dış %1,2'si (tahta adı levhası ters görünmesin)
       const serit = (w, h, f) => { const d = document.createElement('canvas'); d.width = Math.max(1, w); d.height = Math.max(1, h); f(d.getContext('2d')); const t = new THREE.CanvasTexture(d); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
       const dik1 = (y0) => q => { q.translate(0, S); q.scale(1, -1); q.drawImage(c, 0, y0, cw, s, 0, 0, cw, S); };   // dış satır yüzeye bitişik
@@ -272,7 +278,7 @@ export function kur(o) {
       if (md && d.url !== u) { if (d.g) grup.remove(d.g); d.g = md.g.clone(); d.yari = md.yari; grup.add(d.g); d.url = u; }
       if (!md && d.g) { grup.remove(d.g); d.g = null; d.url = null; }
       gorulen.add(e);
-      if (kb && !d.km) { d.km = new THREE.Mesh(kabin().pulGeo, kabin().pulMalz(P, pulMesh.size)); d.km.castShadow = true; d.km.receiveShadow = true; d.kmP = P; grup.add(d.km); }
+      if (kb && !d.km) { d.km = new THREE.Mesh(kabin().pulGeo, kabin().pulMalz(P, pulMesh.size)); d.km.castShadow = true; d.km.receiveShadow = true; d.kmP = P; d.kmA = Math.random() * Math.PI * 2; grup.add(d.km); }   // kmA: her pulun damarı başka yöne baksın
       if (d.km && d.kmP !== P) { d.km.material = kabin().pulMalz(P, pulMesh.size); d.kmP = P; }
       const hr = e.classList.contains('moving');
       if (hr && !d.hareket) d.t0 = now; if (!hr && d.hareket) d.oturT = now; d.hareket = hr;
@@ -282,7 +288,7 @@ export function kur(o) {
       const sel = e.classList.contains('sel'); if (sel) z += T * 1.2;
       const [lx, ly] = yerel(e.offsetLeft, e.offsetTop - kut * 0.04, wh);   // 2.5B diskin merkezi kutunun %46'sında
       d.m.position.set(lx, ly, z); d.m.scale.set(r, r, T); d.m.visible = !d.g && !kb;
-      if (d.km) { d.km.visible = kb; if (kb) { d.km.position.set(lx, ly, z - T / 2); d.km.scale.set(r, r, T / kabin().PUL_KAL); } }
+      if (d.km) { d.km.visible = kb; if (kb) { d.km.position.set(lx, ly, z - T / 2); d.km.scale.set(r, r, T / kabin().PUL_KAL); d.km.rotation.set(0, 0, d.kmA); } }
       if (d.g) { d.g.visible = true; d.g.position.set(lx, ly, z - T / 2 + d.yari * r * MODEL_KAL); d.g.scale.set(r, r, r * MODEL_KAL); }   // v38: model kalınlığı abartılır, yatık tahtada yan yüzü görünsün
       const ust = d.g ? z - T / 2 + 2 * d.yari * r * MODEL_KAL : z + T / 2;   // pulun üst yüzü (halka ve sayı bunun üstüne)
       const hk = ['sel', 'can', 'risk', 'prey'].find(k => e.classList.contains(k));
@@ -317,7 +323,7 @@ export function kur(o) {
       }
       z.m.scale.setScalar(s);
       if (kz && z.kg) { z.m.visible = false; z.kg.visible = true; z.kg.position.copy(z.m.position); z.kg.scale.setScalar(s); z.kg.quaternion.copy(z.m.quaternion).multiply(kabin().zarYon(v, 0)); }
-      const used = e.classList.contains('used'); z.m.material.forEach && z.m.material.forEach(mt => { mt.color.setScalar(used ? 0.55 : 1); });
+      const used = e.classList.contains('used'); if (kz && z.kg) kabin().zarSon(z.kg, used); z.m.material.forEach && z.m.material.forEach(mt => { mt.color.setScalar(used ? 0.55 : 1); });
     });
   }
 

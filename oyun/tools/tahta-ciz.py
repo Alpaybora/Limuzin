@@ -61,3 +61,4 @@ def birlestir():
            "top": py(-HALF_D), "bot": py(HALF_D), "ph": round(PT_L * K), "tray": [x0 + m, x0 + bw - m], "tt": [y1 + m, y1 + bh - m], "tb": [y2 + m, y2 + bh - m], "os": 14, "mid": px(0)}
     print('GEO', json.dumps(geo))
 birlestir()
+import importlib.util as _u; _s = _u.spec_from_file_location("tepsi", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tepsi-ciz.py")); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.ciz()   # toplama kutuları kodla

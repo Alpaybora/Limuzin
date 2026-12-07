@@ -85,14 +85,15 @@ const rb=(w,h,d,r,m,seg=4)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d
 const M={};
 M.marbleW=[];M.marbleB=[];
 for(let k=0;k<3;k++){const S=MOBILE?512:1024;
- const w=maps({kind:6,cA:'#f4f2ee',cB:'#6f6b66',dims:[2.4,2.4],rbase:.1,nstr:1.4,seed:4+k*11.3,pore:1},S,false);
- M.marbleW.push(phys({map:w.map,normalMap:w.normalMap,roughness:.1,clearcoat:1,clearcoatRoughness:.02,sheen:.25,sheenColor:new THREE.Color('#ffffff'),normalScale:new THREE.Vector2(.35,.35)}));
- const b=maps({kind:6,cA:'#0b0a0a',cB:'#e2ddd3',dims:[2.4,2.4],rbase:.1,nstr:1.4,seed:31+k*7.7,pore:.95},S,false);
- M.marbleB.push(phys({map:b.map,normalMap:b.normalMap,roughness:.1,clearcoat:1,clearcoatRoughness:.02,normalScale:new THREE.Vector2(.35,.35)}))}
-M.amber=phys({color:'#7a3a12',roughness:.08,clearcoat:1,clearcoatRoughness:.02,sheen:.6,sheenColor:new THREE.Color('#ff9a40')});
+ const w=maps({kind:6,cA:'#ece5d8',cB:'#5e564c',dims:[1.6,1.6],rbase:.1,nstr:1.4,seed:4+k*11.3,pore:1.25},S,false);
+ M.marbleW.push(phys({map:w.map,normalMap:w.normalMap,color:'#e9e4da',roughness:.16,clearcoat:.8,clearcoatRoughness:.05,envMapIntensity:.55,normalScale:new THREE.Vector2(.35,.35)}));
+ const b=maps({kind:6,cA:'#0b0a0a',cB:'#bdb6aa',dims:[1.6,1.6],rbase:.1,nstr:1.4,seed:31+k*7.7,pore:.8},S,false);
+ M.marbleB.push(phys({map:b.map,normalMap:b.normalMap,roughness:.12,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:.8,normalScale:new THREE.Vector2(.35,.35)}))}
+M.amber=phys({color:'#8a4512',emissive:'#4a1a03',emissiveIntensity:.55,roughness:.05,clearcoat:1,clearcoatRoughness:.015,envMapIntensity:1.4,sheen:.5,sheenColor:new THREE.Color('#ffb060')});
 M.pipWhite=phys({color:'#f6f1e6',roughness:.4});
 // pul: yarıçap 1, kalınlık birimi yarıçapa oranla (.082/.19); ekseni +z (tahtadan yukarı), tabanı z=0
 const pulGeo=new THREE.LatheGeometry([[0,0],[.168,0],[.183,.004],[.19,.014],[.19,.044],[.186,.056],[.174,.066],[.15,.074],[.11,.079],[.06,.0815],[0,.082]].map(p=>new THREE.Vector2(p[0]/.19,p[1]/.19)),96);
+{const P=pulGeo.attributes.position,U=pulGeo.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,P.getX(i)*.5+.5,P.getZ(i)*.5+.5+P.getY(i)*.15);U.needsUpdate=true}
 pulGeo.rotateX(Math.PI/2);
 const PUL_KAL=.082/.19;
 function makeDie(){const g=new THREE.Group();const b=rb(.3,.3,.3,.045,M.amber,6);g.add(b);
@@ -104,7 +105,8 @@ function makeDie(){const g=new THREE.Group();const b=rb(.3,.3,.3,.045,M.amber,6)
  return g}
 // zar: kenar 1 birim, merkez başlangıçta; v üstte (+z) duracak dönüş
 const YON={1:[0,1,0],6:[0,-1,0],2:[0,0,1],5:[0,0,-1],3:[1,0,0],4:[-1,0,0]};
-function zar(){const g=new THREE.Group(),d=makeDie();d.scale.setScalar(1/.3);d.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});g.add(d);return g}
+function zar(){const g=new THREE.Group(),d=makeDie(),mats=new Map();d.traverse(n=>{if(n.isMesh){if(!mats.has(n.material)){const m=n.material.clone();m.userData.c0=m.color.clone();m.userData.e0=m.emissiveIntensity;mats.set(n.material,m)}n.material=mats.get(n.material)}});g.userData.mats=[...mats.values()];d.scale.setScalar(1/.3);d.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});g.add(d);return g}
 const zarYon=(v,yaw)=>{const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...YON[v]),new THREE.Vector3(0,0,1));return new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),yaw||0).multiply(q)};
-return{pulGeo,PUL_KAL,pulMalz:(P,i)=>(P?M.marbleB:M.marbleW)[i%3],zar,zarYon}
+const zarSon=(g,used)=>g.userData.mats.forEach(m=>{m.color.copy(m.userData.c0).multiplyScalar(used?.5:1);m.emissiveIntensity=m.userData.e0*(used?.3:1)});
+return{zarSon,pulGeo,PUL_KAL,pulMalz:(P,i)=>(P?M.marbleB:M.marbleW)[i%3],zar,zarYon}
 }

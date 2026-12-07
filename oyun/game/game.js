@@ -1280,8 +1280,12 @@
     let x0 = xs[0] - p2, x1 = xs[11] + p2; if (G.tw) { x0 = Math.min(x0, G.tx); x1 = Math.max(x1, G.tx + G.tw); }
     const bar = [xs[5] + p2, xs[6] - p2], y0 = G.top, y1 = G.bot;
     if (!(x1 > x0 && y1 > y0)) return null;
-    return DIK ? { l: y0 / H, r: (H - y1) / H, t: x0 / W, b: (W - x1) / W, bar: bar[1] > bar[0] + 2 ? [bar[0] / W, bar[1] / W] : null, yon: 'y' }
-               : { l: x0 / W, r: (W - x1) / W, t: y0 / H, b: (H - y1) / H, bar: bar[1] > bar[0] + 2 ? [bar[0] / W, bar[1] / W] : null, yon: 'x' };
+    // Limuzin (7 Aralık 2026): kesirler kırpılmış (görünen) tahtaya göre. Limuzin tahtası 754x558'den geniş olduğu için üstte ve altta 47 birim
+    // boşluk kalıyor (kirp); eski kesirler bütün alana göreydi, 3B çerçeve iki kat kalın çıkıp kenardaki pulları örtüyor, dokusunu boşluktan alıyordu.
+    const K = G.kirp || [0, 0, 0, 0], VW = W - K[0] - K[2], VH = H - K[1] - K[3], fx = v => (v - K[0]) / VW, fy = v => (v - K[1]) / VH;
+    const yb = bar[1] > bar[0] + 2 ? [fx(bar[0]), fx(bar[1])] : null;
+    return DIK ? { l: fy(y0), r: 1 - fy(y1), t: fx(x0), b: 1 - fx(x1), bar: yb, yon: 'y' }
+               : { l: fx(x0), r: 1 - fx(x1), t: fy(y0), b: 1 - fy(y1), bar: yb, yon: 'x' };
   }
   const pulBilgi = () => [0, 1].map(P => { const t = tasOf(P), T = PUL[t[0]], c = T.c[t[1]] || T.c[0]; return { img: T.img ? T.img[t[1]] : null, glb: T.glb ? T.glb[t[1]] : null, face: c[0], edge: c[1], side: c[2], kabin: t[0] === 'klasik' }; });   // kabin: Limuzin'in varsayılan takımı 3B katmanda kabindeki mermer pul olarak çizilir
   function s3Kapat() { if (s3) { s3.kapat(); s3 = null; } if (gb) gb.classList.remove('g3'); }
