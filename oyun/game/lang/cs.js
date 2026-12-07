@@ -1,6 +1,5 @@
 addLang("cs", {
  "Lig teması": "Barvy lig",
- "Her ligde tahtanın rengi değişir": "Každá liga má vlastní barvu desky",
  "Gül bahçesi": "Růžová zahrada",
  "Erik rengi çerçeve, çam yeşili keçe": "Švestkový rám, borově zelené sukno",
  "Ceviz": "Ořech",

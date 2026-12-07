@@ -3,7 +3,6 @@ addLang("he", {
  "Kireçtaşı çerçeve, zeytin yeşili zemin, zeytin dalları.": "מסגרת אבן גיר, משטח ירוק זית וענפי זית.",
  "Senin dilinin salonu.": "האולם של השפה שלך.",
  "Lig teması": "צבעי הליגות",
- "Her ligde tahtanın rengi değişir": "לכל ליגה צבע לוח משלה",
  "Gül bahçesi": "גן ורדים",
  "Erik rengi çerçeve, çam yeşili keçe": "מסגרת בצבע שזיף, לבד ירוק אורן",
  "Ceviz": "אגוז",

@@ -1,6 +1,5 @@
 addLang("is", {
  "Lig teması": "Litir deildanna",
- "Her ligde tahtanın rengi değişir": "Hver deild hefur sinn eigin borðlit",
  "Gül bahçesi": "Rósagarður",
  "Erik rengi çerçeve, çam yeşili keçe": "Plómulitaður rammi, furugrænt klæði",
  "Ceviz": "Valhneta",

@@ -3,7 +3,6 @@ addLang("ja", {
  "Siyah lake çerçeve, çivit zemin, kiraz çiçekleri.": "黒漆の枠、藍の盤面、桜の花。",
  "Senin dilinin salonu.": "あなたの言語のホール。",
  "Lig teması": "リーグのテーマ",
- "Her ligde tahtanın rengi değişir": "リーグごとにボードの色が変わります",
  "Gül bahçesi": "ローズガーデン",
  "Erik rengi çerçeve, çam yeşili keçe": "プラム色の枠、松葉色のフェルト",
  "Ceviz": "ウォールナット",

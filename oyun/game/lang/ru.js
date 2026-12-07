@@ -3,7 +3,6 @@ addLang("ru", {
  "Siyah lake, kırmızı yemişler ve altın yapraklar.": "Чёрный лак, красные ягоды и золотые листья.",
  "Senin dilinin salonu.": "Зал твоего языка.",
  "Lig teması": "Тема лиги",
- "Her ligde tahtanın rengi değişir": "Доска меняет цвет в каждой лиге",
  "Gül bahçesi": "Розовый сад",
  "Erik rengi çerçeve, çam yeşili keçe": "Сливовая рама, сукно цвета хвои",
  "Ceviz": "Орех",

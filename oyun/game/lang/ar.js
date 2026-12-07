@@ -3,7 +3,6 @@ addLang("ar", {
  "Ceviz çerçevede sekiz kollu yıldız örgüsü, firuze zemin.": "نجمة ثمانية متشابكة على إطار من الجوز، وأرضية فيروزية.",
  "Senin dilinin salonu.": "قاعة لغتك.",
  "Lig teması": "سمة الدوري",
- "Her ligde tahtanın rengi değişir": "تتغير ألوان اللوحة في كل دوري",
  "Gül bahçesi": "حديقة الورد",
  "Erik rengi çerçeve, çam yeşili keçe": "إطار برقوقي، لباد أخضر صنوبري",
  "Ceviz": "جوز",

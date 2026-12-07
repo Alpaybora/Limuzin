@@ -3,7 +3,6 @@ addLang("de", {
  "Oyma gürgen çerçeve, yosun yeşili keçe.": "Geschnitzter Holzrahmen, moosgrüner Filz.",
  "Senin dilinin salonu.": "Der Saal deiner Sprache.",
  "Lig teması": "Liga-Thema",
- "Her ligde tahtanın rengi değişir": "Das Brett wechselt in jeder Liga die Farbe",
  "Gül bahçesi": "Rosengarten",
  "Erik rengi çerçeve, çam yeşili keçe": "Pflaumenrahmen, tannengrüner Filz",
  "Ceviz": "Walnuss",

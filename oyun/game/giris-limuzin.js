@@ -459,5 +459,5 @@ if(!o.elle){
   raf=requestAnimationFrame(dongu)};
  raf=requestAnimationFrame(dongu);
 }
-return{son,ciz,dur(){if(!durdu){temizle();bitti()}}};
+return{son,ciz,dur(){if(!durdu){temizle();bitti()}},ic:{THREE,scene,board,renderer,camera,checkers,boxes,cups,zarlar:[d1,d2],halves,spine,posOf,BOARD_POS,stars,FX,ceiling,lamps}};   // ic: yalnız araçlar için (tahta görseli, mağaza görselleri)
 }

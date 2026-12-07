@@ -1,6 +1,5 @@
 addLang("lt", {
  "Lig teması": "Lygų spalvos",
- "Her ligde tahtanın rengi değişir": "Kiekviena lyga turi savo lentos spalvą",
  "Gül bahçesi": "Rožių sodas",
  "Erik rengi çerçeve, çam yeşili keçe": "Slyvų spalvos rėmas, pušų žalumo gelumbė",
  "Ceviz": "Riešutmedis",

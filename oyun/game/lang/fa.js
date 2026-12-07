@@ -1,6 +1,5 @@
 addLang("fa", {
  "Lig teması": "رنگ‌های مجموعه‌ها",
- "Her ligde tahtanın rengi değişir": "هر مجموعه رنگ تخته خودش را دارد",
  "Gül bahçesi": "باغ گل سرخ",
  "Erik rengi çerçeve, çam yeşili keçe": "قاب آلویی، ماهوت سبز کاجی",
  "Ceviz": "گردو",

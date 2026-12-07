@@ -33,7 +33,9 @@
     sedef: { '--frame': '#211c18', '--frame-hi': '#4c4138', '--frame-lo': '#080706', '--field': '#213a36', '--recess': '#142522', '--pt-a': '#9ec7c1', '--pt-a-lo': '#4d7a74', '--pt-a-hi': '#d5ece8', '--pt-b': '#f1ead9', '--pt-b-lo': '#a39a84', '--pt-b-hi': '#fffdf5', '--tx-wood': '.32', '--tx-felt': '.45', '--tx-velvet': '.2', '--tx-pearl': '.62', '--tbl-a': '#22302e', '--tbl-b': '#070b0a', '--ui-acc': '#a6dbd3' }
   };
   const SETS = {
-    lig: { name: tx('Lig teması'), desc: tx('Her ligde tahtanın rengi değişir'), price: 0, vars: { '--frame': V.ceviz['--frame'] }, swatch: '--frame' },
+    // Limuzin (7 Aralık 2026): varsayılan tahta, arka kabindeki ceviz balıksırtı tahtanın kendisi (game/giris-limuzin.js sahnesinden tools/tahta-ciz.py ile çekildi).
+    lig: { name: tx('Limuzin'), desc: tx('Arka kabindeki ceviz balıksırtı tahta, krom orta menteşe ve iki toplama kutusu.'), price: 0, tier: 'foto', img: 'game/limuzin/tahta.webp', thumb: 'game/limuzin/tahta_k.webp', vars: { '--frame': V.ceviz['--frame'] }, swatch: '--frame',
+      geo: { w: 1521, h: 934, cx: [86, 180, 274, 368, 463, 557, 792, 886, 980, 1075, 1169, 1263], pw: 94, top: 56, bot: 878, ph: 347, tray: [1374, 1496], tt: [29, 438], tb: [496, 905], os: 14, mid: 674 } },
     gul: { name: tx('Gül bahçesi'), desc: tx('Erik rengi çerçeve, çam yeşili keçe'), price: 20, vars: V.gul, swatch: '--frame' },
     ceviz: { name: tx('Ceviz'), desc: tx('Ceviz çerçeve, lacivert keçe'), price: 20, vars: V.ceviz, swatch: '--frame' },
     bordo: { name: tx('Bordo kadife'), desc: tx('Füme çerçeve, bordo keçe, altın kapılar'), price: 60, vars: V.bordo, swatch: '--frame' },
@@ -44,7 +46,7 @@
 
   // ---------- Aksesuarlar: pul, zar ve avatar (çekirdekteki tek "set" seçiminin dışında, oyunun kendi kaydında durur) ----------
   const PUL = {
-    klasik: { name: tx('Fildişi ve abanoz'), price: 0, c: [['#f4ecdd', '#b9a57c', '#c9b48a', '#4a3a22', null], ['#1d1714', '#8c7a63', '#0b0806', '#efe4cf', null]] },   // Limuzin: kabindeki mermer pullara yakın fildişi ve abanoz
+    klasik: { name: tx('Fildişi ve kara mermer'), price: 0, c: [['#f4ecdd', '#b9a57c', '#c9b48a', '#4a3a22', 'mermer'], ['#1d1714', '#8c7a63', '#0b0806', '#efe4cf', 'mermer']] },   // Limuzin: kabindeki mermer pullara yakın fildişi ve abanoz
     ahsap: { name: tx('Şimşir ve ceviz'), price: 20, c: [['#e2b877', '#a97a3d', '#9a6a36', '#3a2410', 'ahsap'], ['#5a3418', '#b88a55', '#2c1608', '#f1dcbf', 'ahsap']] },
     mermer: { name: tx('Ak ve kara mermer'), price: 40, c: [['#f6f6f3', '#a3abbb', '#bcc2ce', '#1c2433', 'mermer'], ['#2b3140', '#8e9ab3', '#151923', '#eef1f7', 'mermer']] },
     sedef: { name: tx('Sedef ve zümrüt'), price: 60, c: [['#f7f0e6', '#b7a18a', '#c9b49c', '#2c2118', 'sedef'], ['#0e3a33', '#cfa945', '#07211d', '#f4ecd2', 'zumrut']] },

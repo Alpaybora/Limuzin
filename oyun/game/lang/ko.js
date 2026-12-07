@@ -3,7 +3,6 @@ addLang("ko", {
  "Siyah lake üstünde sedef bulutlar.": "검은 옻칠 위의 자개 구름.",
  "Senin dilinin salonu.": "당신의 언어 홀.",
  "Lig teması": "리그 테마",
- "Her ligde tahtanın rengi değişir": "리그마다 보드 색이 바뀝니다",
  "Gül bahçesi": "장미 정원",
  "Erik rengi çerçeve, çam yeşili keçe": "자두색 프레임, 소나무색 펠트",
  "Ceviz": "월넛",

@@ -3,7 +3,6 @@ addLang("pl", {
  "Siyah çerçevede renkli kâğıt oyma rozetleri.": "Kolorowe rozety wycinanek na czarnej ramie.",
  "Senin dilinin salonu.": "Sala twojego języka.",
  "Lig teması": "Kolory lig",
- "Her ligde tahtanın rengi değişir": "Każda liga ma własny kolor planszy",
  "Gül bahçesi": "Ogród różany",
  "Erik rengi çerçeve, çam yeşili keçe": "Śliwkowa rama, sosnowozielony filc",
  "Ceviz": "Orzech",

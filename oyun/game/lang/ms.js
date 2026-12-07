@@ -1,6 +1,5 @@
 addLang("ms", {
  "Lig teması": "Warna liga",
- "Her ligde tahtanın rengi değişir": "Setiap liga ada warna papan sendiri",
  "Gül bahçesi": "Taman mawar",
  "Erik rengi çerçeve, çam yeşili keçe": "Bingkai plum, fel hijau pinus",
  "Ceviz": "Walnut",

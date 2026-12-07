@@ -1,6 +1,5 @@
 addLang("lv", {
  "Lig teması": "Līgu krāsas",
- "Her ligde tahtanın rengi değişir": "Katrai līgai ir sava galdiņa krāsa",
  "Gül bahçesi": "Rožu dārzs",
  "Erik rengi çerçeve, çam yeşili keçe": "Plūmju krāsas rāmis, priežu zaļš audums",
  "Ceviz": "Riekstkoks",

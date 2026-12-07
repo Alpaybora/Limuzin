@@ -1,6 +1,5 @@
 addLang("fi", {
  "Lig teması": "Liigojen värit",
- "Her ligde tahtanın rengi değişir": "Jokaisella liigalla on oma laudan värinsä",
  "Gül bahçesi": "Ruusutarha",
  "Erik rengi çerçeve, çam yeşili keçe": "Luumunvärinen kehys, kuusenvihreä huopa",
  "Ceviz": "Pähkinäpuu",

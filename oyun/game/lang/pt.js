@@ -3,7 +3,6 @@ addLang("pt", {
  "Mavi beyaz çini çerçeve, okyanus mavisi zemin.": "Moldura de azulejos azuis e brancos, fundo azul-oceano.",
  "Senin dilinin salonu.": "O salão do seu idioma.",
  "Lig teması": "Tema da liga",
- "Her ligde tahtanın rengi değişir": "O tabuleiro muda de cor em cada liga",
  "Gül bahçesi": "Roseiral",
  "Erik rengi çerçeve, çam yeşili keçe": "Moldura ameixa, feltro verde-pinho",
  "Ceviz": "Nogueira",

@@ -1,6 +1,5 @@
 addLang("hy", {
  "Lig teması": "Հավաքածուների գույները",
- "Her ligde tahtanın rengi değişir": "Յուրաքանչյուր հավաքածու ունի իր տախտակի գույնը",
  "Gül bahçesi": "Վարդերի այգի",
  "Erik rengi çerçeve, çam yeşili keçe": "Սալորագույն շրջանակ, եղևնականաչ մահուդ",
  "Ceviz": "Ընկույզ",

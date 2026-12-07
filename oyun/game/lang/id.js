@@ -3,7 +3,6 @@ addLang("id", {
  "Soga kahvesi çerçevede kawung deseni, çivit zemin.": "Motif kawung pada bingkai cokelat soga, latar nila.",
  "Senin dilinin salonu.": "Aula bahasamu.",
  "Lig teması": "Warna liga",
- "Her ligde tahtanın rengi değişir": "Setiap liga punya warna papan sendiri",
  "Gül bahçesi": "Taman mawar",
  "Erik rengi çerçeve, çam yeşili keçe": "Bingkai plum, laken hijau pinus",
  "Ceviz": "Walnut",

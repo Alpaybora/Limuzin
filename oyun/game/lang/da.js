@@ -1,6 +1,5 @@
 addLang("da", {
  "Lig teması": "Ligafarver",
- "Her ligde tahtanın rengi değişir": "Hver liga har sin egen brætfarve",
  "Gül bahçesi": "Rosenhave",
  "Erik rengi çerçeve, çam yeşili keçe": "Blommefarvet ramme, grangrøn filt",
  "Ceviz": "Valnød",

@@ -1,6 +1,5 @@
 addLang("ga", {
  "Lig teması": "Dathanna na sraitheanna",
- "Her ligde tahtanın rengi değişir": "Tá a dath cláir féin ag gach sraith",
  "Gül bahçesi": "Gairdín rósanna",
  "Erik rengi çerçeve, çam yeşili keçe": "Fráma ar dhath plumaí, éadach glas giúise",
  "Ceviz": "Gallchnó",

@@ -1,6 +1,5 @@
 addLang("hr", {
  "Lig teması": "Boje liga",
- "Her ligde tahtanın rengi değişir": "Svaka liga ima svoju boju ploče",
  "Gül bahçesi": "Ružičnjak",
  "Erik rengi çerçeve, çam yeşili keçe": "Okvir boje šljive, borovozeleno sukno",
  "Ceviz": "Orah",

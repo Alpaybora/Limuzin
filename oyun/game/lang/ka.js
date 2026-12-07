@@ -1,6 +1,5 @@
 addLang("ka", {
  "Lig teması": "ნაკრებების ფერები",
- "Her ligde tahtanın rengi değişir": "თითოეულ ნაკრებს თავისი დაფის ფერი აქვს",
  "Gül bahçesi": "ვარდების ბაღი",
  "Erik rengi çerçeve, çam yeşili keçe": "ქლიავისფერი ჩარჩო, ნაძვისფერი მწვანე მაუდი",
  "Ceviz": "კაკალი",

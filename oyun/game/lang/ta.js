@@ -1,6 +1,5 @@
 addLang("ta", {
  "Lig teması": "தொகுப்புகளின் நிறங்கள்",
- "Her ligde tahtanın rengi değişir": "ஒவ்வொரு தொகுப்புக்கும் தனக்கென பலகை நிறம் உண்டு",
  "Gül bahçesi": "ரோஜா தோட்டம்",
  "Erik rengi çerçeve, çam yeşili keçe": "பிளம் நிறச் சட்டம், பைன் பச்சை துணி",
  "Ceviz": "வால்நட்",

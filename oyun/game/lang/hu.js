@@ -1,6 +1,5 @@
 addLang("hu", {
  "Lig teması": "Ligaszínek",
- "Her ligde tahtanın rengi değişir": "Minden ligának saját táblaszíne van",
  "Gül bahçesi": "Rózsakert",
  "Erik rengi çerçeve, çam yeşili keçe": "Szilvaszínű keret, fenyőzöld posztó",
  "Ceviz": "Dió",

@@ -3,7 +3,6 @@ addLang("fr", {
  "Patlıcan moru çerçeve, adaçayı keçe, kamçı kıvrımları.": "Cadre aubergine, feutre vert sauge, courbes en coup de fouet.",
  "Senin dilinin salonu.": "Le salon de ta langue.",
  "Lig teması": "Thème de ligue",
- "Her ligde tahtanın rengi değişir": "Le plateau change de couleur à chaque ligue",
  "Gül bahçesi": "Roseraie",
  "Erik rengi çerçeve, çam yeşili keçe": "Cadre prune, feutre vert sapin",
  "Ceviz": "Noyer",

@@ -1,6 +1,5 @@
 addLang("az", {
  "Lig teması": "Liqaların rəngləri",
- "Her ligde tahtanın rengi değişir": "Hər liqanın öz taxta rəngi var",
  "Gül bahçesi": "Qızılgül bağı",
  "Erik rengi çerçeve, çam yeşili keçe": "Gavalı rəngli çərçivə, şam yaşılı mahud",
  "Ceviz": "Qoz",

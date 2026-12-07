@@ -1,6 +1,5 @@
 addLang("bg", {
  "Lig teması": "Цветове на лигите",
- "Her ligde tahtanın rengi değişir": "Всяка лига има свой цвят на дъската",
  "Gül bahçesi": "Розова градина",
  "Erik rengi çerçeve, çam yeşili keçe": "Рамка в цвят слива, борово зелено сукно",
  "Ceviz": "Орех",

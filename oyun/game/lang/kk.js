@@ -1,6 +1,5 @@
 addLang("kk", {
  "Lig teması": "Лигалар түстері",
- "Her ligde tahtanın rengi değişir": "Әр лиганың өз тақта түсі бар",
  "Gül bahçesi": "Раушан бағы",
  "Erik rengi çerçeve, çam yeşili keçe": "Алхоры түсті жиек, қарағай жасыл шұға",
  "Ceviz": "Жаңғақ",

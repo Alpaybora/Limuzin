@@ -3,7 +3,6 @@ addLang("es", {
  "Pişmiş toprak çerçeve, kobalt ve sarı çiniler.": "Marco de terracota, azulejos cobalto y amarillos.",
  "Senin dilinin salonu.": "El salón de tu idioma.",
  "Lig teması": "Tema de liga",
- "Her ligde tahtanın rengi değişir": "El tablero cambia de color en cada liga",
  "Gül bahçesi": "Rosaleda",
  "Erik rengi çerçeve, çam yeşili keçe": "Marco ciruela, fieltro verde pino",
  "Ceviz": "Nogal",

@@ -1,6 +1,5 @@
 addLang("af", {
  "Lig teması": "Ligakleure",
- "Her ligde tahtanın rengi değişir": "Elke liga het sy eie bordkleur",
  "Gül bahçesi": "Rosetuin",
  "Erik rengi çerçeve, çam yeşili keçe": "Pruimkleurige raam, dennegroen laken",
  "Ceviz": "Okkerneut",

@@ -1,6 +1,5 @@
 addLang("ro", {
  "Lig teması": "Culorile ligilor",
- "Her ligde tahtanın rengi değişir": "Fiecare ligă are propria culoare a tablei",
  "Gül bahçesi": "Grădina de trandafiri",
  "Erik rengi çerçeve, çam yeşili keçe": "Ramă culoarea prunei, postav verde ca bradul",
  "Ceviz": "Nuc",

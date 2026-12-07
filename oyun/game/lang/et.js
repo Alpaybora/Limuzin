@@ -1,6 +1,5 @@
 addLang("et", {
  "Lig teması": "Liigade värvid",
- "Her ligde tahtanın rengi değişir": "Igal liigal on oma laua värv",
  "Gül bahçesi": "Roosiaed",
  "Erik rengi çerçeve, çam yeşili keçe": "Ploomivärvi raam, männiroheline kalev",
  "Ceviz": "Pähklipuu",

@@ -3,7 +3,6 @@ addLang("nl", {
  "Beyaz porselen çerçevede Delft çinileri.": "Delftse tegels op een wit porseleinen kader.",
  "Senin dilinin salonu.": "De hal van jouw taal.",
  "Lig teması": "Competitiekleuren",
- "Her ligde tahtanın rengi değişir": "Elke competitie heeft een eigen bordkleur",
  "Gül bahçesi": "Rozentuin",
  "Erik rengi çerçeve, çam yeşili keçe": "Pruimkleurige rand, dennengroen vilt",
  "Ceviz": "Notenhout",

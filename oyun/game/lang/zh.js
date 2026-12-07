@@ -3,7 +3,6 @@ addLang("zh", {
  "Kırmızı lake çerçeve, yeşim zemin, altın meander.": "朱漆边框，玉色盘面，金色回纹。",
  "Senin dilinin salonu.": "你的语言大厅。",
  "Lig teması": "联赛主题",
- "Her ligde tahtanın rengi değişir": "每个联赛的棋盘颜色都不同",
  "Gül bahçesi": "玫瑰园",
  "Erik rengi çerçeve, çam yeşili keçe": "梅子色边框，松绿色毛毡",
  "Ceviz": "胡桃木",

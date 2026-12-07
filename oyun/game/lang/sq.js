@@ -1,6 +1,5 @@
 addLang("sq", {
  "Lig teması": "Ngjyrat e ligave",
- "Her ligde tahtanın rengi değişir": "Çdo ligë ka ngjyrën e vet të tabelës",
  "Gül bahçesi": "Kopsht me trëndafila",
  "Erik rengi çerçeve, çam yeşili keçe": "Kornizë ngjyrë kumbulle, çohë jeshile pishe",
  "Ceviz": "Arrë",

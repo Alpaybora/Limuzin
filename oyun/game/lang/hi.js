@@ -3,7 +3,6 @@ addLang("hi", {
  "Beyaz mermere kakılmış lal, zümrüt ve lacivert taş çiçekler.": "सफ़ेद संगमरमर में जड़े माणिक, पन्ना और लाजवर्द के फूल।",
  "Senin dilinin salonu.": "आपकी भाषा का हॉल।",
  "Lig teması": "लीग के रंग",
- "Her ligde tahtanın rengi değişir": "हर लीग का बोर्ड रंग अलग है",
  "Gül bahçesi": "गुलाब बाग़",
  "Erik rengi çerçeve, çam yeşili keçe": "बेर रंग का फ़्रेम, चीड़-हरा फ़ेल्ट",
  "Ceviz": "अखरोट",

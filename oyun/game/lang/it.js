@@ -3,7 +3,6 @@ addLang("it", {
  "Bordo çerçeve, damarlı yeşil mermer zemin.": "Cornice bordeaux, piano in marmo verde venato.",
  "Senin dilinin salonu.": "La sala della tua lingua.",
  "Lig teması": "Tema della lega",
- "Her ligde tahtanın rengi değişir": "La plancia cambia colore in ogni lega",
  "Gül bahçesi": "Roseto",
  "Erik rengi çerçeve, çam yeşili keçe": "Cornice prugna, feltro verde pino",
  "Ceviz": "Noce",

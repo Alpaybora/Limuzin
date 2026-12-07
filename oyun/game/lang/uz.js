@@ -1,6 +1,5 @@
 addLang("uz", {
  "Lig teması": "Ligalar ranglari",
- "Her ligde tahtanın rengi değişir": "Har bir liganing o‘z taxta rangi bor",
  "Gül bahçesi": "Atirgul bog‘i",
  "Erik rengi çerçeve, çam yeşili keçe": "Olxo‘ri rangli ramka, qarag‘ay yashil movut",
  "Ceviz": "Yong‘oq",
