@@ -69,13 +69,16 @@
   //  · Vido: oyun başına 1,15 katlama önerilir, önerilerin yüzde 32-37'si bırakılır; oyun sonu ortalama küp 1,85, görülen en yüksek 8.
   //  · Vur-kaç kilidi Zor ve Usta ligde oyun başına 4-6 kez devreye girer. Altı kapı neredeyse hiç kurulmaz.
   //  · Rakibin en uzun düşünmesi masaüstünde 30 ms dolayı (küp kararıyla 100-150 ms; ölçümde 60 benzetim, oyunda 80).
+  // Limuzin (7 Aralık 2026) dalgınlık eğrisi: HEDEF=1 node tools/sim.js 400 <seviye> ile vekil oyuncunun tek oyunu kazanma oranı 1. seviyede %85,
+  // 12. seviyede %47 dolayı; aradaki seviyeler düzgün iner. Rakibin gücünün üst sınırı değerlendirmenin kendisidir (iki katlı arama ve
+  // ağırlık denemeleri 2.000'er oyunda fark yaratmadı).
   // Limuzin (6 Aralık 2026, node tools/sim.js; HEDEF=1, 200 oyun): benzetimli seçim (mc) klasik oyunda rakibi zayıflattı (vekil %60 kazandı,
   // benzetimsiz %42); bu yüzden hiçbir seviyede mc yok. Güç farkı dalgınlık (slip) oranıyla verilir.
   const STAGES = [null,
-    { name: 'Se Yek', lig: 1, target: 3, look: 2, fee: 10, ai: 'kolay', sure: 0, slip: 0.9, force: 0.1 }, { name: 'Cihar-ı Dü', lig: 1, target: 3, look: 2, fee: 25, ai: 'kolay', sure: 0, slip: 0.45, force: 0.18 }, { name: 'Penc-ü Se', lig: 1, target: 3, look: 2, fee: 50, ai: 'normal', sure: 0, slip: 0.29, force: 0.22 },
-    { name: 'Şeş Yek', lig: 2, target: 5, look: 2, fee: 100, ai: 'normal', sure: 45, slip: 0.25, force: 0.25 }, { name: 'Şeş Cihar', lig: 2, target: 5, look: 2, fee: 200, ai: 'normal', sure: 40, slip: 0.2, force: 0.25 }, { name: 'Şeş Beş', lig: 2, target: 5, look: 2, fee: 400, ai: 'zor', sure: 35, slip: 0.19, force: 0.28 },
-    { name: 'Hep Yek', lig: 3, target: 7, look: 2, fee: 800, ai: 'zor', sure: 35, slip: 0.17, force: 0.33 }, { name: 'Dubara', lig: 3, target: 7, look: 2, fee: 1500, ai: 'zor', sure: 30, slip: 0.16, force: 0.35 }, { name: 'Dü Se', lig: 3, target: 7, look: 2, fee: 3000, ai: 'zor', sure: 30, slip: 0.14, force: 0.38 },
-    { name: 'Dörtcihar', lig: 4, target: 9, look: 2, fee: 6000, ai: 'zor', sure: 30, slip: 0.14, force: 0.38 }, { name: 'Dü Beş', lig: 4, target: 9, look: 2, fee: 12000, ai: 'zor', sure: 25, slip: 0.1, force: 0.4 }, { name: 'Dü Şeş', lig: 4, target: 9, look: 2, fee: 25000, ai: 'zor', sure: 20, slip: 0.03, force: 0.45 }];
+    { name: 'Se Yek', lig: 1, target: 3, look: 2, fee: 10, ai: 'kolay', sure: 0, slip: 0.9, force: 0.1 }, { name: 'Cihar-ı Dü', lig: 1, target: 3, look: 2, fee: 25, ai: 'kolay', sure: 0, slip: 0.45, force: 0.18 }, { name: 'Penc-ü Se', lig: 1, target: 3, look: 2, fee: 50, ai: 'normal', sure: 0, slip: 0.36, force: 0.22 },
+    { name: 'Şeş Yek', lig: 2, target: 5, look: 2, fee: 100, ai: 'normal', sure: 45, slip: 0.27, force: 0.25 }, { name: 'Şeş Cihar', lig: 2, target: 5, look: 2, fee: 200, ai: 'normal', sure: 40, slip: 0.23, force: 0.25 }, { name: 'Şeş Beş', lig: 2, target: 5, look: 2, fee: 400, ai: 'zor', sure: 35, slip: 0.19, force: 0.28 },
+    { name: 'Hep Yek', lig: 3, target: 7, look: 2, fee: 800, ai: 'zor', sure: 35, slip: 0.16, force: 0.33 }, { name: 'Dubara', lig: 3, target: 7, look: 2, fee: 1500, ai: 'zor', sure: 30, slip: 0.13, force: 0.35 }, { name: 'Dü Se', lig: 3, target: 7, look: 2, fee: 3000, ai: 'zor', sure: 30, slip: 0.11, force: 0.38 },
+    { name: 'Dörtcihar', lig: 4, target: 9, look: 2, fee: 6000, ai: 'zor', sure: 30, slip: 0.08, force: 0.38 }, { name: 'Dü Beş', lig: 4, target: 9, look: 2, fee: 12000, ai: 'zor', sure: 25, slip: 0.05, force: 0.4 }, { name: 'Dü Şeş', lig: 4, target: 9, look: 2, fee: 25000, ai: 'zor', sure: 20, slip: 0.02, force: 0.45 }];
   const TRAIN = { ai: 'kolay', look: 2, slip: 0.9, force: 0.1 };   // alıştırma rakibi
   // Küp kararları küpsüz beklenen puana (Rules.CUBE_N benzetimin ortalaması; -1 ile +1 arası) bakar: katlayan için DBL_LO ve üstü (üstünde
   // katlanmaz: rakip bırakırsa 1 puanla kalınır, oysa mars kovalanabilir), kabul için TAKE ve üstü. Dalgın turda tahmine CUBE_WILD kadar hata eklenir.
