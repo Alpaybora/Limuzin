@@ -1178,6 +1178,8 @@
   };
   const sndPack = () => SND[onOf('tsk')] || SND.ahsap;
   Kit.SFX.tak = () => sndPack().tak(); Kit.SFX.tik = () => sndPack().tik(); Kit.SFX.dice = () => sndPack().dice();
+  // Standart ses seti (çekirdek 14): ahşap paket yerine çekirdeğin kayıtlı sesleri çalar; çarşıdan alınan taş sesi paketi seçiliyse o paket çalar.
+  Kit.sesOzel = ad => (ad === 'tak' || ad === 'tik' || ad === 'dice') && !!SND[onOf('tsk')] && onOf('tsk') !== 'ahsap';
   // Anlatıcı: seçili ses, olaya göre kendi sözünü söyler. Sık konuşmasın diye aynı türden iki söz arasında en az 4 saniye.
   const sesNow = () => SES[onOf('ses')] || SES.an_sakin;
   // Kayıtlı sözler (game/ses/liste.js, betikle üretilir): Türkçe arayüzde sözün kaydı varsa cihazın sesi yerine kayıt çalınır.
