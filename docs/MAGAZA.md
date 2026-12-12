@@ -134,7 +134,7 @@ Paket `com.alpaybora.limuzin`, sürüm 1.0.0 (versionCode 1), Android API 24-36 
 | Kısa açıklama (80) | Bölüm 2 |
 | Tam açıklama (4000) | Bölüm 2'deki açıklama; abonelik cümlesinde "App Store hesap ayarlarından" yerine "Google Play hesap ayarlarından", Kullanım koşulları satırı çıkarılır |
 | Simge 512 × 512 | `oyun/icon-512.png` |
-| Öne çıkan görsel 1024 × 500 | **Yok.** ChatGPT ile hazırlanacak (istem gerekirse ben yazarım) |
+| Öne çıkan görsel 1024 × 500 | **Kodla çizildi (12 Aralık 2026):** `magaza-gorselleri/tanitim/play/one-cikan_tr.png`, `one-cikan_en.png` (1024 × 500, saydamlıksız; `python3 tools/one-cikan-gorsel.py`). ChatGPT'den kahraman görsel gelirse yerine konabilir |
 | Telefon ekran görüntüleri (2-8 adet) | **Henüz yok** (Bölüm 3). Play'de uzun kenar kısa kenarın iki katını geçemez; App Store'un 1290 × 2796 kareleri olduğu gibi yüklenemez, örneğin 1080 × 1920 ya da 1290 × 2580 gerekir |
 | Kategori | Oyun → Masa Oyunu |
 | İletişim | Destek e-postası; web sitesi alanına gizlilik ve destek sayfası (`YASAL.gizlilik`) |

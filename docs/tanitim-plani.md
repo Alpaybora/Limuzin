@@ -22,6 +22,8 @@ Gömülü tek yazı tipi Figtree'dir; kartlardaki öteki yazı tipleri iOS'ta si
 
 ### Google Play öne çıkan görseli
 
+Kodla çizilmiş sürüm hazır (12 Aralık 2026): `magaza-gorselleri/tanitim/play/one-cikan_{tr,en}.png`, `python3 tools/one-cikan-gorsel.py`. Aşağıdaki istemle ChatGPT'den kahraman görsel gelirse onun yerine konabilir.
+
 ```
 Dosya adı: limuzin_one_cikan_1024x500.png
 Ölçü: 1024 × 500 px, saydamlık yok
