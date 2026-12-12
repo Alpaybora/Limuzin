@@ -10,6 +10,7 @@ window.GAMECFG = {
   // kosullar: boşsa Apple'ın standart kullanıcı sözleşmesi (EULA) açılır.
   YASAL: { gizlilik: 'https://claude.ai/artifact/D7o2oc7aeFuL8MVkcgpsyW', kosullar: '' },   // 6 Aralık 2026: Alpaybora Gizlilik ve Destek sayfası (herkese açık paylaşılmalı; kendi alan adına taşınırsa burası ve App Store Connect değişir)
   SERVER: '',
+  MAC: false,         // çevrimiçi maç kapalı: sunucu bağlanınca sohbet, arkadaşlık ve makbuz doğrulaması açılır, maç düğmeleri açılmaz (çekirdek 17). Maç hazır olunca true.
   LISTING: null,
   WEB: null,           // paylaşılan oyun tekrarı bağlantısının web adresi (uygulama paketinde sayfa adresi capacitor:// olduğu için): 'https://…/limuzin/'       // mağaza sayfası (Profil'deki "Mağazada puan ver"): { ios: 'https://apps.apple.com/app/id…?action=write-review', android: 'https://play.google.com/store/apps/details?id=…' }          // çevrimiçi sunucu adresi (wss://...). Boşsa çevrimiçi oyun görünmez.
   // Mağaza sürümü (v51, 28 Kasım 2026). Ürünler Play Console ve App Store Connect'te bu kimliklerle açılmalı; liste: oyunlar/ters-tavla-urunler.csv (proje belgesi).

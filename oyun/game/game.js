@@ -959,7 +959,7 @@
   // Sunucu yokken (SERVER boş) hiçbir düğme görünmez; sahte izleyici ya da sahte yorum gösterilmez.
   const IZ = { seviye: 4, aralik: 2000 };
   const IZSOZ = () => [tx('Güzel hamle!'), tx('Bravo!'), tx('Ne çift!'), tx('İyi kırma!'), tx('Az kaldı!'), tx('Heyecanlı maç!')];
-  const izAcik = () => !!(Kit.net && Kit.net.enabled);
+  const izAcik = () => !!(Kit.net && Kit.net.mac);   // çevrimiçi maç: sunucu bağlı ve MAC kapalı değil (çekirdek 17)
   const izHak = vip => Kit.eco.p && Kit.eco.p.kmax >= IZ.seviye && (!vip || vipOn());
   function izLobi(liste) {
     const l = Array.isArray(liste) ? liste : [];

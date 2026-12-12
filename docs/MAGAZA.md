@@ -176,3 +176,27 @@ Sahibin yapacakları (kuşak bunlar olmadan görünmez):
 4. **Reklam içeriği:** AdMob'da en yüksek reklam içerik derecesi (ör. "T", genç) seçilir; kumar, bahis ve kumarhane kategorileri engellenir (tavla oyununda kumar çağrışımı Apple incelemesine takılabilir).
 5. **Hedef kitle:** 13 yaş altı hedef kitleye konmaz; konursa Google Aile politikası ve sertifikalı reklam ağı gerekir.
 6. **Formlar:** App Store gizlilik etiketi (Tanımlayıcılar: Cihaz kimliği; Kullanım verisi: Reklam verisi; amaç Üçüncü taraf reklam; izleme: evet; kimliğe bağlı değil). Play: "Reklam içerir: Evet", reklam kimliği beyanı "Evet", veri güvenliği (Cihaz veya diğer kimlikler, toplanır ve paylaşılır, amaç reklam). Yaş derecesi değişmez; reklamların içeriği 4. maddedeki ayarla sınırlanır.
+
+## Satın alma doğrulaması ve oyuncu sohbeti (çekirdek 17, 12 Aralık 2026)
+Kullanıcı: "ödeme yapıp oyuniçi satın almaya mesajlaşma uygulamasınıda kuralım. google play ve app store için uyumlu hale getirelim." Kod hazır, gerçek cihazda ve gerçek hesapla sınanmadı. `SERVER` boş kaldıkça oyun bugünkü gibi çalışır: sohbet kapalı, ürün makbuz doğrulamasız verilir. Sunucu açılınca aşağıdaki formlar güncellenir. Reklamla ilgili beyanlar ayrıdır, bu bölüm yalnız satın alma ve sohbet içindir.
+
+**Senin yapacakların (sırayla):**
+1. Sunucunun nerede çalışacağına karar ver ve `alpaybora-cekirdek/sunucu`'yu kur (`sunucu/KURULUM.md`).
+2. App Store Connect: Users and Access > Integrations > In-App Purchase anahtarı (.p8, Key ID, Issuer ID); Apple Root CA G3 sertifikası; uygulamanın Apple ID numarası. Sunucuya girilir.
+3. Google Cloud hizmet hesabı (JSON) ve Play Console'da bu hesaba "finansal verileri görüntüleme" ve "siparişleri ve abonelikleri yönetme" izinleri. Sunucuya girilir.
+4. Ürünleri iki konsolda aç: liste `docs/urunler.csv` (kimlikler `oyun/config.js` STORE.products ile aynı; üç kulüp üyeliği tek abonelik grubunda). "Reklamsız oyun" (`reklamsiz`) AdMob kimlikleri `config.js`'e girilince listeye eklenir; reklam çalışmadan konsolda açılmaz.
+5. Kullanım koşulları (EULA) adresi: `YASAL.kosullar` boş. Abonelik satan uygulamada App Store bunu ister (Apple'ın standart EULA'sı da seçilebilir).
+6. Gizlilik politikasına ekle: oyuncu kimliği, oyuncu adı, sohbet iletileri, satın alma kayıtları sunucuda tutulur; şikayet edilen iletiler inceleme için saklanır; hesap oyun içinden silinir.
+7. Formlar (aşağıda), sonra `config.js`'te `SERVER: 'wss://<adres>/ag'`. `MAC: false` kalır (çevrimiçi maç ayrı iş).
+8. Her gün şikayetlere bak (`/yonetim/sikayetler`). Apple ve Google kullanıcı içeriği olan uygulamada şikayetlere yanıt verilmesini ister.
+9. Deneme alımı (Apple sandbox, Play lisanslı test hesabı) gerçek hesapla yapılır; her deneme senin onayınla.
+
+**App Store Connect:**
+- Yaş derecelendirmesi: "Messaging and Chat" ve "User-Generated Content" sorularına Evet. Çıkacak dereceyi Apple belirler.
+- App Privacy (sohbet ve satın alma için): User ID, Purchase History, Other User Content (sohbet iletileri) → App Functionality, kimliğe bağlı. Bu veriler izleme için kullanılmaz.
+- İnceleme notuna: sohbet yalnız karşılıklı arkadaşlar arasında; her iletide şikayet ve engelleme; küfür süzgeci; iletişim bilgisi paylaşılamaz; 13 yaş altına kapalı; şikayetler her gün incelenir; iletişim için destek adresi.
+
+**Google Play Console:**
+- IARC anketi: "Users can interact or exchange content" Evet; "Digital purchases" Evet.
+- Data safety: User IDs, Purchase history, Other in-app messages → toplanır, App functionality; aktarımda şifreli; kullanıcı silme isteyebilir (oyun içinden).
+- Hedef kitle 13+ kalır; sohbet 13 yaş altına zaten kapalı.
