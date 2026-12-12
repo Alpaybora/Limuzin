@@ -149,7 +149,7 @@ Paket `com.alpaybora.limuzin`, sürüm 1.0.0 (versionCode 1), Android API 24-36 
 | İçerik derecelendirmesi (IARC) | Kategori: Oyun. Şiddet, cinsellik, küfür, uyuşturucu yok. Kumar: hayır (zar oyun aracıdır, gerçek para ya da ödül yok). Kullanıcılar arası etkileşim ve konum paylaşımı yok (sunucu bağlı değil). Dijital satın alma: evet |
 | Hedef kitle | Önerim: 13 yaş ve üstü (oyun çocuklara yönelik tasarlanmadı; uygulama içi satın alma var). 13 yaş altı seçilirse Aileler politikası devreye girer |
 | Veri güvenliği | Veri toplanmıyor, paylaşılmıyor. Satın almaları Google Play yönetir; ilerleme yalnız cihazda. AdMob eklentisi pakette ama reklam kimliği girilmediği için hiç başlatılmaz |
-| Reklam kimliği beyanı | **Dikkat:** AdMob eklentisi derlenen uygulamanın izinlerine `com.google.android.gms.permission.AD_ID` ekler; Play bu izni gören uygulamada beyanı "Evet" bekler. 1.0 reklamsız olduğu için önerim izni `AndroidManifest.xml`'de `tools:node="remove"` ile kaldırmak ve beyanda "Hayır" demek; reklam açılırken izin geri gelir. Bu değişiklik henüz yapılmadı |
+| Reklam kimliği beyanı | Reklam kimliği izni `AndroidManifest.xml`'de `tools:node="remove"` ile kaldırıldı (12 Aralık 2026); Play'deki reklam kimliği beyanında **"Hayır"** seçilir. Reklam açılırken bu satır silinir ve beyan "Evet" olur |
 | Haber, devlet, finans, sağlık uygulaması | Hayır |
 
 ## 7. Ortak kararlar (12 Aralık 2026)
