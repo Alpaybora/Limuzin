@@ -91,7 +91,7 @@ Not: Google Play'de abonelik cümlesi "Google Play hesap ayarlarından" ("in you
 | Gizlilik politikası adresi | `oyun/config.js` → `YASAL.gizlilik` ile aynı |
 | Destek adresi | Aynı sayfa (`#destek`; İngilizcesi `#support`) |
 | Yaş derecelendirmesi | Bütün sorulara "Yok". Kumar ya da benzetimli kumar yok (zar oyun aracıdır, para ödülü yok). Sınırsız web erişimi yok. Kullanıcı içeriği ya da sohbet yok (sunucu bağlı değil). Sonuç: en düşük yaş sınıfı |
-| Uygulama gizliliği (etiket) | **Veri toplanmıyor.** Reklam ve analiz aracı çalışmıyor, hesap yok, ilerleme cihazda. `PrivacyInfo.xcprivacy`: izleme yok, toplanan veri türü yok |
+| Uygulama gizliliği (etiket) | **Reklam kuşağı var (AdMob).** Toplanan: cihaz kimliği (reklam kimliği) ve reklam verisi, Google'a üçüncü taraf reklam için; kimliğe bağlı değil; izleme: evet (iOS'ta izin sorulur). Hesap yok, ilerleme cihazda, ölçüm aracı yok. `PrivacyInfo.xcprivacy` buna göre. Yayından önce: "Reklam kuşağı: yayından önce" bölümü |
 | Şifreleme | `ITSAppUsesNonExemptEncryption = false` (Info.plist'te var) |
 | Ekran görüntüleri iPhone 6,9" (1290 × 2796) | **Henüz yok.** Bu depoda `magaza-gorselleri/` klasörü yok; Ters Tavla'nınkiler kullanılamaz (başka oyun) |
 | Ekran görüntüleri iPad 13" (2064 × 2752) | **Henüz yok** (uygulama iPad'i desteklediği için zorunlu) |
@@ -108,7 +108,7 @@ This version has no ads, no analytics and no online play.
 ## 5. Bilinen sınırlar (1.0)
 
 - Dil: arayüz 48 dilde; çarşının bazı yeni metinleri (sekme adları, seramik ve kültür tahtalarının adları, ülke adları) Türkçe ve İngilizce dışındaki dillerde İngilizce görünür. Kalan çeviri 1.1'de.
-- AdMob eklentisi pakette ama reklam kimliği girilmediği için hiç başlatılmaz; izleme izni penceresi açılmaz. `Info.plist`'teki `GADApplicationIdentifier` Google'ın deneme kimliğidir; reklam açılırken gerçek kimlik yazılır.
+- Reklam kuşağı ilk sürümde açıktır (12 Aralık 2026). AdMob, `config.js` `ads` gerçek kimliklerle dolunca başlar; o zamana kadar kuşak görünmez ve izleme izni penceresi açılmaz. `Info.plist`'teki `GADApplicationIdentifier` Google'ın deneme kimliğidir; reklam açılırken gerçek kimlik yazılır.
 - Çevrimiçi oyun, arkadaşla sohbet ve sesli görüşme sunucu gelince açılır; bu sürümde görünmez.
 
 ## 6. Google Play gönderimi (12 Aralık 2026 kararı: App Store ile birlikte)
@@ -144,12 +144,12 @@ Paket `com.alpaybora.limuzin`, sürüm 1.0.0 (versionCode 1), Android API 24-36 
 | Form | Cevap |
 |---|---|
 | Gizlilik politikası | `oyun/config.js` → `YASAL.gizlilik` ile aynı adres |
-| Reklamlar | Hayır, uygulama reklam içermiyor |
+| Reklamlar | **Evet**, uygulamada alt reklam kuşağı var (AdMob) |
 | Uygulama erişimi | Bütün işlevler kısıtlamasız (hesap ya da giriş yok) |
 | İçerik derecelendirmesi (IARC) | Kategori: Oyun. Şiddet, cinsellik, küfür, uyuşturucu yok. Kumar: hayır (zar oyun aracıdır, gerçek para ya da ödül yok). Kullanıcılar arası etkileşim ve konum paylaşımı yok (sunucu bağlı değil). Dijital satın alma: evet |
 | Hedef kitle | Önerim: 13 yaş ve üstü (oyun çocuklara yönelik tasarlanmadı; uygulama içi satın alma var). 13 yaş altı seçilirse Aileler politikası devreye girer |
-| Veri güvenliği | Veri toplanmıyor, paylaşılmıyor. Satın almaları Google Play yönetir; ilerleme yalnız cihazda. AdMob eklentisi pakette ama reklam kimliği girilmediği için hiç başlatılmaz |
-| Reklam kimliği beyanı | Reklam kimliği izni `AndroidManifest.xml`'de `tools:node="remove"` ile kaldırıldı (12 Aralık 2026); Play'deki reklam kimliği beyanında **"Hayır"** seçilir. Reklam açılırken bu satır silinir ve beyan "Evet" olur |
+| Veri güvenliği | Toplanan ve paylaşılan: **Cihaz veya diğer kimlikler** (reklam kimliği), Google AdMob'a, amaç **Reklam veya pazarlama**; aktarımda şifreli. Satın almaları Google Play yönetir; ilerleme yalnız cihazda, hesap yok |
+| Reklam kimliği beyanı | Reklam kimliği izni pakette kalır (AdMob ekler). Play'deki reklam kimliği beyanında **"Evet"**, amaç "Reklam veya pazarlama" (12 Aralık 2026, ilk sürüm reklam kuşağıyla çıkar) |
 | Haber, devlet, finans, sağlık uygulaması | Hayır |
 
 ## 7. Ortak kararlar (12 Aralık 2026)
@@ -160,7 +160,19 @@ Kullanıcı, bütün tavla oyunları için önerilen kararları onayladı ("Öne
 |---|---|---|
 | Diller | (a) 48 dille çık; oyuna özgü metinler Türkçe ve İngilizce dışında İngilizce görünsün, çeviriler ilk güncellemede | Arayüz 48 dilde; oyunun kendi metinleri Türkçe ve İngilizce, öteki dillerde İngilizce (Bölüm 5) |
 | Fiyatlar | Bütün tavla oyunlarında tek fiyat listesi: Gulbaha ve Ters Tavla'daki örnek fiyatlar (Tam sürüm 199,99 TL, Başlangıç paketi 14,99 TL vb.) | Ürün kimlikleri `oyun/config.js` STORE bloğunda; fiyatlar mağazada bu listeye göre girilir |
-| Reklam ve ölçüm | İlk sürüm reklamsız ve ölçümsüz | `ads: null`, Firebase yok; gizlilik formlarında "veri toplanmıyor" |
+| Reklam ve ölçüm | İlk sürüm alt reklam kuşağıyla, ölçümsüz (kullanıcı, 12 Aralık 2026: "reklam barı kalsın. reklamsız olmaz") | `ads` gerçek AdMob kimlikleriyle doldurulur; Firebase yok; gizlilik formlarında reklam kimliği beyan edilir |
 | Platform | App Store ve Google Play birlikte | Google Play: aşağıdaki bölüm |
 | Mağaza adı biçimi | "Ad: Ne olduğu" (aramada "tavla" ve "backgammon" geçsin) | Bölüm 2'deki adlar |
 | Yayın sırası | Tek tek: önce Ters Tavla; sonra Hapis ve Limuzin Tavla; insan denemeleri bitince Jacquet, Trictrac ve Viking Tavlası | İkinci sırada, Hapis ile birlikte |
+
+## Reklam kuşağı: yayından önce (12 Aralık 2026)
+
+Kullanıcı kararı: "reklam barı kalsın. reklamsız olmaz". İlk sürüm alttaki reklam kuşağıyla çıkar. Kod hazır (`oyun/kit/native.js`): alt kuşak, iOS izleme izni (ATT, `Info.plist` `NSUserTrackingUsageDescription` var), Avrupa rıza ekranı (Google UMP), gizlilik seçenekleri düğmesi, SKAdNetwork listesi. VIP üyeye ve "Reklamsız oyun" alana kuşak görünmez. Android reklam kimliği izni pakette kalır.
+
+Sahibin yapacakları (kuşak bunlar olmadan görünmez):
+1. **AdMob kimlikleri:** AdMob'da bu oyun için iOS ve Android uygulaması ve birer kuşak (banner) birimi açılır. Birim kimlikleri `oyun/config.js` içindeki `ads` alanına, uygulama kimlikleri `ios/App/App/Info.plist` `GADApplicationIdentifier` ve `AndroidManifest.xml` `com.google.android.gms.ads.APPLICATION_ID` satırına yazılır. Şu an ikisi de Google'ın deneme kimliğidir; bunlarla yayına çıkılmaz. Bu kimlikler gizli anahtar değildir, depoya yazılabilir.
+2. **Rıza mesajları:** AdMob, Gizlilik ve mesajlar: Avrupa (GDPR) rıza mesajı ve iOS izleme izni açıklama mesajı yayımlanır. Yayımlanmazsa rıza ekranı açılmaz ve Avrupa'da reklam gelmez.
+3. **app-ads.txt:** AdMob'un verdiği satır geliştirici sitesinin köküne konur; mağaza kaydındaki web sitesi aynı alan adı olmalıdır.
+4. **Reklam içeriği:** AdMob'da en yüksek reklam içerik derecesi (ör. "T", genç) seçilir; kumar, bahis ve kumarhane kategorileri engellenir (tavla oyununda kumar çağrışımı Apple incelemesine takılabilir).
+5. **Hedef kitle:** 13 yaş altı hedef kitleye konmaz; konursa Google Aile politikası ve sertifikalı reklam ağı gerekir.
+6. **Formlar:** App Store gizlilik etiketi (Tanımlayıcılar: Cihaz kimliği; Kullanım verisi: Reklam verisi; amaç Üçüncü taraf reklam; izleme: evet; kimliğe bağlı değil). Play: "Reklam içerir: Evet", reklam kimliği beyanı "Evet", veri güvenliği (Cihaz veya diğer kimlikler, toplanır ve paylaşılır, amaç reklam). Yaş derecesi değişmez; reklamların içeriği 4. maddedeki ayarla sınırlanır.
