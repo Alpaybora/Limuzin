@@ -20,50 +20,62 @@ Limuzin Tavla **klasik tavladır**: bütün pullarını ilk toplayan kazanır, r
 
 ### Türkçe
 - **Ad (30):** Limuzin Tavla
-- **Alt başlık (30):** Arka kabinde klasik tavla
-- **Tanıtım metni (170):** Lüks bir limuzinin arka kabininde klasik tavla. Şoför Bey'le oyna: bütün pullarını ilk toplayan kazanır, rakibin hiç pul toplayamadıysa mars.
-- **Kısa açıklama (Google Play, 80):** Limuzinin arka kabininde klasik tavla: kır, kapı yap, ilk topla, mars yap.
-- **Anahtar sözcükler (100):** tavla,backgammon,klasik tavla,zar,pul,mars,masa oyunu,strateji,limuzin,çevrimdışı,iki kişilik
+- **Alt başlık (30):** Soğukkanlı kararların tavlası
+- **Tanıtım metni (170):** Büyük kararlar sessiz bir kabinde verilir. Limuzin Tavla'da karşında Şoför Bey var: riski tart, doğru anda kır, kapını kur ve oyunu ilk bitiren sen ol.
+- **Kısa açıklama (Google Play, 80):** Klasik tavla, lüks bir kabinde: riski tart, kararını ver, oyunu ilk sen bitir.
+- **Anahtar sözcükler (100):** strateji,zeka oyunu,tavla,klasik tavla,backgammon,mars,masa oyunu,limuzin,çevrimdışı
 - **Açıklama:**
 
-> Limuzin Tavla, bildiğin klasik tavlayı lüks bir limuzinin 3B arka kabinine taşır. Karşında Şoför Bey oturuyor.
+> Zar şansı getirir. Kararı sen verirsin.
 >
-> Kurallar alıştığın gibidir: tek duran pulu kır, kırılan pul bardan girer, kapılarla yolu kapat, bütün pullarını eve getirip topla. Bütün pullarını ilk toplayan oyunu kazanır; rakibin hiç pul toplayamadan bitirirsen mars, 2 puan.
+> Limuzin Tavla, bildiğin klasik tavlayı lüks bir limuzinin 3B arka kabinine taşır. Okuma lambaları yanar, şehrin ışıkları camdan akar, karşında Şoför Bey oturur. Kurallar tanıdıktır; farkı yarattığın yer, her atıştan sonra verdiğin karardır.
 >
+> Tek duran pulu kırmak mı, güvende kalmak mı? Kapını şimdi kurmak mı, rakibi beklemek mi? Klasik tavla, eksik bilgiyle doğru kararı verme sanatıdır: olasılığı tartarsın, riski yönetirsin, fırsat gelince tereddüt etmezsin. Bütün pullarını ilk toplayan kazanır; rakibin hiç pul toplayamadan bitirirsen mars, 2 puan.
+>
+> KARARIN ÜÇ ANI
+> • Kır ya da bekle: her saldırı açıkta bir pul bırakır.
+> • Kapını kur: kapadığın her hane rakibin yolunu uzatır.
+> • Yarışa geç: önde olduğunu gördüğün an oyunu sadeleştir.
+>
+> KABİNDE NE VAR
 > • Önce öğren: ilk açılışta kısa tanıtım ve adım adım dersler.
-> • Dört lig: 3, 5, 7 ve 9 puanlık maçlar; Şoför Bey lig lig daha az hata yapar.
+> • Dört lig: 3, 5, 7 ve 9 puanlık maçlar. Şoför Bey lig lig daha az hata yapar.
 > • Aynı telefonda iki kişilik oyun.
 > • İpucu ve geri alma.
 > • 3B arka kabin; dünyanın dört bir yanından tahtalar, pullar, zarlar ve avatarlar.
 > • Günlük hediye, görevler ve sezon yolu.
-> • İnternet olmadan da oynanır.
->
-> Hesap açmak gerekmez; ilerlemen cihazında saklanır.
+> • İnternet olmadan da oynanır. Hesap açmak gerekmez; ilerlemen cihazında saklanır.
 >
 > Kulüp üyeliği isteğe bağlı, otomatik yenilenen bir aboneliktir (1, 6 ya da 12 ay). Süre bitmeden en az 24 saat önce App Store hesap ayarlarından iptal edilmezse yenilenir.
 > Gizlilik politikası: https://claude.ai/artifact/D7o2oc7aeFuL8MVkcgpsyW · Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ### English
 - **Name (30):** Limuzin Tavla: Backgammon
-- **Subtitle (30):** Backgammon in the back seat
-- **Promotional text (170):** Classic backgammon in the back of a luxury limousine. Play the Chauffeur: bear off all your checkers first to win, and win double if your rival has borne off none.
-- **Short description (Google Play, 80):** Classic backgammon in a limousine's back seat: hit, block, bear off, gammon.
-- **Keywords (100):** backgammon,tavla,classic,dice,board game,strategy,limousine,gammon,offline,two player,checkers
+- **Subtitle (30):** Cool heads win the game
+- **Promotional text (170):** Big decisions are made in a quiet cabin. In Limuzin Tavla, the Chauffeur sits across from you: weigh the risk, hit at the right moment, build your points, finish first.
+- **Short description (Google Play, 80):** Classic backgammon in a luxury cabin: weigh the risk, decide, finish first.
+- **Keywords (100):** strategy,brain game,backgammon,classic,tavla,gammon,board game,limousine,offline
 - **Description:**
 
-> Limuzin Tavla brings classic backgammon to the 3D back cabin of a luxury limousine, with Şoför Bey, your chauffeur, across the table.
+> The dice bring luck. You make the decisions.
 >
-> The rules are the ones you know: hit a lone checker, enter from the bar, block the way with your points, bring every checker home and bear off. The first to bear off all checkers wins; finish before your opponent bears off a single checker and it is a gammon, worth 2 points.
+> Limuzin Tavla brings the classic backgammon you know into the 3D back cabin of a luxury limousine. The reading lamps come on, the city lights slide past the glass, and the Chauffeur sits across from you. The rules are familiar; what makes the difference is the decision you take after every roll.
 >
+> Hit that lone checker or stay safe? Close your point now or wait for your rival? Classic backgammon is the art of making the right call with incomplete information: you weigh the odds, manage the risk and don't hesitate when the chance comes. Bear off all your checkers first to win; finish before your rival bears off a single one and it's a gammon, 2 points.
+>
+> THREE MOMENTS OF DECISION
+> • Hit or wait: every attack leaves a checker exposed.
+> • Build your points: every point you close makes your rival's road longer.
+> • Race: the moment you see you're ahead, keep it simple.
+>
+> WHAT'S IN THE CABIN
 > • Learn first: a short introduction and step-by-step lessons on first launch.
-> • Four leagues with 3, 5, 7 and 9 point matches; the Chauffeur makes fewer mistakes as you climb.
+> • Four leagues: 3, 5, 7 and 9 point matches. The Chauffeur makes fewer mistakes league by league.
 > • Two players on one device.
 > • Hints and undo.
-> • A 3D limousine cabin, plus boards, checkers, dice and avatars from around the world.
+> • A 3D back cabin; boards, checkers, dice and avatars from around the world.
 > • Daily gift, missions and a season path.
-> • Plays offline.
->
-> No account needed; your progress stays on your device.
+> • Plays offline. No account needed; your progress stays on your device.
 >
 > Club membership is an optional auto-renewing subscription (1, 6 or 12 months). It renews unless cancelled in your App Store account settings at least 24 hours before the period ends.
 > Privacy Policy: https://claude.ai/artifact/D7o2oc7aeFuL8MVkcgpsyW · Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
