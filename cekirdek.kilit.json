@@ -1,7 +1,15 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "21",
+ "surum": "22",
  "dosyalar": {
+  "oyun/kit/uyum.js": {
+   "modul": "cekirdek",
+   "ozet": "f497e4301c1ca6ea"
+  },
+  "oyun/kit/eski-webview.html": {
+   "modul": "cekirdek",
+   "ozet": "32751c52d4158e7d"
+  },
   "oyun/kit/ai.js": {
    "modul": "cekirdek",
    "ozet": "f178989c17e423fb"
@@ -48,7 +56,7 @@
   },
   "oyun/kit/kit.css": {
    "modul": "cekirdek",
-   "ozet": "efcf14440856c26f"
+   "ozet": "1843fd4f244f547f"
   },
   "oyun/kit/native.js": {
    "modul": "cekirdek",
@@ -388,7 +396,7 @@
   },
   "oyun/kit/gorunum.css": {
    "modul": "tavla",
-   "ozet": "81c6f19ebc4c00c1"
+   "ozet": "13e23e29f1ff5dea"
   },
   "oyun/kit/gorunum.js": {
    "modul": "tavla",
@@ -1908,7 +1916,7 @@
   },
   "oyun/kit/3b/addons/environments/RoomEnvironment.js": {
    "modul": "tavla-varlik",
-   "ozet": "85869bdd22f7cf0b"
+   "ozet": "192333f7b0f991b1"
   },
   "oyun/kit/3b/addons/libs/meshopt_decoder.module.js": {
    "modul": "tavla-varlik",
@@ -1916,15 +1924,15 @@
   },
   "oyun/kit/3b/addons/loaders/GLTFLoader.js": {
    "modul": "tavla-varlik",
-   "ozet": "45139faddd5aaf48"
+   "ozet": "47a90ccd683aa4c6"
   },
   "oyun/kit/3b/addons/utils/BufferGeometryUtils.js": {
    "modul": "tavla-varlik",
-   "ozet": "c25b7930e570e9ec"
+   "ozet": "669381049ccaa954"
   },
   "oyun/kit/3b/goster.js": {
    "modul": "tavla-varlik",
-   "ozet": "07e534aa512f37a8"
+   "ozet": "147180e04f3b0635"
   },
   "oyun/kit/3b/three.module.min.js": {
    "modul": "tavla-varlik",
@@ -2120,5 +2128,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "b171845"
+ "gonderim": "537096e"
 }
