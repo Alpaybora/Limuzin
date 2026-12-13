@@ -36,7 +36,7 @@ Anahtar, parola ve .p8 dosyası sohbete girmez; yalnız GitHub gizlisine yapış
 
 1. **Oyna:** en az 5 oyun; kural ve his üzerine karar.
 2. **Üç yeni oyuncu:** eğitimi yardımsız bitirebiliyorlar mı.
-3. **AdMob:** iOS ve Android uygulamalarını, kuşak ve ödüllü birimleri aç; `node tools/reklam-kur.js ...` (`disiplin/REKLAM.md`).
+3. **AdMob:** iOS ve Android uygulamalarını, kuşak ve ödüllü birimleri aç; `node tools/reklam-kur.js ...` (`disiplin/REKLAM.md`). Yayıncı: **pub-8301625235583389** (Alpay Bora Altıntaş hesabı); araç başka yayıncının kimliğini kabul etmez.
 4. **Gizlilik sayfası:** destek e-postası yazılı ve sayfa herkese açık.
 5. **Uygulama kayıtları:** App Store Connect ve Play Console, paket `com.alpaybora.limuzin`, SKU `limuzin`, birincil dil Türkçe.
 6. **Uygulama içi ürünler:** `docs/urunler.csv`; üç Kulüp üyeliği tek abonelik grubunda.
