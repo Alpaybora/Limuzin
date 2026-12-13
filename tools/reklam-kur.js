@@ -17,7 +17,7 @@ const DOSYA = { config: 'oyun/config.js', plist: 'ios/App/App/Info.plist', manif
 const DENEME = { ios: 'ca-app-pub-3940256099942544~1458002511', android: 'ca-app-pub-3940256099942544~3347511713' };
 const UYG = /^ca-app-pub-\d{16}~\d{10}$/, BIRIM = /^ca-app-pub-\d{16}\/\d{10}$/;
 // Alpaybora'nın AdMob yayıncı numarası (13 Aralık 2026, kullanıcı). Başka hesabın kimliği yalnız --yayinci ile kabul edilir.
-const YAYINCI = '3982582505890304';
+const YAYINCI = '8301625235583389';
 const oku = p => fs.readFileSync(path.join(KOK, p), 'utf8'), yaz = (p, s) => fs.writeFileSync(path.join(KOK, p), s);
 
 const arg = {}; const a = process.argv.slice(2);
