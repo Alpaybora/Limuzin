@@ -10,6 +10,8 @@
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Reklamların sana daha uygun olması için kullanılır. İzin vermesen de oyun aynı şekilde çalışır.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Arkadaşlarınla sesli görüşme yapmak için kullanılır. Mikrofon yalnız görüşme sırasında açılır; ses kaydedilmez.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
   <key>CAPACITOR_DEBUG</key>

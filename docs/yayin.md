@@ -1,6 +1,6 @@
 # Limuzin Tavla · yayına hazırlık listesi
 
-Tarih: 13 Aralık 2026 · Sürüm 1.0.0 (yapı 1) · Depo `Alpaybora/Limuzin` · Çekirdek 18
+Tarih: 13 Aralık 2026 · Sürüm 1.0.0 (yapı 1) · Depo `Alpaybora/Limuzin` · Çekirdek 20
 
 **Durum:** kod tarafı mağaza ayarında; ortak yayın denetimi (`npm run yayin`) temiz, tek bekleyen madde AdMob kimlikleri. Mağaza hesabı, imza, cihaz denemesi ve oyuncu denemeleri sahipte bekliyor; bunlar bitmeden uygulama incelemeye gönderilmez. Mağaza metinleri ve formlar: `docs/MAGAZA.md`. Ürünler: `docs/urunler.csv` (117 ürün).
 
@@ -26,6 +26,7 @@ Tarih: 13 Aralık 2026 · Sürüm 1.0.0 (yapı 1) · Depo `Alpaybora/Limuzin` ·
 | Hak sahipliği (5.2.1); künye Alpaybora | Tamam (`TELIF.md`; açılışta "Geliştirici Alpaybora") |
 | Ödüller Apple 3.2.2(vi) ile uyumlu | Tamam (çekirdek: başka uygulama karşılığı ödül kapalı) |
 | Satın alma doğrulaması ve oyuncu sohbeti (çekirdek 17) | Kod hazır; `SERVER` boş kaldıkça kapalı (sunucu kurulumu: çekirdek `sunucu/KURULUM.md`) |
+| Mikrofon açıklaması (iOS) ve izni (Android), sesli görüşme için | Tamam (çekirdek 20 denetliyor; mikrofon yalnız görüşmede istenir, ses kaydedilmez) |
 | Kardeş oyunlar kataloğu | Yayın günü çekirdekte `gizli` kaldırılır |
 | Android API 36, iOS en düşük 15.0, sürüm 1.0.0 (1) | Tamam |
 | Simge, ekran görüntüleri, iPad görüntüleri, Play öne çıkan görseli | Sahipte doğrulanmalı (`magaza-gorselleri/`) |
