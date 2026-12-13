@@ -1,5 +1,6 @@
 Ürün kimliği (mağaza),Oyun içi kimlik,Tür,Türkçe ad,İngilizce ad,Örnek fiyat (TRY),Not
 com.alpaybora.limuzin.tam,tam,Tek seferlik (tüketilmeyen),Tam sürüm,Full version,199.99,
+com.alpaybora.limuzin.reklamsiz,reklamsiz,Tek seferlik (tüketilmeyen),Reklamsız oyun,Ad-free game,49.99,Reklam kimliği girilene kadar oyunda görünmez; reklam çalışmadan konsolda incelemeye gönderilmez
 com.alpaybora.limuzin.baslangic,baslangic,Tek seferlik (tüketilmeyen),Başlangıç paketi,Starter pack,14.99,
 com.alpaybora.limuzin.kulup,kulup,Abonelik,Kulüp üyeliği · 1 ay,Club membership · 1 month,49.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
 com.alpaybora.limuzin.kulup6,kulup6,Abonelik,Kulüp üyeliği · 6 ay,Club membership · 6 months,249.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"

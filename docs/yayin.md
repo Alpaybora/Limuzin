@@ -1,0 +1,46 @@
+# Limuzin Tavla · yayına hazırlık listesi
+
+Tarih: 13 Aralık 2026 · Sürüm 1.0.0 (yapı 1) · Depo `Alpaybora/Limuzin` · Çekirdek 18
+
+**Durum:** kod tarafı mağaza ayarında; ortak yayın denetimi (`npm run yayin`) temiz, tek bekleyen madde AdMob kimlikleri. Mağaza hesabı, imza, cihaz denemesi ve oyuncu denemeleri sahipte bekliyor; bunlar bitmeden uygulama incelemeye gönderilmez. Mağaza metinleri ve formlar: `docs/MAGAZA.md`. Ürünler: `docs/urunler.csv` (117 ürün).
+
+## 1. Yol haritasındaki kapılar (dürüst durum)
+
+| Kapı | Ölçü | Durum |
+|---|---|---|
+| Aşama 2 | Bütün testler geçer | Tamam (`npm test`: kural motoru + çeviri) |
+| Aşama 3 | Kullanıcı en az 5 oyun oynar; kural hatası yok | Kayıtlı bir onay yok: **açık** sayılır |
+| Aşama 4 | 3 yeni oyuncudan 3'ü eğitimi yardımsız bitirir | **Açık** |
+| Aşama 5 | Gerçek telefon ve tablette deneme, açık kritik hata yok | Kod tarafı tamam; gerçek cihaz **açık** |
+| Aşama 6 | Yayın listesi tam; inceleme onayı | Aşağıdaki liste |
+
+## 2. Yayın listesi
+
+| Madde | Durum |
+|---|---|
+| Mağaza ayarı: `DEV_TOOLS`, `DENEME_ALIM`, `TUM_ESYA`, `SINIRSIZ_INCI`, `STORE.test` kapalı | Tamam (`npm run yayin`) |
+| Ürün kimlikleri `com.alpaybora.limuzin.<ad>` | Tamam (117 ürün; "Reklamsız oyun" listede, reklam çalışmadan görünmez) |
+| Reklam kuşağı (12 Aralık 2026 kararı) | Kod hazır; **AdMob kimlikleri bekliyor** (`disiplin/REKLAM.md`, `node tools/reklam-kur.js`) |
+| Mağaza metinleri TR + EN (ad: "Limuzin Tavla" / "Limuzin Tavla: Backgammon") | Tamam (`docs/MAGAZA.md`, uzunluklar denetimde) |
+| Gizlilik adresi config.js ve mağaza metninde aynı | Tamam; sayfanın herkese açık paylaşıldığı sahipçe doğrulanmalı |
+| Hak sahipliği (5.2.1); künye Alpaybora | Tamam (`TELIF.md`; açılışta "Geliştirici Alpaybora") |
+| Ödüller Apple 3.2.2(vi) ile uyumlu | Tamam (çekirdek: başka uygulama karşılığı ödül kapalı) |
+| Satın alma doğrulaması ve oyuncu sohbeti (çekirdek 17) | Kod hazır; `SERVER` boş kaldıkça kapalı (sunucu kurulumu: çekirdek `sunucu/KURULUM.md`) |
+| Kardeş oyunlar kataloğu | Yayın günü çekirdekte `gizli` kaldırılır |
+| Android API 36, iOS en düşük 15.0, sürüm 1.0.0 (1) | Tamam |
+| Simge, ekran görüntüleri, iPad görüntüleri, Play öne çıkan görseli | Sahipte doğrulanmalı (`magaza-gorselleri/`) |
+
+## 3. Sahibin yapacakları (sırayla)
+
+Anahtar, parola ve .p8 dosyası sohbete girmez; yalnız GitHub gizlisine yapıştırılır.
+
+1. **Oyna:** en az 5 oyun; kural ve his üzerine karar.
+2. **Üç yeni oyuncu:** eğitimi yardımsız bitirebiliyorlar mı.
+3. **AdMob:** iOS ve Android uygulamalarını, kuşak ve ödüllü birimleri aç; `node tools/reklam-kur.js ...` (`disiplin/REKLAM.md`).
+4. **Gizlilik sayfası:** destek e-postası yazılı ve sayfa herkese açık.
+5. **Uygulama kayıtları:** App Store Connect ve Play Console, paket `com.alpaybora.limuzin`, SKU `limuzin`, birincil dil Türkçe.
+6. **Uygulama içi ürünler:** `docs/urunler.csv`; üç Kulüp üyeliği tek abonelik grubunda.
+7. **İmza gizlileri:** iOS `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`; Android `GB_KEYSTORE_BASE64`, `GB_KEYSTORE_PASSWORD`, `GB_KEY_ALIAS`, `GB_KEY_PASSWORD` (oyunun kendi yükleme anahtarı).
+8. **Derleme:** iletisinde `[derle]` olan gönderim ya da Actions → Run workflow.
+9. **Gerçek cihaz ve TestFlight / kapalı test:** satın alma (deneme hesabı), geri yükleme, reklam kuşağı ve rıza ekranı, eğitim, dikey ve yatay. Yeni kişisel Play hesabında 12 kişi, 14 gün kapalı test koşulu.
+10. **Formlar ve gönderim:** `docs/MAGAZA.md`; incelemeye gönder.

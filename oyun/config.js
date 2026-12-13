@@ -14,10 +14,11 @@ window.GAMECFG = {
   LISTING: null,
   WEB: null,           // paylaşılan oyun tekrarı bağlantısının web adresi (uygulama paketinde sayfa adresi capacitor:// olduğu için): 'https://…/limuzin/'       // mağaza sayfası (Profil'deki "Mağazada puan ver"): { ios: 'https://apps.apple.com/app/id…?action=write-review', android: 'https://play.google.com/store/apps/details?id=…' }          // çevrimiçi sunucu adresi (wss://...). Boşsa çevrimiçi oyun görünmez.
   // Mağaza sürümü (v51, 28 Kasım 2026). Ürünler Play Console ve App Store Connect'te bu kimliklerle açılmalı; liste: oyunlar/ters-tavla-urunler.csv (proje belgesi).
-  // 'reklamsiz' ürünü yok: reklam kimlikleri girilene kadar oyunda reklam yoktur (Kit.reklamVar). AdMob kimlikleri gelince ads doldurulur.
+  // 'reklamsiz' ürünü listede (12 Aralık 2026 kararı: reklam kuşağı kalır); reklam kimlikleri girilene kadar oyunda görünmez (Kit.reklamVar). Kimlikler: node tools/reklam-kur.js
   STORE: {
     test: false,
     products: {
+      reklamsiz: 'com.alpaybora.limuzin.reklamsiz',
       tam: 'com.alpaybora.limuzin.tam',
       baslangic: 'com.alpaybora.limuzin.baslangic',
       kulup: 'com.alpaybora.limuzin.kulup',
@@ -134,7 +135,7 @@ window.GAMECFG = {
       inci60: 'com.alpaybora.limuzin.inci60',
       inci250: 'com.alpaybora.limuzin.inci250'
     },
-    ads: null   // { ios: { banner: 'ca-app-pub-…/…', rewarded: 'ca-app-pub-…/…' }, android: { banner: …, rewarded: … } }; doldurulunca reklamsiz ürünü de products'a eklenir
+    ads: null   // { ios: { banner: 'ca-app-pub-…/…', rewarded: 'ca-app-pub-…/…' }, android: { banner: …, rewarded: … } }; doldurmak için: node tools/reklam-kur.js (kimlikleri yazar, denetler)
   },
   // Sesli görüşme (WebRTC) için bağlantı sunucuları. Boşsa yalnız aynı ağdaki cihazlar bağlanabilir; yayında STUN ve TURN adresleri girilir:
   // RTC: { ice: [{ urls: 'stun:stun.ornek.com:3478' }, { urls: 'turn:turn.ornek.com:3478', username: '...', credential: '...' }] },

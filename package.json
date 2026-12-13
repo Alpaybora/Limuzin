@@ -6,7 +6,10 @@
   "scripts": {
     "www": "node tools/www.js",
     "sync": "node tools/www.js && npx cap sync android",
-    "sync:ios": "node tools/www.js && npx cap sync ios"
+    "sync:ios": "node tools/www.js && npx cap sync ios",
+    "test": "node oyun/tools/test.js && node oyun/tools/i18n.js",
+    "yayin": "node tools/yayin-denetle.js",
+    "reklam": "node tools/reklam-kur.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "8.4.2",
