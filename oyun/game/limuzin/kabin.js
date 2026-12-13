@@ -1,7 +1,7 @@
 // LİMUZİN TAVLA · arka kabinin malzemeleri, oyun içi 3B katman için (7 Aralık 2026). game/sahne3b.js Limuzin takımında pulları kabindeki
 // damarlı mermer pullar, zarları kehribar zarlar olarak çizer. Dokular açılış sahnesindeki (game/giris-limuzin.js) GPU pişiricisiyle aynı
 // gölgelendiriciden üretilir; kod oradan kopyalandı (açılış ayrı bir WebGL bağlamında çalışıp kapandığı için dokular paylaşılamıyor).
-import * as THREE from 'three';
+import * as THREE from '../../kit/3b/three.module.min.js';
 import { RoundedBoxGeometry } from '../3b/RoundedBoxGeometry.js';
 export function kur(renderer, MOBILE) {
 const TEX = MOBILE ? 1024 : 2048, ANISO = renderer.capabilities.getMaxAnisotropy();

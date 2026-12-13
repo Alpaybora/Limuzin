@@ -4,7 +4,7 @@
 // ışık, gölge, parlama. Kamera CSS'teki 3B eğimin (rotate:x, scale, translate, #stage perspektifi) aynısı olduğu için 3B nesneler DOM'daki
 // dokunma alanlarının tam üstüne düşer: dokunma değişmeden çalışır. Konumlar her karede DOM'dan okunur (pulun yürüme geçişi dahil),
 // oyun mantığına hiç dokunulmaz. WebGL açılamazsa kur() null döner, oyun CSS 3B'de kalır.
-import * as THREE from 'three';
+import * as THREE from '../kit/3b/three.module.min.js';
 import { RoomEnvironment } from '../kit/3b/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from '../kit/3b/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../kit/3b/addons/libs/meshopt_decoder.module.js';

@@ -6,7 +6,7 @@
 // kalkar, mermer pullar havadan klasik dizilime iner; kamera yükselip kabinin geniş planına oturur. Her şey kodla kurulur (dokular GPU'da
 // pişirilir), dosya indirilmez. Kaynak: arka kabin 3B klasik tavla (v2.5 taslak) sahne kodu.
 // Arayüz öteki açılışlarla aynı: import('game/giris-limuzin.js').then(m => m.oynat(kutu, { sure, cikis }).son.then(...)). WebGL yoksa hata atar.
-import * as THREE from 'three';
+import * as THREE from '../kit/3b/three.module.min.js';
 import { RoomEnvironment } from '../kit/3b/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from './3b/RoundedBoxGeometry.js';
 

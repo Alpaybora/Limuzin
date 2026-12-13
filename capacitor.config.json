@@ -3,9 +3,24 @@
   "appName": "Limuzin Tavla",
   "webDir": "www",
   "backgroundColor": "#020203",
-  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "minWebViewVersion": 105
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#020203", "showSpinner": false, "androidScaleType": "CENTER_INSIDE" },
-    "LocalNotifications": { "smallIcon": "ic_stat_limuzin", "iconColor": "#d9b55a" }
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#020203",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_INSIDE"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_limuzin",
+      "iconColor": "#d9b55a"
+    }
+  },
+  "server": {
+    "errorPath": "kit/eski-webview.html"
   }
 }
