@@ -45,4 +45,4 @@ Anahtar, parola ve .p8 dosyası sohbete girmez; yalnız GitHub gizlisine yapış
 8. **Derleme:** iletisinde `[derle]` olan gönderim ya da Actions → Run workflow.
 9. **Gerçek cihaz ve TestFlight / kapalı test:** satın alma (deneme hesabı), geri yükleme, reklam kuşağı ve rıza ekranı, eğitim, dikey ve yatay. Yeni kişisel Play hesabında 12 kişi, 14 gün kapalı test koşulu.
 10. **Formlar ve gönderim:** `docs/MAGAZA.md`; incelemeye gönder.
-- **14 Aralık 2026 · DENEME (dal `deneme/agiz`, ana dala alınmadı):** ağız seçeneği: Kibar (bedava), Arkadaş, Ev, Kahvehane, Sokak (40 inci). Olayı yaşayan taraf konuşur; maçın ağzını başlatan belirler (`G.agiz`); başta hatırlatma; tek maçlık hediye türü olarak da çıkar. Kullanıcı dinleyip karar verecek; beğenilirse söz havuzu çekirdeğe ortak dosya olur.
+- **14 Aralık 2026 · DENEME (yalnız Limuzin; öteki oyunlara uygulanmadı):** ağız seçeneği: Kibar (bedava), Arkadaş, Ev, Kahvehane, Sokak (40 inci). Olayı yaşayan taraf konuşur; maçın ağzını başlatan belirler (`G.agiz`); başta hatırlatma; tek maçlık hediye türü olarak da çıkar. Kullanıcı dinleyip karar verecek; beğenilirse söz havuzu çekirdeğe ortak dosya olur.
