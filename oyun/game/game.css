@@ -697,3 +697,4 @@ body.zem .app{position:relative;z-index:1}
 @keyframes limuzinAc{0%{opacity:0;letter-spacing:1.1em;transform:none}100%{opacity:1;letter-spacing:.5em;transform:none}}
 @media (orientation:landscape) and (max-height:480px){#gbSplash.limuzin .yz{top:max(8%,24px)}#gbSplash.limuzin .yz b{font-size:clamp(24px,8vh,46px)}}
 @media (orientation:portrait) and (max-width:430px){#gbSplash.limuzin small{letter-spacing:.24em;padding-left:.24em;font-size:11px;text-align:center}}   /* dar telefonda alt yazı iki satıra bölünmesin (14 Aralık 2026) */
+.agzv b{font:800 20px/1 var(--display,system-ui)}   /* ağız rafı: baş harf (deneme, 14 Aralık 2026) */

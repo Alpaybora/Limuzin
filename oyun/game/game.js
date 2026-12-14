@@ -206,6 +206,99 @@
     s_nine: { name: tx('✦ Nine'), price: 60, tier: 'foto', av: 'k_nine', v: { rate: 0.88, pitch: 1.12, g: 'f', vi: 1 }, L: { basla: tx('Hadi yavrum, Allah kolaylık versin.'), cift: tx('Çift gelmiş yavrum.'), kapi: tx('Ne güzel kapamışsın, aferin.'), mars: tx('Mars! Kuzum benim!'), kapili: tx('Kapılı mars! Gözüm aydın!'), oyun_kazan: tx('Aferin benim akıllı torunuma.'), oyun_kaybet: tx('Üzülme kuzum, bir dahakine.'), mac_kazan: tx('Aferin! Maçı kazandın yavrum.'), mac_kaybet: tx('Canın sağ olsun, yine oynarız.') } },
     s_kasketli: { name: tx('✦ Kasketli delikanlı'), price: 60, tier: 'foto', av: 'k_kasketli', v: { rate: 1.12, pitch: 1.05, g: 'm', vi: 1 }, L: { basla: tx('Hadi bakalım, göster kendini!'), cift: tx('Çift geldi koçum!'), kapi: tx('Kapıyı çaktın, efsane!'), mars: tx('Mars! Bitirdin onu!'), kapili: tx('Kapılı mars! Olay bu!'), oyun_kazan: tx('Bu oyun bizim, devam!'), oyun_kaybet: tx('Takma, ikinci yarı bizim.'), mac_kazan: tx('Şampiyon sensin!'), mac_kaybet: tx('Rövanş şart!') } },
   };
+  // ---------- Ağız (DENEME, 14 Aralık 2026; kullanıcı: "sokak ağzı, kahvehane ağzı, ev ağzı, arkadaş ağzı ve kibar ağız diye oyun içi seslendirme seçenekleri
+  // sunalım", "bir oyuna yerleştir. dinleyelim", "en tercih edilmeyen bedava diğerleri mağazada satış olsun", "bazen bir ses grubunu ödül olarak bir oyun için verelim",
+  // "multiplayerda ses grubunu oyuna başlayan taraf belirlesin. başlarken hatırlatma verelim"). Önce yalnız Limuzin'de denenir; beğenilirse çekirdeğe ortak dosya olur.
+  // Sözü olayı yaşayan taraf söyler (kazanan, kıran, çift atan); rakibin sözü onun sesiyle, seninki senin tarafının sesiyle. Yalnız Türkçe arayüzde.
+  // "yok": bugünkü anlatıcı konuşur (varsayılan). Kibar bedava (en az tercih edileceği düşünülen; kullanım verisi gelince değişebilir), ötekiler incinle.
+  // Maçın ağzı maç başında G.agiz'e yazılır: oyunu başlatanın seçimi bütün maç boyunca geçerlidir (iki kişilik oyunda da, kayıtlı maça dönüşte de).
+  const AGZ = {
+    yok: { name: tx('Yok: anlatıcı konuşur'), price: 0 },
+    kibar: { name: tx('Kibar ağız'), price: 0, d: tx('Beyefendi masası: "üstadım", "müsaadenizle".') },
+    arkadas: { name: tx('✦ Arkadaş ağzı'), price: 40, tier: 'foto', d: tx('Kanka sohbeti: takılır, rövanşı hemen ister.') },
+    ev: { name: tx('✦ Ev ağzı'), price: 40, tier: 'foto', d: tx('Aile masası: bulaşık, çay, "kuzum".') },
+    kahve: { name: tx('✦ Kahvehane ağzı'), price: 40, tier: 'foto', d: tx('Çay ocağı: "öğren de gel", "çaylar senden".') },
+    sokak: { name: tx('✦ Sokak ağzı'), price: 40, tier: 'foto', d: tx('Mahalle ağzı: lafı gediğine koyar, küfürsüz.') },
+  };
+  const AGZ_SOZ = {
+ kibar: {
+  basla: ['Buyurun üstadım, zarlar sizi bekliyor.', 'Hoş geldiniz efendim, keyifli bir oyun dilerim.', 'Müsaadenizle başlayalım.'],
+  cift: ['Zar bu akşam bana pek nazik.', 'Efendim, çift geldi; affınıza sığınırım.', 'Talih de kibar insanları seviyor.'],
+  kotu: ['Zar bugün pek misafirperver değil.', 'Bu atış hiç yakışık almadı.', 'Hay aksi, böyle de olur efendim.'],
+  kirdi: ['Kusura bakmayın üstadım, mecburdum.', 'Pulunuzu başa göndermek zorunda kaldım, affola.', 'Nezaketle ama kırdım efendim.'],
+  kirildi: ['Bu darbeyi hak etmemiştim efendim.', 'Ah, ne zarif bir kırış.', 'Pekâlâ, yola yeniden çıkarım.'],
+  yavas: ['Acele yok üstadım, ama çayım soğuyor.', 'Düşünmeniz takdire şayan efendim.', 'Hamlenizi sabırsızlıkla bekliyorum.'],
+  kazandi: ['Üstadım, ben bunun kitabını yazdım.', 'Bu oyun bende kaldı efendim, kusura bakmayın.', 'Güzel oynadınız ama yetmedi efendim.'],
+  kaybetti: ['Tebrik ederim üstadım, hakkınızdır.', 'Elinize sağlık, nefis oynadınız.', 'Bu sefer sizin gününüzmüş efendim.'],
+  mars: ['Mars, efendim; affınıza sığınırım.', 'Tek pul toplayamadınız, üzgünüm üstadım.', 'Çifte puanla müsaadenizi isterim.'],
+  mac: ['Maç bende kaldı; ders saatlerimi sonra bildiririm.', 'Keyifli bir maçtı üstadım, kitabın sonraki cildinde görüşürüz.', 'Şeref bana ait efendim.'],
+  rovans: ['Bir rövanş lütfeder misiniz?', 'Mağlubiyeti kabul ediyorum, ama yarın yine buradayım.', 'Tebrikler üstadım, bugün sizin günündü.'],
+ },
+ arkadas: {
+  basla: ['Hadi kanka, kim kaybederse çaylar ondan.', 'Hazır mısın? Bugün affım yok.', 'Kur bakalım, bir el atalım.'],
+  cift: ['Çift geldi kanka, şanslı geceme denk geldin.', 'Görüyor musun bu zarları?', 'Bu zarlar beni seviyor abi.'],
+  kotu: ['Ya bu ne zar kanka?', 'Zar bana küsmüş galiba.', 'Bu atışı görmedin, tamam mı?'],
+  kirdi: ['Kusura bakma kanka, işim bu.', 'Pulun gitti, baştan yürü bakalım.', 'Bunu grupta anlatacağım.'],
+  kirildi: ['Bana bunu sen mi yaptın kanka?', 'Tamam, intikam soğuk yenir.', 'Yazıyorum bunu bir kenara.'],
+  yavas: ['Kanka, telefonla mı oynuyoruz satrançla mı?', 'Uyudun mu, hamle bekliyorum.', 'Hadi ya, düşündüğün yeter.'],
+  kazandi: ['Kanka, bu işin hocası benim.', 'Gördün mü? Bir dahakine.', 'Kolay oldu biraz, söyleyeyim.'],
+  kaybetti: ['Tamam tamam, bu sefer sen.', 'Şanstı kanka, kabul et.', 'Bir el daha, kaçmak yok.'],
+  mars: ['Mars kanka! Hikâyeye atıyorum.', 'Bir pul bile toplayamadın ya!', 'Bunu kimseye söylemem, söz. Belki.'],
+  mac: ['Maç benim kanka, akşam yemeği senden.', 'Şampiyon kim? Söyle bakalım.', 'Rövanş istersen buradayım, ama boşuna.'],
+  rovans: ['Rövanş, şimdi, hemen.', 'Bu sayılmaz, ısınma turuydu.', 'Tamam kanka, bir dahaki benim.'],
+ },
+ ev: {
+  basla: ['Yemekten önce bir el atalım.', 'Hadi, çaylar demlenene kadar oynarız.', 'Kim kaybederse bulaşık onda, anlaştık mı?'],
+  cift: ['Ooo, çift geldi, annem dua etmiş.', 'Bak bak, zar da bizden.', 'Maşallah, çift geldi.'],
+  kotu: ['Aman, bu zar da ne böyle?', 'Yine mi yek? Of ya.', 'Bu zarla bulaşık bana kalacak.'],
+  kirdi: ['Kızma kuzum, oyun bu.', 'Pulun eve döndü, baştan gel.', 'Gücenme ama kırdım.'],
+  kirildi: ['Kardeşine bunu yapar mısın?', 'Anneme söylerim bak.', 'Tamam, bunu unutmam.'],
+  yavas: ['Çay soğudu, hadi.', 'Hamleyi akşam yemeğinden önce yapsan?', 'Düşünürken uyuma kuzum.'],
+  kazandi: ['Bulaşıklar sende.', 'Aferin bana, çay demlemek senden.', 'Evin şampiyonu belli oldu.'],
+  kaybetti: ['Tamam, bulaşığı yıkarım, söylenme.', 'Bu sefer sen kazandın kuzum.', 'Aferin, güzel oynadın.'],
+  mars: ['Mars! Bütün hafta bulaşık sende.', 'Tek pul bile yok, olur mu hiç?', 'Babana anlatacağım bunu.'],
+  mac: ['Maç bitti, çayları ben koymuyorum artık.', 'Evin tavla şampiyonu burada.', 'Kupayı vitrine koyalım.'],
+  rovans: ['Yarın akşam rövanş var.', 'Tamam, bu akşam senin akşamın.', 'Bir daha oynamam seninle. Yarın oynarız ama.'],
+ },
+ kahve: {
+  basla: ['Kur bakalım tahtayı, çaylar kaybedenden.', 'Ocakçı, iki çay! Maç başlıyor.', 'Hadi ustam, göster hünerini.'],
+  cift: ['Hoppala, düşeş!', 'Zarlar konuşuyor ustam.', 'Çift geldi, önünü al bakalım.'],
+  kotu: ['Şeş beş yerine yek dü attım.', 'Bu zar da kahve falı gibi çıktı.', 'Bu zarla ancak çay ısmarlanır.'],
+  kirdi: ['Vurdum kapıya, aç ustam.', 'Pulun başa döndü, yolun uzun.', 'Tek bıraktın, ben de aldım.'],
+  kirildi: ['Bunu da mı vuracaktın be ustam?', 'Tamam, intikamım acı olur.', 'Kırdın ama oyun bitmedi.'],
+  yavas: ['Ustam, çaylar soğudu.', 'Oyna artık, ocakçı kapatacak.', 'Bu kadar düşünen tavla değil satranç oynar.'],
+  kazandi: ['Öğren de gel.', 'Bu tahtanın sahibi belli.', 'Çaylar senden ustam.'],
+  kaybetti: ['Zar seni sevdi bugün.', 'Bu sefer kurtardın, yarın görüşürüz.', 'Çayları ben ısmarlıyorum, sus.'],
+  mars: ['Mars kokusu geliyordu zaten.', 'Kapattım kapıları, tek pul toplayamadın.', 'Mars oldun, git çayları söyle.'],
+  mac: ['Kahvenin ustası belli oldu.', 'Bu masa benim, sıradaki gelsin.', 'Öğren de öyle gel ustam.'],
+  rovans: ['Bir el daha, zar dönecek.', 'Yarın aynı saatte, aynı masa.', 'Bugünlük senin, ama defter açık.'],
+ },
+ sokak: {
+  basla: ['Gel bakalım, kim kimdir görelim.', 'Hazırsan başlıyoruz, kaçmak yok.', 'Bu mahallede tavla benden sorulur.'],
+  cift: ['Çift attım, kenara çekil.', 'Zarlar benim adamım.', 'Gördün mü bu zarı? Bak ve öğren.'],
+  kotu: ['Bu zar beni satıyor.', 'Hay bu zarın da!', 'Böyle zar mı olur kardeşim?'],
+  kirdi: ['Yol ver, pul geliyor.', 'Tek gezmeyeceksin bu mahallede.', 'Pulunu topla, baştan gel.'],
+  kirildi: ['Bu yaptığını unutmam.', 'Sen bunu bana mı yaptın?', 'Tamam, sıra bende.'],
+  yavas: ['Hadi be kardeşim, oyna artık.', 'Sabaha kadar mı bekleyeceğiz?', 'Düşündükçe batıyorsun, oyna.'],
+  kazandi: ['Al koltuğunun altına, kursa yazıl.', 'Bu iş böyle oynanır kardeşim.', 'Git biraz daha çalış, sonra gel.'],
+  kaybetti: ['Tesadüf bu, bir daha olmaz.', 'Bu sefer senin, rövanş benim.', 'Sevinme, daha bitmedi.'],
+  mars: ['Mars! Tek pul toplatmadım.', 'Al sana mars, hatıra olsun.', 'Kapıları kapattım, kapıda kaldın.'],
+  mac: ['Mahallenin şampiyonu kim? Söyle.', 'Maç benim, tahta benim.', 'Kursa yazıl dedim, dinlemedin.'],
+  rovans: ['Rövanş var, kaçma.', 'Yarın aynı yer, aynı saat.', 'Bu iş burada bitmez.'],
+ },
+};
+  // Anlatıcı olayı → ağız olayı ve konuşan taraf (0: sen, 1: rakip). Kazanan, kıran, çift atan konuşur.
+  const AGZ_OLAY = { basla: ['basla', 1], cift: ['cift', 0], rakip_cift: ['cift', 1], zar_kucuk: ['kotu', 0], kirdin: ['kirdi', 0], kirildin: ['kirdi', 1], bekle: ['yavas', 1],
+    oyun_kazan: ['kazandi', 0], oyun_kaybet: ['kazandi', 1], mars: ['mars', 0], kapili: ['mars', 0], rakip_mars: ['mars', 1], mac_kazan: ['mac', 0], mac_kaybet: ['mac', 1] };
+  // İki tarafın sesi: sen ve rakip ayrı cinsiyet ya da ayrı ses; ağıza göre hız ve ton
+  const AGZ_SES = { kibar: [.92, 1], arkadas: [1.05, 1.05], ev: [.98, 1.06], kahve: [1.04, .94], sokak: [1.1, .9] };
+  const agzSec = (id, olay) => { const P = AGZ_SOZ[id] && AGZ_SOZ[id][olay]; if (!P) return ''; const son = (ui.agzSon = ui.agzSon || {}), k = id + olay;
+    let i = Math.floor(Math.random() * P.length); if (P.length > 1 && i === son[k]) i = (i + 1) % P.length; son[k] = i; return P[i]; };
+  function agzSoyle(id, olay, taraf, ek) {
+    const line = agzSec(id, olay); if (!line) return false; const h = AGZ_SES[id] || [1, 1];
+    Kit.voiceOpt = { rate: h[0], pitch: taraf ? h[1] * .92 : h[1] * 1.04, g: taraf ? 'm' : 'f', vi: taraf ? 1 : 0 };
+    Kit.speak(line + (ek ? ' ' + ek : ''), 'now'); setTimeout(applyVoice, 6000); return true;
+  }
   // ---------- Taş sesleri: pul konunca, toplanınca ve zar atılınca; kodla üretilir (dosya yok) ----------
   const TSK = {
     ahsap: { name: tx('Anonim · Klasik ahşap'), price: 0 },
@@ -292,7 +385,7 @@
     v_obsidyen: { name: tx('✦ VIP Obsidyen ve altın'), price: 0, vip: true, tier: 'vip', fx: ['parilti', 'toz'],  a: '#2a2622', b: '#000000', bg: 'linear-gradient(135deg,transparent 46%,rgba(232,184,90,.22) 49%,transparent 52%) 0 0/90px 90px,' + ZG('#2a2622', '#000') },
     v_zumrut: { name: tx('✦ VIP Zümrüt köşk'), price: 0, vip: true, tier: 'vip', fx: ['mum', 'toz'],  a: '#0f5a47', b: '#021510', bg: 'radial-gradient(circle at 50% 50%,transparent 30%,rgba(232,184,90,.14) 31% 33%,transparent 34%) 0 0/70px 70px,' + ZG('#0f5a47', '#021510') }
   };
-  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM }, DEF = { pul: 'klasik', zar: 'klasik', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'kabin' };
+  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM, agz: AGZ }, DEF = { pul: 'klasik', zar: 'klasik', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'kabin', agz: 'yok' };
   BAY[DEF.bay].price = 0;
   function aks() {
     const r = Kit.eco.p.rec = Kit.eco.p.rec || {}, a = r.aks = r.aks || {};
@@ -333,7 +426,7 @@
 
   // ---------- Gerçek parayla satılan takımlar (örnek fiyatlar; mağaza açılırken belirlenir) ----------
   // give: ürünün açtığı tahta görünümleri (set) ve aksesuarlar. Çekirdeğin ödeme katmanı (deneme modu ya da mağaza) ürünü E.grant ile verir.
-  const hasAll = g => { pdReal++; try { return (g.set || []).every(id => Kit.eco.owns(id)) && ['pul', 'zar', 'av', 'bay', 'ses', 'tsk', 'zem'].every(k => (g[k] || []).every(id => owns(k, id))) && (!g.lux || luxOwn()); } finally { pdReal--; } };
+  const hasAll = g => { pdReal++; try { return (g.set || []).every(id => Kit.eco.owns(id)) && ['pul', 'zar', 'av', 'bay', 'ses', 'tsk', 'zem', 'agz'].every(k => (g[k] || []).every(id => owns(k, id))) && (!g.lux || luxOwn()); } finally { pdReal--; } };
   const plain = O => Object.keys(O).filter(id => !O[id].tier && !O[id].pk);   // yalnız pakette olanlar koleksiyona girmez
   const ofTier = (O, t) => Object.keys(O).filter(id => O[id].tier === t);
   // Koleksiyon paketi klasik görünümlerin hepsidir; dünya salonları, lüks salonlar ve bayraklar ayrı satılır.
@@ -559,7 +652,7 @@
     if (prod.give) {
       const a = aks(), g = prod.give === 'all' ? ALL() : prod.give, E = Kit.eco;
       (g.set || []).forEach(id => { if (E.p.sets.indexOf(id) < 0) E.p.sets.push(id); });
-      ['pul', 'zar', 'av', 'bay', 'ses', 'tsk', 'zem'].forEach(k => (g[k] || []).forEach(id => { if (a[k].own.indexOf(id) < 0) a[k].own.push(id); }));
+      ['pul', 'zar', 'av', 'bay', 'ses', 'tsk', 'zem', 'agz'].forEach(k => (g[k] || []).forEach(id => { if (a[k].own.indexOf(id) < 0) a[k].own.push(id); }));
     }
     if (prod.ozHak) { ozRec().ozHak += prod.ozHak; }
     if (prod.tasHak) { rec().tasHak = (rec().tasHak || 0) + prod.tasHak; }
@@ -1208,8 +1301,25 @@
     const Dd = d ? d.charAt(0).toLocaleUpperCase('tr') + d.slice(1) : '', v = x => (x != null ? x : '');
     return line.replace(/\{L\}/g, a.L || '').replace(/\{s\}/g, v(a.s)).replace(/\{n\}/g, v(a.n)).replace(/\{D\}/g, Dd).replace(/\{d\}/g, d).replace(/\{a\}/g, v(a.a)).replace(/\{b\}/g, v(a.b)).replace(/\{k\}/g, v(a.k));
   }
+  // Maç başı: maçın ağzı yazılır ve hatırlatılır. Ağzı oyunu başlatan belirler (yapay zekâya karşı ve aynı cihazda iki kişi: bu cihazın sahibi;
+  // çevrimiçi maçta odayı kuranın seçimi sunucudan G.agiz olarak gelir, gelmezse kendi seçimin kullanılır).
+  function agzBas(G) {
+    if (!G || G.ders != null || LANG !== 'tr') return;
+    if (!G.agiz) G.agiz = onOf('agz');
+    if (G.ply || G.game !== 1 || G.agizHat) return; G.agizHat = 1;
+    const ad = AGZ[G.agiz] ? AGZ[G.agiz].name.replace('✦ ', '') : '';
+    const r = rec(); r.agzIp = r.agzIp || 0;
+    setTimeout(() => {
+      if (S.G !== G) return;
+      if (G.agiz !== 'yok') Kit.toast(G.mode === 'local' ? tx('Bu maçın ağzı: {0}. Oyunu başlatan seçti.', ad) : tx('Bu maçın ağzı: {0}. Değiştirmek için Çarşı → Sesler.', ad), 3600);
+      else if (r.agzIp < 3) { r.agzIp++; Kit.eco.save(); Kit.toast(tx('Yeni: ağız seç, kazanan laf atsın. Kibar ağız bedava: Çarşı → Sesler.'), 4200); }
+    }, 1800);
+  }
+  const agzNow = () => (S && S.G && S.G.agiz) || onOf('agz');
   function anlat(ev, mood, args, ek) {
     if (!Kit.settings.voice && mood !== 'force') return;
+    const ag = LANG === 'tr' && agzNow(), ao = AGZ_OLAY[ev];   // ağız seçiliyse olayı yaşayan taraf konuşur
+    if (ag && ag !== 'yok' && AGZ_SOZ[ag] && ao) { const now = Date.now(); if (mood !== 'force' && now - (ui.talkAt || 0) < 4000) return; ui.talkAt = now; agzSoyle(ag, ao[0], ao[1], ek); return; }
     const line = sozSec(ev, args); if (!line) return; const now = Date.now();
     if (mood !== 'force' && now - (ui.talkAt || 0) < 4000) return;
     const ARA = { zar_kucuk: 40000, zar_buyuk: 40000, bekle: 60000, kirdin: 20000, kirildin: 20000, rakip_cift: 15000 }, at = (ui.evAt = ui.evAt || {});
@@ -1414,6 +1524,12 @@
   const finale = Kit.finale;
   Kit.finale = function (kind, text, say) {
     if (kind !== 'lose') { Kit.sfx('applause'); bang(true); text = text ? tx('Tebrikler!') + ' ' + text : tx('Tebrikler! Kazandın!'); }
+    const ag = S && S.G && LANG === 'tr' ? agzNow() : 'yok';
+    if (!say && ag !== 'yok' && AGZ_SOZ[ag] && (S.G.mode === 'ai' || S.G.mode === 'local') && Kit.settings.voice) {   // ağız: maçı kazanan laf atar
+      const w = S.G.mode === 'ai' ? (kind === 'lose' ? 1 : 0) : (S.G.winner != null ? S.G.winner : 0);
+      const line = agzSec(ag, 'mac'), h = AGZ_SES[ag] || [1, 1]; Kit.voiceOpt = { rate: h[0], pitch: w ? h[1] * .92 : h[1] * 1.04, g: w ? 'm' : 'f', vi: w ? 1 : 0 };
+      finale(kind, text, line); setTimeout(applyVoice, 6000); return;
+    }
     applyVoice(); if (!say && S && S.G && S.G.mode === 'ai') say = sozSec(kind === 'lose' ? 'mac_kaybet' : 'mac_kazan');
     finale(kind, text, say);
   };
@@ -1717,6 +1833,7 @@
     if (m.f >= 0) {
       if (info.hit) {   // kırılan pul orta çubuğa gider
         if (G.mode === 'ai' && G.ders == null && Math.random() < 0.6) { const ev = G.players[P].type === 'human' ? 'kirdin' : 'kirildin'; setTimeout(() => anlat(ev), 500); }
+        else if (G.mode === 'local' && Kit.settings.voice && Kit.settings.sound && LANG === 'tr' && agzNow() !== 'yok' && Math.random() < 0.6) setTimeout(() => agzSoyle(agzNow(), 'kirdi', P), 500);   // iki kişilik oyunda kıran takılır
         const hid = stacks[1 - P][23 - m.t].pop();
         if (hid != null) { stacks[1 - P][R.BAR].push(hid); const he = els[1 - P][hid]; he.classList.add('moving'); setTimeout(() => he.classList.remove('moving'), 330); setTimeout(() => { Kit.sfx('thud'); Kit.buzz('tap'); }, 280); }
       }
@@ -1810,6 +1927,7 @@
       if (Kit.olc && G.ders == null && G.mode === 'ai') Kit.olc('oyun_bitti', { k: G.k || 0, kazanan: b.w === 0 ? 'sen' : 'rakip', neden: b.cap ? 'kum' : 'toplama', puan: b.pts || 1, tur: G.turn || 0 });   // v52: kum saati mi toplama mı
       const anlatici = Kit.settings.voice && !R.over(G) && G.mode !== 'local';
       if (anlatici) { for (let i = 0; i < Math.min(3, n); i++) setTimeout(() => Kit.sfx('take'), 650 + i * 170); ui.talkAt = 0; anlat(b.w === 0 ? (kind || 'oyun_kazan') : (b.pts >= 2 ? 'rakip_mars' : 'oyun_kaybet'), 'win', null, puanSoz + ' ' + skorSozu(G)); }
+      else if (G.mode === 'local' && Kit.settings.voice && Kit.settings.sound && agzNow() !== 'yok' && LANG === 'tr') { setTimeout(() => agzSoyle(agzNow(), b.pts >= 2 ? 'mars' : 'kazandi', b.w), 300); puanSesi(G, b, 3800); }   // iki kişilik oyunda kazanan laf atar
       else puanSesi(G, b);
     }
     ov.dataset.kind = kind; ov.hidden = false; ov.classList.remove('pop'); void ov.offsetWidth; ov.classList.add('pop');
@@ -2146,6 +2264,7 @@
     zar: { t: tx('Bu maç için bir zar seç'), d: tx('Aşağıdaki zarlardan birini bu maç boyunca bedava kullan. Maç bitince eski zarına dönersin; beğenirsen çarşıdan alabilirsin.') },
     pul: { t: tx('Bu maç için bir pul takımı seç'), d: tx('Aşağıdaki pullardan birini bu maç boyunca bedava kullan. Maç bitince eski pullarına dönersin; beğenirsen çarşıdan alabilirsin.') },
     ses: { t: tx('Bu maç için bir anlatıcı seç'), d: tx('Aşağıdaki anlatıcılardan biri bu maç boyunca bedava konuşsun. Maç bitince eski sesine dönersin; beğenirsen çarşıdan alabilirsin.') },
+    agz: { t: tx('Bu maç için bir ağız seç'), d: tx('Bu maçta iki taraf da seçtiğin ağızla konuşur: kazanan laf atar, kırılan sitem eder. Maç bitince eski ağzına dönersin; beğenirsen çarşıdan alabilirsin.') },
     tsk: { t: tx('Bu maç için taş sesi seç'), d: tx('Aşağıdaki taş seslerinden birini bu maç boyunca bedava kullan. Maç bitince eski sesine dönersin; beğenirsen çarşıdan alabilirsin.') },
     set: { t: tx('Bu maç için bir tahta seç'), d: tx('Aşağıdaki tahtalardan birini bu maç boyunca bedava kullan. Maç bitince eski tahtana dönersin; beğenirsen çarşıdan alabilirsin.') },
     av: { t: tx('Bu maç için bir avatar seç'), d: tx('Aşağıdaki avatarlardan birini bu maç boyunca bedava kullan. Maç bitince eski avatarına dönersin; beğenirsen çarşıdan alabilirsin.') },
@@ -2159,14 +2278,14 @@
     return Object.keys(AKS[kind]).filter(id => premium(AKS[kind][id].tier) && !owns(kind, id));
   }
   const itemName = (kind, id) => kind === 'lux' ? tx('Usta işi görünüm') : kind === 'set' ? SETS[id].name : AKS[kind][id].name;
-  const itemPrev = (kind, id) => kind === 'lux' ? '<i class="prev luxprev" aria-hidden="true"></i>' : kind === 'av' ? avatarHTML(id, 'big') : kind === 'ses' ? sesPrev(id) : kind === 'tsk' ? tskPrev(id) : kind === 'set' ? window.GAME.setPreview(id) : kind === 'pul' ? pulPrev(id) : zarPrev(id);
+  const itemPrev = (kind, id) => kind === 'lux' ? '<i class="prev luxprev" aria-hidden="true"></i>' : kind === 'av' ? avatarHTML(id, 'big') : kind === 'ses' ? sesPrev(id) : kind === 'tsk' ? tskPrev(id) : kind === 'agz' ? agzPrev(id) : kind === 'set' ? window.GAME.setPreview(id) : kind === 'pul' ? pulPrev(id) : zarPrev(id);
   function maybeGift(G) {
     if (!G || G.mode !== 'ai' || !G.k || G.ders != null || G.ply || G.between || G.won[0] + G.won[1] || Kit.eco.p.full || ui.giftSeed === G.seed) return;
     ui.giftSeed = G.seed;
     const r = rec(), h = r.hd = r.hd || { n: 0, last: -99, day: '', dn: 0 }, games = Kit.eco.p.games || 0, today = Kit.today();
     if (h.day !== today) { h.day = today; h.dn = 0; }
     if (h.n && (h.dn >= 2 || games - h.last < 3 || Math.random() > 0.3)) return;   // ilk seviyeli maçta mutlaka, sonra en çok günde iki ve en az üç maç arayla
-    const hk = h.k = h.k || {}, kinds = ['set', 'pul', 'zar', 'av', 'ses', 'lux', 'tsk'].filter(k => tryPool(k).length >= (k === 'lux' ? 1 : 2)); if (!kinds.length) return;
+    const hk = h.k = h.k || {}, kinds = ['set', 'pul', 'zar', 'av', 'ses', 'lux', 'tsk'].concat(LANG === 'tr' ? ['agz'] : []).filter(k => tryPool(k).length >= (k === 'lux' ? 1 : 2)); if (!kinds.length) return;
     kinds.sort((a, b) => (hk[a] == null ? -1 : hk[a]) - (hk[b] == null ? -1 : hk[b]));   // en uzun zamandır verilmeyen öne
     const kind = kinds[Math.floor(Math.random() * Math.min(2, kinds.length))], pool = tryPool(kind).sort(() => Math.random() - 0.5).slice(0, 3);
     h.n++; h.dn++; h.last = games; hk[kind] = h.n; Kit.eco.save();
@@ -2182,6 +2301,7 @@
     const q = b.dataset.val.split(':'); if (!S.G) return;
     rec().deneme = { kind: q[0], id: q[1], seed: S.G.seed }; Kit.eco.save(); Kit.closeDlg(); Kit.sfx('take');
     if (q[0] === 'ses') { Kit.settings.voice = true; Kit.saveSettings(); applyVoice(); setTimeout(() => anlat('basla', 'force', { k: S.G ? S.G.target : 5 }), 300); }
+    if (q[0] === 'agz') { S.G.agiz = q[1]; Kit.settings.voice = true; Kit.saveSettings(); setTimeout(() => agzSoyle(q[1], 'basla', 1), 300); }
     skin(S.G); S.render(); Kit.toast(tx('Bu maç için: {0}', esc(itemName(q[0], q[1]))), 2600);
   });
   // ---------- Günün tahtası (kullanıcı, 22 Kasım 2026: "her gün 1 tavla tanıtım amacıyla ücretsiz verilsin mağazadan;
@@ -2323,13 +2443,16 @@
   const playBtn = (kind, id) => '<button class="btn sm play" data-act="dinle" data-val="' + kind + ':' + id + '" type="button" aria-label="' + tx('Dinle') + '" title="' + tx('Dinle') + '"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>';
   const sesPrev = id => '<span class="sprev">' + (SES[id].av ? avatarHTML(SES[id].av, 'big') : '<i class="av big anon-v">' + ICO_SND + '</i>') + playBtn('ses', id) + '</span>';
   const tskPrev = id => '<span class="sprev"><i class="av big anon-v">' + ICO_SND + '</i>' + playBtn('tsk', id) + '</span>';
+  const agzPrev = id => '<span class="sprev"><i class="av big anon-v agzv">' + (id === 'yok' ? ICO_SND : '<b>' + esc(AGZ[id].name.replace('✦ ', '').charAt(0)) + '</b>') + '</i>' + (id === 'yok' ? '' : playBtn('agz', id)) + '</span>';
   function sesShelf() {
     return '<div class="fld"><span>' + tx('Sesler') + '</span><div class="shop">' + TAS.filter(t => t.snd).map(packCard).join('') + '</div><p class="note">' + tx('Anlatıcı, maçın başında, çift gelince, kapı kurunca, mars ve oyun sonunda konuşur. Ayarlar\'dan "Seslendirme" kapatılabilir.') + '</p></div>'
-      + shelf('ses', tx('Anlatıcı sesi'), sesPrev) + shelf('tsk', tx('Taş sesleri'), tskPrev);
+      + shelf('ses', tx('Anlatıcı sesi'), sesPrev) + shelf('tsk', tx('Taş sesleri'), tskPrev)
+      + (LANG === 'tr' ? shelf('agz', tx('Ağız'), agzPrev) + '<p class="note">' + tx('Ağız seçiliyken olayı yaşayan taraf konuşur: kazanan laf atar, kıran takılır, çift atan övünür. Maçın ağzını oyunu başlatan belirler.') + '</p>' : '');
   }
   Kit.on('dinle', b => {
     const q = b.dataset.val.split(':');
     if (q[0] === 'tsk') { const P = SND[q[1]]; if (!P) return; Kit.audio(); P.dice(); setTimeout(P.tak, 650); setTimeout(P.tak, 950); setTimeout(P.tik, 1350); return; }
+    if (q[0] === 'agz') { const line = agzSec(q[1], 'kazandi'), h = AGZ_SES[q[1]] || [1, 1]; if (!line) return; Kit.voiceOpt = { rate: h[0], pitch: h[1] * .92, g: 'm', vi: 1 }; Kit.speak(line, 'now', true); setTimeout(applyVoice, 4000); return; }
     const v = SES[q[1]]; if (!v) return; Kit.voiceOpt = Object.assign({}, v.v, { files: sesFiles(q[1]) }); Kit.speak(v.L.mac_kazan, 'now', true); setTimeout(applyVoice, 4000);
   });
   function luxShelf() {
@@ -2365,7 +2488,8 @@
     const q = b.dataset.val.split(':'), kind = q[0], id = q[1], a = aks(), it = AKS[kind][id];
     if (kind === 'pul' && it.ava) { if (!tasSahip(id + ':0')) return; tasUygula(0, id + ':0'); (fromOwn ? S.showOwned() : S.showShop()); return; }   // avatarlı pul tek taştır: kendi taşın olur
     if (!owns(kind, id)) { if (!Kit.eco.spend(it.price)) { S.showShop(tx('Bunun için {0} <i class="inci"></i> gerekiyor, sende {1} var.', Kit.eco.ip(it.price), Kit.eco.p.inci)); return; } a[kind].own.push(id); }
-    a[kind].on = id; if (kind === 'pul') { delete a.pul.ben; delete a.pul.o; } endTry(kind); if (S && S.G) S.G['kendi_' + kind] = true; if (kind === 'ses') { Kit.settings.voice = true; Kit.saveSettings(); applyVoice(); }
+    a[kind].on = id; if (kind === 'pul') { delete a.pul.ben; delete a.pul.o; } endTry(kind); if (S && S.G) S.G['kendi_' + kind] = true; if (kind === 'agz' && S && S.G && S.G.mode !== 'online') { S.G.agiz = id; if (id !== 'yok') { Kit.settings.voice = true; Kit.saveSettings(); setTimeout(() => agzSoyle(id, 'basla', 1), 300); } }   // ağız maç içinde değişirse bu maça da geçer
+    if (kind === 'ses') { Kit.settings.voice = true; Kit.saveSettings(); applyVoice(); }
     Kit.eco.save(); Kit.sfx('take'); skin(S.G); S.render(); (fromVip ? Kit.vip.show() : fromOwn ? S.showOwned() : S.showShop());
   });
 
@@ -2487,7 +2611,7 @@
       const use = (on, act, val) => on ? '<button class="btn sm" type="button" disabled>' + tx('Kullanılıyor') + '</button>' : '<button class="btn sm pri" data-act="' + act + '" data-val="' + val + '" type="button">' + tx('Kullan') + '</button>';
       const setIds = Object.keys(SETS).filter(id => Kit.eco.owns(id));
       let h = grp(tx('Tahtalar'), setIds, Object.keys(SETS).length, id => '<div class="it">' + window.GAME.setPreview(id) + '<div class="tx"><b>' + esc(SETS[id].name) + '</b>' + (pdOnly('set', id) ? '<small>' + tx('Hediye · {0} gün', pdLeft(pdOn())) + '</small>' : '') + '</div>' + use(Kit.eco.p.set === id, 'set', id) + '</div>');
-      const kinds = [['pul', tx('Pullar'), pulPrev], ['zar', tx('Zarlar'), zarPrev], ['av', tx('Avatar'), id => avatarHTML(id, 'big')], ['ses', tx('Anlatıcı sesi'), sesPrev], ['tsk', tx('Taş sesleri'), tskPrev], ['bay', tx('Bayraklar'), GV.flagPrev], ['zem', tx('Masa zemini'), zemPrev]];
+      const kinds = [['pul', tx('Pullar'), pulPrev], ['zar', tx('Zarlar'), zarPrev], ['av', tx('Avatar'), id => avatarHTML(id, 'big')], ['ses', tx('Anlatıcı sesi'), sesPrev], ['tsk', tx('Taş sesleri'), tskPrev], ['agz', tx('Ağız'), agzPrev], ['bay', tx('Bayraklar'), GV.flagPrev], ['zem', tx('Masa zemini'), zemPrev]];
       let n = setIds.length;
       kinds.forEach(([k, title, prev]) => {
         const L = AKS[k], ids = Object.keys(L).filter(id => owns(k, id)); n += ids.length;
@@ -2656,7 +2780,7 @@
       skin(null);
     },
     amblem: amblemParla,   // sınama için: parlamayı elle tetikler
-    reset(G) { ui.wall = [0, 0]; clearTimeout(ui.autoT); clearTimeout(ui.aiT); amblemKur(); ui.emoOpen = false; ui.sel = null; ui.undo = []; ui.hint = null; ui.spin = null; ui.autoKey = ''; rebuildStacks(G); skin(G); el('gbEnd').hidden = !G.between; if (G.between) gameEnd(G, true); if (!G.kayit && !G.ply && G.game === 1 && G.ders == null) tkyBas(G, 0); if (!G.t0) G.t0 = Date.now(); ui.jokOpen = false; if (G.k && G.mode === 'ai' && G.ders == null && !G.ply && G.game === 1 && YENI[G.k]) S.say((S.note ? S.note + ' ' : '') + YENI[G.k][1]); jokGift(G); tkBasla(G); if (!tkBekle(G)) maybeGift(G); if (G.mode === 'ai' && G.k && !G.ply && !(G.won[0] + G.won[1]) && ui.talkSeed !== G.seed) { ui.talkSeed = G.seed; setTimeout(() => { const sr = Kit.eco.p.streak || 0; anlat(sr >= 2 && Math.random() < 0.6 ? 'seri' : 'basla', 'win', { k: G.target, L: G.k ? R.STAGES[G.k].name : '', s: sr }); }, 2400); } },
+    reset(G) { agzBas(G); ui.wall = [0, 0]; clearTimeout(ui.autoT); clearTimeout(ui.aiT); amblemKur(); ui.emoOpen = false; ui.sel = null; ui.undo = []; ui.hint = null; ui.spin = null; ui.autoKey = ''; rebuildStacks(G); skin(G); el('gbEnd').hidden = !G.between; if (G.between) gameEnd(G, true); if (!G.kayit && !G.ply && G.game === 1 && G.ders == null) tkyBas(G, 0); if (!G.t0) G.t0 = Date.now(); ui.jokOpen = false; if (G.k && G.mode === 'ai' && G.ders == null && !G.ply && G.game === 1 && YENI[G.k]) S.say((S.note ? S.note + ' ' : '') + YENI[G.k][1]); jokGift(G); tkBasla(G); if (!tkBekle(G)) maybeGift(G); if (G.mode === 'ai' && G.k && !G.ply && !(G.won[0] + G.won[1]) && ui.talkSeed !== G.seed) { ui.talkSeed = G.seed; setTimeout(() => { const sr = Kit.eco.p.streak || 0; anlat(sr >= 2 && Math.random() < 0.6 ? 'seri' : 'basla', 'win', { k: G.target, L: G.k ? R.STAGES[G.k].name : '', s: sr }); }, 2400); } },
     render(G) { render(G); },
     status(G) { return G.ders != null ? DERS[G.ders].gorev : status(G); },
     actions(G) {
