@@ -19,23 +19,26 @@ Limuzin Tavla **klasik tavladır**: bütün pullarını ilk toplayan kazanır, r
 ## 2. Mağaza metinleri
 
 ### Türkçe
-- **Ad (30):** Limuzin Tavla
+- **Ad (30):** Limuzin: Soğukkanlı Strateji
 - **Alt başlık (30):** Soğukkanlı kararların tavlası
-- **Tanıtım metni (170):** Büyük kararlar sessiz bir kabinde verilir. Limuzin Tavla'da karşında Şoför Bey var: riski tart, doğru anda kır, kapını kur ve oyunu ilk bitiren sen ol.
-- **Kısa açıklama (Google Play, 80):** Klasik tavla, lüks bir kabinde: riski tart, kararını ver, oyunu ilk sen bitir.
-- **Anahtar sözcükler (100):** strateji,zeka oyunu,tavla,klasik tavla,backgammon,mars,masa oyunu,limuzin,çevrimdışı
+- **Tanıtım metni (170):** Büyük kararlar sessiz bir kabinde verilir. Bilgin hiçbir zaman tam değildir; yine de karar vermek zorundasın. Şoför Bey karşında: riski tart, doğru anda vur.
+- **Kısa açıklama (Google Play, 80):** Klasik tavla, sessiz bir kabinde: eksik bilgiyle doğru kararı ver, riski tart.
+- **Anahtar sözcükler (100):** strateji,zeka oyunu,karar,risk,tavla,klasik tavla,backgammon,mars,masa oyunu,çevrimdışı
 - **Açıklama:**
 
 > Zar şansı getirir. Kararı sen verirsin.
 >
-> Limuzin Tavla, bildiğin klasik tavlayı lüks bir limuzinin 3B arka kabinine taşır. Okuma lambaları yanar, şehrin ışıkları camdan akar, karşında Şoför Bey oturur. Kurallar tanıdıktır; farkı yarattığın yer, her atıştan sonra verdiğin karardır.
+> Gerçek hayattaki kararlar gibi, tavlada da bilgin hiçbir zaman tam değildir. Sıradaki zarı bilemezsin; yine de şimdi karar vermek zorundasın. Klasik tavla, eksik bilgiyle doğru kararı verme sanatıdır: olasılığı tartarsın, riski yönetirsin, fırsat gelince tereddüt etmezsin.
 >
-> Tek duran pulu kırmak mı, güvende kalmak mı? Kapını şimdi kurmak mı, rakibi beklemek mi? Klasik tavla, eksik bilgiyle doğru kararı verme sanatıdır: olasılığı tartarsın, riski yönetirsin, fırsat gelince tereddüt etmezsin. Bütün pullarını ilk toplayan kazanır; rakibin hiç pul toplayamadan bitirirsen mars, 2 puan.
+> Limuzin Tavla, bildiğin klasik tavlayı lüks bir limuzinin 3B arka kabinine taşır. Okuma lambaları yanar, şehrin ışıkları camdan akar, karşında Şoför Bey oturur. Kurallar tanıdıktır: bütün pullarını ilk toplayan kazanır; rakibin hiç pul toplayamadan bitirirsen mars, 2 puan.
 >
 > KARARIN ÜÇ ANI
 > • Kır ya da bekle: her saldırı açıkta bir pul bırakır.
 > • Kapını kur: kapadığın her hane rakibin yolunu uzatır.
 > • Yarışa geç: önde olduğunu gördüğün an oyunu sadeleştir.
+>
+> SOĞUKKANLILIK
+> Kötü bir zar bir sonucu kötü yapar, kararı değil. Usta oyuncu sonuca değil, karara bakar: doğru hamleyi yaptıysa kaybettiği eli dert etmez, şanslı bir eli de kendi ustalığı sanmaz.
 >
 > KABİNDE NE VAR
 > • Önce öğren: ilk açılışta kısa tanıtım ve adım adım dersler.
@@ -50,23 +53,26 @@ Limuzin Tavla **klasik tavladır**: bütün pullarını ilk toplayan kazanır, r
 > Gizlilik politikası: https://claude.ai/artifact/D7o2oc7aeFuL8MVkcgpsyW · Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ### English
-- **Name (30):** Limuzin Tavla: Backgammon
+- **Name (30):** Limuzin: Cool-Headed Strategy
 - **Subtitle (30):** Cool heads win the game
-- **Promotional text (170):** Big decisions are made in a quiet cabin. In Limuzin Tavla, the Chauffeur sits across from you: weigh the risk, hit at the right moment, build your points, finish first.
-- **Short description (Google Play, 80):** Classic backgammon in a luxury cabin: weigh the risk, decide, finish first.
-- **Keywords (100):** strategy,brain game,backgammon,classic,tavla,gammon,board game,limousine,offline
+- **Promotional text (170):** Big decisions are made in a quiet cabin. You never have full information, yet you must decide. The Chauffeur sits across from you: weigh the risk, strike on time.
+- **Short description (Google Play, 80):** Classic backgammon in a quiet cabin: decide well on incomplete information.
+- **Keywords (100):** strategy,brain game,decision,risk,backgammon,classic,gammon,board game,offline
 - **Description:**
 
-> The dice bring luck. You make the decisions.
+> The dice bring luck. You make the call.
 >
-> Limuzin Tavla brings the classic backgammon you know into the 3D back cabin of a luxury limousine. The reading lamps come on, the city lights slide past the glass, and the Chauffeur sits across from you. The rules are familiar; what makes the difference is the decision you take after every roll.
+> As with real-life decisions, your information in backgammon is never complete. You can't know the next roll, yet you have to decide now. Classic backgammon is the art of making the right call on incomplete information: you weigh the odds, manage the risk and don't hesitate when the chance comes.
 >
-> Hit that lone checker or stay safe? Close your point now or wait for your rival? Classic backgammon is the art of making the right call with incomplete information: you weigh the odds, manage the risk and don't hesitate when the chance comes. Bear off all your checkers first to win; finish before your rival bears off a single one and it's a gammon, 2 points.
+> Limuzin Tavla brings the classic game you know into the 3D back cabin of a luxury limousine. Reading lights glow, city lights stream past the windows, and the Chauffeur sits across from you. The rules are familiar: the first to bear off all checkers wins; finish before your opponent bears off any for a gammon, 2 points.
 >
 > THREE MOMENTS OF DECISION
 > • Hit or wait: every attack leaves a checker exposed.
 > • Build your points: every point you close makes your rival's road longer.
 > • Race: the moment you see you're ahead, keep it simple.
+>
+> A COOL HEAD
+> A bad roll makes a bad outcome, not a bad decision. A master judges the decision, not the result: having made the right move, they don't mourn the lost game, and they never mistake a lucky one for skill.
 >
 > WHAT'S IN THE CABIN
 > • Learn first: a short introduction and step-by-step lessons on first launch.

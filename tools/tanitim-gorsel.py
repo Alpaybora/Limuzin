@@ -108,8 +108,8 @@ TEMA = None
 # büyük harf, iki ince çizgi arasında. Ekran tam ortada, ince altın çerçeveli, derin gölgeli (kabin penceresi gibi), köşeleri dar.
 # Taht'ın mor-altın kemerinden, Viking'in eğik ekranından ve Ters Tavla'nın aynasından ayrı: sakin, yatay çizgili, lüks.
 KARELER = [
-    {'ham': '3_oyun', 'tr': ('Soğukkanlı kararlar', 'Arka kabinde klasik tavla'), 'en': ('Cool heads win', 'Classic backgammon in the back seat')},
-    {'ham': '6_kirma', 'tr': ('Kır ya da bekle', 'Her saldırı açıkta bir pul bırakır'), 'en': ('Hit or hold', 'Every attack leaves a checker exposed')},
+    {'ham': '3_oyun', 'tr': ('Bilgin hiç tam değil', 'Yine de karar vermek zorundasın'), 'en': ('You never know enough', 'Yet you still have to decide')},
+    {'ham': '6_kirma', 'tr': ('Sonuca değil, karara bak', 'Kötü zar kötü sonuçtur, kötü karar değil'), 'en': ('Judge the decision, not the result', 'A bad roll is a bad outcome, not a bad call')},
     {'ham': '2_ders', 'tr': ('Önce öğren', 'Adım adım dersler, sonra Şoför Bey'), 'en': ('Learn first', 'Step-by-step lessons, then the Chauffeur')},
 ]
 

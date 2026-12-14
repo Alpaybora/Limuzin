@@ -144,7 +144,7 @@ def limuzin(W, H, dil, kaynak):
     return im
 OC_LIM = {'ham': None, 'ad': {'tr': 'Limuzin Tavla', 'en': 'Limuzin Tavla'},
           'soz': {'tr': 'Lüks bir kabinde büyük kararlar', 'en': 'Big decisions in a luxury cabin'},
-          'alt': {'tr': 'Soğukkanlı kararların tavlası', 'en': 'Backgammon for cool heads'}}
+          'alt': {'tr': 'Eksik bilgiyle doğru karar: soğukkanlıların tavlası.', 'en': 'Right calls on incomplete information: backgammon for cool heads.'}}
 TEMA = (OC_LIM, limuzin)
 
 # ==== ÇALIŞTIRICI
