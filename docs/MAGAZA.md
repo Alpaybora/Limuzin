@@ -93,7 +93,7 @@ Not: Google Play'de abonelik cümlesi "Google Play hesap ayarlarından" ("in you
 | Yaş derecelendirmesi | Bütün sorulara "Yok". Kumar ya da benzetimli kumar yok (zar oyun aracıdır, para ödülü yok). Sınırsız web erişimi yok. Kullanıcı içeriği ya da sohbet yok (sunucu bağlı değil). Sonuç: en düşük yaş sınıfı |
 | Uygulama gizliliği (etiket) | **Reklam kuşağı var (AdMob).** Toplanan: cihaz kimliği (reklam kimliği) ve reklam verisi, Google'a üçüncü taraf reklam için; kimliğe bağlı değil; izleme: evet (iOS'ta izin sorulur). Hesap yok, ilerleme cihazda, ölçüm aracı yok. `PrivacyInfo.xcprivacy` buna göre. Yayından önce: "Reklam kuşağı: yayından önce" bölümü |
 | Şifreleme | `ITSAppUsesNonExemptEncryption = false` (Info.plist'te var) |
-| Ekran görüntüleri iPhone 6,9" (1290 × 2796) | **Henüz yok.** Bu depoda `magaza-gorselleri/` klasörü yok; Ters Tavla'nınkiler kullanılamaz (başka oyun) |
+| Ekran görüntüleri iPhone 6,9" (1290 × 2796) | **Hazır (14 Aralık 2026):** tanıtım seti `magaza-gorselleri/tanitim/ios/{tr,en}_1-3.jpg`; Google Play telefon `tanitim/play/{tr,en}_1-3.jpg` (1080 × 1920). Ham kareler kaynak olarak `magaza-gorselleri/` |
 | Ekran görüntüleri iPad 13" (2064 × 2752) | **Henüz yok** (uygulama iPad'i desteklediği için zorunlu) |
 
 ## 4. İnceleme notu (App Review Information → Notes)

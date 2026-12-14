@@ -10,7 +10,7 @@ Mağaza yazıları (TR + EN) bu açıyla yeniden yazıldı: `docs/MAGAZA.md`. Bi
 
 ## Tanıtım görselleri
 
-**Henüz yok.** Bu depoda ham ekran görüntüsü yok, bu yüzden öteki oyunlar gibi tanıtım karesi üretilemedi. Önce aşağıdaki çekim planıyla 3-4 kare çekilir (`magaza-gorselleri/`), sonra Ters Tavla'nın `tools/tanitim-gorsel.py` betiği bu oyunun "Arka kabin" temasına uyarlanır (gece mavisi, deri, şampanya altını; ad üstte, ince ve geniş aralıklı).
+**Hazır (14 Aralık 2026).** Ham kareler `python3 tools/magaza-gorsel.py` ile çekildi (`oyun/` klasöründen `python3 -m http.server 8765` açıkken): `magaza-gorselleri/{tr,en}_{1_acilis,2_ders,3_oyun,4_yeni-oyun,5_carsi,6_kirma}.jpg`. Tanıtım seti `python3 tools/tanitim-gorsel.py`: `magaza-gorselleri/tanitim/ios/{tr,en}_1-3.jpg` (1290 × 2796) ve `tanitim/play/{tr,en}_1-3.jpg` (1080 × 1920). Tasarım "Arka kabin": gece mavisi zemin, soluk deri dikişleri, iki ince şampanya çizgisi arasında ince ve geniş aralıklı başlık, ortada ince altın çerçeveli ekran. Kareler: oyun ortası ("Soğukkanlı kararlar"), kırık pulun beklediği an ("Kır ya da bekle"), ilk ders ("Önce öğren"). Açılış karesi kaynak olarak durur ama sete girmedi: yazılımla WebGL'de sahne karanlık çıkıyor; gerçek cihazdan bir kare gelirse `KARELER`'e eklenir.
 
 ## Giriş animasyonu
 
