@@ -148,3 +148,34 @@ window.GAMECFG = {
 //   window.KIT_ADS     = { rewarded() }                      ödüllü reklam ağı
 //   window.KIT_SAVEIMG = (dataUrl, dosyaAdi, paylas) => Promise   ekran görüntüsünü galeriye kaydetme / paylaşma (kit/foto.js)
 //   window.KIT_SPEAK   = (metin, dil, 'win' | 'lose') => {}  metin okuma eklentisi
+
+// 14 Aralık 2026 · Android'de sesli anlatım (kullanıcı: "Fold 6'da çalmıyor bu sesler"; Gulbaha deneme APK'sıyla Fold 6'da doğrulandı: "çalıştı"). Android uygulama kabuğunda (WebView)
+// tarayıcının konuşma motoru (speechSynthesis) yoktur; sözler telefonun kendi seslendirme motoruyla okunur
+// (@capacitor-community/text-to-speech). iPhone ve tarayıcı eskisi gibi speechSynthesis kullanır.
+(function () {
+  const C = window.Capacitor;
+  if (!C || !C.getPlatform || C.getPlatform() !== 'android') return;
+  const TTS = () => C.Plugins && C.Plugins.TextToSpeech;
+  const KAD = /female|kad[ıi]n|x-cfs|x-ama|x-efu|x-sfg|x-tpf|x-iol|x-tpc|#female/i, ERK = /\bmale|erkek|x-mfm|x-tmc|x-iom|x-tpd|x-iog|#male/i;
+  let sesler = null;
+  const sesSec = (dil, o) => {
+    if (!sesler) return undefined;
+    const L = sesler.map((v, i) => ({ v, i })).filter(x => (x.v.lang || '').replace('_', '-').toLowerCase().startsWith(dil.slice(0, 2).toLowerCase()));
+    if (!L.length) return undefined;
+    const yerel = L.filter(x => /local/i.test(x.v.voiceURI || x.v.name || '')), H = yerel.length ? yerel : L;
+    const cins = x => KAD.test((x.v.voiceURI || '') + ' ' + (x.v.name || '')) ? 'f' : ERK.test((x.v.voiceURI || '') + ' ' + (x.v.name || '')) ? 'm' : '';
+    const ayni = o.g ? H.filter(x => cins(x) === o.g) : [], S = ayni.length ? ayni : H;
+    return S[(o.vi || 0) % S.length].i;
+  };
+  window.KIT_SPEAK = function (metin, dil, mood, o) {
+    const T = TTS(); if (!T) return; o = o || {};
+    const kaybet = mood === 'lose';
+    const konus = () => T.speak({
+      text: metin, lang: dil, voice: sesSec(dil, o), category: 'ambient', volume: 1,
+      rate: Math.max(0.5, Math.min(2, (o.rate || 1.05) * (kaybet ? 0.92 : 1))),
+      pitch: Math.max(0.5, Math.min(2, (o.pitch || 1.2) * (kaybet ? 0.85 : 1)))
+    }).catch(() => {});
+    if (sesler) { T.stop().catch(() => {}).then(konus); return; }
+    T.getSupportedVoices().then(r => { sesler = (r && r.voices) || []; }).catch(() => { sesler = []; }).then(() => T.stop().catch(() => {})).then(konus);
+  };
+})();
