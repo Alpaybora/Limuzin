@@ -5954,6 +5954,9 @@ addLang("el", {
 // ---- en.js
 // en: çekirdeğin ortak metinleri (masalar ortak deposu). Anahtar Türkçe kaynak metindir. Oyunun içinde düzenlenmez; denetim: node test/dil-test.js
 addLang("en", {
+ "Zar atışı": "Dice roll",
+ "Klasik": "Classic",
+ "3B el": "3D hand",
  "Kurallar": "Rules",
  "Profil": "Profile",
  "Yeni oyun": "New game",

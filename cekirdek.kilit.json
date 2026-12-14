@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "31",
+ "surum": "36",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -72,7 +72,7 @@
   },
   "oyun/kit/shell.js": {
    "modul": "cekirdek",
-   "ozet": "6ea7168b98e81cbd"
+   "ozet": "521f17413d0d3c20"
   },
   "oyun/kit/ui.js": {
    "modul": "cekirdek",
@@ -84,7 +84,7 @@
   },
   "oyun/kit/lang/en.js": {
    "modul": "cekirdek",
-   "ozet": "cef917611e6468ae"
+   "ozet": "36c6cc3691a4b25e"
   },
   "oyun/kit/fonts/figtree-latin-400-normal.woff2": {
    "modul": "cekirdek",
@@ -396,11 +396,15 @@
   },
   "oyun/kit/gorunum.css": {
    "modul": "tavla",
-   "ozet": "f37e3b6731a0594c"
+   "ozet": "b42d5b2d5f3bafbd"
   },
   "oyun/kit/gorunum.js": {
    "modul": "tavla",
-   "ozet": "a44053010e37f320"
+   "ozet": "bc37514fc120c139"
+  },
+  "oyun/kit/zar-eli.webp": {
+   "modul": "tavla",
+   "ozet": "941cf644628ef050"
   },
   "oyun/kit/donem.js": {
    "modul": "tavla",
@@ -1414,6 +1418,14 @@
    "modul": "tavla-varlik",
    "ozet": "b86b3e71c2687fee"
   },
+  "oyun/game/img/tahta/gulbahce.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "b70b436dc984e040"
+  },
+  "oyun/game/img/tahta/gulbahce_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "f0c6d38161fc414f"
+  },
   "oyun/game/img/tahta/gunbatimi.webp": {
    "modul": "tavla-varlik",
    "ozet": "041d506116e8e453"
@@ -1533,6 +1545,14 @@
   "oyun/game/img/tahta/kuantum_k.webp": {
    "modul": "tavla-varlik",
    "ozet": "9f2063c7fac7664a"
+  },
+  "oyun/game/img/tahta/kusatma.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "4d01680597b994f4"
+  },
+  "oyun/game/img/tahta/kusatma_k.webp": {
+   "modul": "tavla-varlik",
+   "ozet": "e7eda3586807c605"
   },
   "oyun/game/img/tahta/lacivertsari.webp": {
    "modul": "tavla-varlik",
@@ -1938,6 +1958,10 @@
    "modul": "tavla-varlik",
    "ozet": "147180e04f3b0635"
   },
+  "oyun/kit/3b/tavla3b.js": {
+   "modul": "tavla-varlik",
+   "ozet": "08a6db49393a64a5"
+  },
   "oyun/kit/3b/three.module.min.js": {
    "modul": "tavla-varlik",
    "ozet": "08fd7545d13d2c7f"
@@ -2132,5 +2156,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "883c534"
+ "gonderim": "268fc62"
 }
