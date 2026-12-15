@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "38",
+ "surum": "40",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -388,11 +388,11 @@
   },
   "oyun/kit/alpaybora-network.js": {
    "modul": "ag",
-   "ozet": "9bacb1b5a26b4c3f"
+   "ozet": "785b8356f1ff63a7"
   },
   "tools/ag_yerel.py": {
    "modul": "ag",
-   "ozet": "b1ef1ab88b63019e"
+   "ozet": "e9804041db9a59eb"
   },
   "oyun/kit/gorunum.css": {
    "modul": "tavla",
@@ -416,11 +416,11 @@
   },
   "tools/yayin-denetle.js": {
    "modul": "tavla",
-   "ozet": "4b1d84902d060e57"
+   "ozet": "3eb0ce0b6f6c83bf"
   },
   "tools/reklam-kur.js": {
    "modul": "tavla",
-   "ozet": "def9e3c83320a3e0"
+   "ozet": "f816d300e636e344"
   },
   "oyun/game/donem.js": {
    "modul": "tavla-varlik",
@@ -2136,5 +2136,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "f0323c8"
+ "gonderim": "6330e04"
 }
