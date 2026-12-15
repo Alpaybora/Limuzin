@@ -1,0 +1,14 @@
+Ürün kimliği (mağaza),Oyun içi kimlik,Tür,Türkçe ad,İngilizce ad,Örnek fiyat (TRY),Not
+com.alpaybora.limuzin.tam,tam,Tek seferlik (tüketilmeyen),Tam sürüm,Full version,199.99,
+com.alpaybora.limuzin.reklamsiz,reklamsiz,Tek seferlik (tüketilmeyen),Reklamsız oyun,Ad-free game,49.99,Reklam kimliği girilene kadar oyunda görünmez; reklam çalışmadan konsolda incelemeye gönderilmez
+com.alpaybora.limuzin.baslangic,baslangic,Tek seferlik (tüketilmeyen),Başlangıç paketi,Starter pack,14.99,
+com.alpaybora.limuzin.kulup,kulup,Abonelik,Kulüp üyeliği · 1 ay,Club membership · 1 month,49.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
+com.alpaybora.limuzin.kulup6,kulup6,Abonelik,Kulüp üyeliği · 6 ay,Club membership · 6 months,249.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
+com.alpaybora.limuzin.kulup12,kulup12,Abonelik,Kulüp üyeliği · 12 ay,Club membership · 12 months,449.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
+com.alpaybora.limuzin.sezon,sezon,Tüketilen,Sezon bileti,Season ticket,39.99,
+com.alpaybora.limuzin.kumbara,kumbara,Tüketilen,Kumbara,Piggy bank,24.99,
+com.alpaybora.limuzin.inci60,inci60,Tüketilen,İnci kesesi,Pearl purse,29.99,60 inci verir
+com.alpaybora.limuzin.inci250,inci250,Tüketilen,İnci sandığı,Chest of pearls,79.99,250 inci verir
+com.alpaybora.limuzin.koleksiyon,koleksiyon,Tek seferlik (tüketilmeyen),Koleksiyon paketi,Collection pack,99.99,
+com.alpaybora.limuzin.karma10,karma10,Tek seferlik (tüketilmeyen),Karışık 10'lu paket,Mixed 10-piece pack,24.99,
+com.alpaybora.limuzin.karma20,karma20,Tek seferlik (tüketilmeyen),Karışık 20'li paket,Mixed 20-piece pack,44.99,
