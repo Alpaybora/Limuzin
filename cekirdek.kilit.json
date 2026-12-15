@@ -28,7 +28,7 @@
   },
   "oyun/kit/ek.js": {
    "modul": "cekirdek",
-   "ozet": "985a7ae63aec4120"
+   "ozet": "cf715bda9a0c1cee"
   },
   "oyun/kit/fonts.css": {
    "modul": "cekirdek",
@@ -72,7 +72,7 @@
   },
   "oyun/kit/shell.js": {
    "modul": "cekirdek",
-   "ozet": "32c83e3fed25a48f"
+   "ozet": "d46a8f267f6f5eec"
   },
   "oyun/kit/ui.js": {
    "modul": "cekirdek",
@@ -84,7 +84,7 @@
   },
   "oyun/kit/lang/en.js": {
    "modul": "cekirdek",
-   "ozet": "ff7e5846b7054a77"
+   "ozet": "805b7f9b78f201a3"
   },
   "oyun/kit/fonts/figtree-latin-400-normal.woff2": {
    "modul": "cekirdek",
@@ -2136,5 +2136,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "236d33d"
+ "gonderim": "f0323c8"
 }
