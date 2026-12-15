@@ -12106,7 +12106,8 @@ addLang("en", {
  "Siyah dikişli deri çerçeve, baklava kapitone, fırçalanmış altın şeritler; kehribar altın ve kömür haneler, antrasit süet. Gerçek görselli 3B tahta.": "Black stitched leather frame, diamond quilting, brushed gold strips; amber-gold and charcoal points, anthracite suede. Real 3D board.",
  "✦ Arka Kabin pulları": "✦ Back Cabin checkers",
  "✦ Arka Kabin zarı": "✦ Back Cabin dice",
- "✦ Arka Kabin masası": "✦ Back Cabin table"
+ "✦ Arka Kabin masası": "✦ Back Cabin table",
+ "Görünüm araçları": "View tools"
 });;
 
 // ---- es.js

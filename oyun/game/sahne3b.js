@@ -237,10 +237,10 @@ export function kur(o) {
     const fw = 2 * Math.max(Ox, sw - Ox), fh = 2 * Math.max(Oy, sh - Oy);
     cam.aspect = fw / fh; cam.fov = 2 * Math.atan(fh / 2 / P) * 180 / Math.PI; cam.position.set(0, 0, P); cam.near = P * 0.05; cam.far = P * 4;
     cam.setViewOffset(fw, fh, fw / 2 - Ox, fh / 2 - Oy, sw, sh); cam.updateProjectionMatrix();
-    const w = gb.offsetWidth, h = gb.offsetHeight, sc = css.scale && css.scale !== 'none' ? parseFloat(css.scale) : 1;
+    const w = gb.offsetWidth, h = gb.offsetHeight, scs = css.scale && css.scale !== 'none' ? css.scale.split(' ').map(parseFloat) : [1], sc = scs[0] || 1, scY = scs[1] || sc;   // eğilen yönde uzatma (game.js egimUzat)
     const tr = (css.translate && css.translate !== 'none' ? css.translate.split(' ').map(parseFloat) : [0, 0]);
     grup.position.set(gb.offsetLeft + w / 2 + (tr[0] || 0) - Ox, -(gb.offsetTop + h + (tr[1] || 0) - Oy), 0);
-    grup.rotation.set(-aci(css), 0, 0); grup.scale.setScalar(sc);
+    grup.rotation.set(-aci(css), 0, 0); grup.scale.set(sc, scY, sc);
     // tahta: kırpılan çerçeve payı (--cl, --ct, --cr, --cb) kadar içeride, görünen dikdörtgen
     const v = n => parseFloat(gb.style.getPropertyValue(n)) || 0, L = v('--cl') * w, T = v('--ct') * h, Rr = v('--cr') * w, B = v('--cb') * h;
     const bw = w - L - Rr, bh = h - T - B, cx = L + bw / 2 - w / 2, cy = -(T + bh / 2 - h), tk = Math.max(6, bw * TAHTA_K);

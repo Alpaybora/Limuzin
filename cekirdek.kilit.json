@@ -24,11 +24,11 @@
   },
   "oyun/kit/ek.css": {
    "modul": "cekirdek",
-   "ozet": "af60b95ad7059721"
+   "ozet": "448bf28bf91dbf0b"
   },
   "oyun/kit/ek.js": {
    "modul": "cekirdek",
-   "ozet": "6fd8288c7e7c580d"
+   "ozet": "985a7ae63aec4120"
   },
   "oyun/kit/fonts.css": {
    "modul": "cekirdek",
@@ -64,7 +64,7 @@
   },
   "oyun/kit/net.js": {
    "modul": "cekirdek",
-   "ozet": "2680f6c22c383824"
+   "ozet": "648cacb5ddc967ae"
   },
   "oyun/kit/olcum.js": {
    "modul": "cekirdek",
@@ -72,7 +72,7 @@
   },
   "oyun/kit/shell.js": {
    "modul": "cekirdek",
-   "ozet": "5fa84089272000ef"
+   "ozet": "32c83e3fed25a48f"
   },
   "oyun/kit/ui.js": {
    "modul": "cekirdek",
@@ -84,7 +84,7 @@
   },
   "oyun/kit/lang/en.js": {
    "modul": "cekirdek",
-   "ozet": "0e40ab61082b3bdb"
+   "ozet": "ff7e5846b7054a77"
   },
   "oyun/kit/fonts/figtree-latin-400-normal.woff2": {
    "modul": "cekirdek",
@@ -2136,5 +2136,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "51c5c71"
+ "gonderim": "236d33d"
 }

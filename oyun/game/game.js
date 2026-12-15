@@ -1287,17 +1287,29 @@
     const alt = (st.clientHeight + h) / 2;                     // tahta sahnede ortalı: alt kenarın sahnenin üstünden uzaklığı
     return Math.max(1, Math.min(st.clientWidth / w, (alt - 6 - h * KALKIS) / hp, 1.6));
   }
-  function egimKaydir(a, sc) {   // genişlik büyümeye izin vermezse eğik tahta sahnede dikey ortalanır (üstte tek başına boşluk kalmasın)
+  function egimKaydir(a, sc, k) {   // genişlik büyümeye izin vermezse eğik tahta sahnede dikey ortalanır (üstte tek başına boşluk kalmasın)
     const st = $('#stage'); if (!st || !gb || !a) return 0;
     const w = gb.offsetWidth, h = gb.offsetHeight, P = persOf(w, h), r = a * Math.PI / 180;
-    const hp = h * Math.cos(r) * P / (P + h * Math.sin(r)) * sc, H2 = st.clientHeight, alt = (H2 + h) / 2;
+    const hk = h * (k || 1), hp = hk * Math.cos(r) * P / (P + hk * Math.sin(r)) * sc, H2 = st.clientHeight, alt = (H2 + h) / 2;
     return Math.min(-h * KALKIS, (H2 / 2) - (alt - hp / 2));   // eksi: yukarı. v35: en az KALKIS kadar yukarı, tahtanın ön kalınlığı görünsün
+  }
+  // Eğilen yönde uzatma (15 Aralık 2026; kullanıcı: "tam ekranda ekranı maksimum kullanabiliyor mu?", "eksikleri gider"): dik telefonda eğik tahta
+  // enine sığdığı için boyun ancak %40-45'ini kullanıyordu. Tahta kendi düzleminde, eğilen yönde en çok %35 uzatılır; eğimle kısalan boy geri gelir.
+  // Görünüşte aynı perspektife biraz daha dik bakmak gibidir; pullar ve zarlar daha az basık görünür. 3B katman (sahne3b.js) aynı ölçeği okur.
+  const UZAT_MAX = 1.35;
+  function egimUzat(a, sc) {
+    const st = $('#stage'); if (!st || !gb || !a) return 1;
+    const w = gb.offsetWidth, h = gb.offsetHeight, P = persOf(w, h), r = a * Math.PI / 180, sig = (st.clientHeight + h) / 2 - 6 - h * KALKIS;
+    const hp = k => h * k * Math.cos(r) * P / (P + h * k * Math.sin(r)) * sc;
+    if (hp(1) >= sig) return 1; if (hp(UZAT_MAX) <= sig) return UZAT_MAX;
+    let lo = 1, hi = UZAT_MAX; for (let n = 0; n < 20; n++) { const m = (lo + hi) / 2; if (hp(m) <= sig) lo = m; else hi = m; }
+    return lo;
   }
   function egimBoya(canli) {
     const acik = egimAcik(), a = egimAci(), st = $('#stage');
     if (gb) {
       if (st) st.style.perspective = Math.round(persOf(gb.offsetWidth, gb.offsetHeight)) + 'px';
-      gb.style.setProperty('--egim', (acik ? a : 0) + 'deg'); const sc = acik ? egimOlcek(a) : 1; gb.style.setProperty('--egimS', sc.toFixed(3)); gb.style.setProperty('--egimY', (acik ? egimKaydir(a, sc) : 0).toFixed(1) + 'px');
+      gb.style.setProperty('--egim', (acik ? a : 0) + 'deg'); const sc = acik ? egimOlcek(a) : 1, k = acik ? egimUzat(a, sc) : 1; gb.style.setProperty('--egimS', sc.toFixed(3)); gb.style.setProperty('--egimSY', (sc * k).toFixed(3)); gb.style.setProperty('--egimY', (acik ? egimKaydir(a, sc, k) : 0).toFixed(1) + 'px');
       gb.classList.toggle('egik', acik); gb.classList.toggle('egimcanli', !!canli);
     }
     s3Durum(acik);
@@ -1343,6 +1355,25 @@
   // üst şeritteki adda. Yalnız görünüş: ekran okuyucu aria-label'dan düz adı okur.
   const tersT = (s, parca) => (parca ? '<span aria-hidden="true">' + esc(String(s)) + '</span>' : esc(String(s)));   // Limuzin: ad düz yazılır (Ters Tavla'nın baş aşağı T'leri kaldırıldı)
   function egimYaz(a, acik) { if (a != null) Kit.settings.egim = Math.round(Math.max(EGIM_MIN, Math.min(EGIM_MAX, a))); if (acik != null) Kit.settings.egimAcik = !!acik; }
+  // Görünüm araçları (kullanıcı, 26 Kasım 2026: "tavla ekranda daha büyük dursun"): Anlatıcı, Çevir, 3B ve Tam ekran düğmeleri bir kutuda toplanır.
+  // Yatayda kutu görünmez, düğmeler eskisi gibi durur. Dikeyde kutu kapalıdır; tek bir araçlar düğmesiyle açılır, böylece durum yazısı tam satırı,
+  // tahta da boşalan yeri alır.
+  function aracKur() {
+    const row = document.querySelector('.srow'), t = document.getElementById('tnum'); if (!row) return;
+    let box = document.getElementById('gbArac');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'gbArac'; box.className = 'araclar'; row.insertBefore(box, t);
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'gbAracB'; b.className = 'voxb aracb'; b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+      b.title = tx('Görünüm araçları'); b.setAttribute('aria-label', tx('Görünüm araçları'));
+      row.insertBefore(b, t);
+      const kapat = () => { document.body.classList.remove('aracacik'); b.setAttribute('aria-expanded', 'false'); };
+      b.addEventListener('click', e => { e.stopPropagation(); const on = !document.body.classList.contains('aracacik'); document.body.classList.toggle('aracacik', on); b.setAttribute('aria-expanded', String(on)); });
+      document.addEventListener('pointerdown', e => { if (document.body.classList.contains('aracacik') && !e.target.closest('#gbArac') && !e.target.closest('#gbAracB')) kapat(); }, true);
+      window.addEventListener('resize', kapat);
+    }
+    row.querySelectorAll(':scope > .voxb:not(#gbAracB)').forEach(x => box.appendChild(x));
+  }
   function egimBtn() {
     const row = document.querySelector('.srow'); if (!row) return; if (el('gbEgim')) { egimBoya(); return; }
     const b = document.createElement('button'); b.type = 'button'; b.id = 'gbEgim'; b.className = 'voxb fullb egimb'; row.insertBefore(b, row.firstChild);
@@ -2656,7 +2687,7 @@
       }
       fit(true);
       applyLux();
-      egimBtn(); setTimeout(() => { egimBtn(); tamBtn(); }, 50); tamBtn();   // "Tahtayı çevir" düğmesi v33'te kaldırıldı (aynaBtn)
+      egimBtn(); setTimeout(() => { egimBtn(); tamBtn(); aracKur(); }, 50); tamBtn(); aracKur();   // "Tahtayı çevir" düğmesi v33'te kaldırıldı (aynaBtn)
       const markT = () => { const m = $('.mark span'); if (m && m.textContent === GAME.name) { m.setAttribute('aria-label', GAME.name); m.innerHTML = tersT(GAME.name); } }; markT(); setTimeout(markT, 0); setTimeout(markT, 400);   // tam ekran düğmesi kit/ui.js'te setTimeout ile kurulur; sıra karışmasın
       // Açılış sesi: 3B "Arka kabin" açılışının zaman çizelgesine (game/giris-limuzin.js) oturur. Kabin uğultusu ve yol sesi (0-9 sn), lambalar
       // yanar (0,3-1,4 sn: ince çan), tahtanın kilidi açılır (2,6 sn: tık), kapak kalkar (2,6-4,8 sn: hava sesi), pullar keçeye iner (4,8-6,7 sn:
