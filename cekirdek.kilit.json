@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "36",
+ "surum": "37",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -1814,10 +1814,6 @@
    "modul": "tavla-varlik",
    "ozet": "a0cbebdbdfa2e44c"
   },
-  "oyun/game/img/zar/altin_yakut_tumble.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "9f16de01a6843bde"
-  },
   "oyun/game/img/zar/fildisi_altin_1.webp": {
    "modul": "tavla-varlik",
    "ozet": "49a4122253927e40"
@@ -1841,10 +1837,6 @@
   "oyun/game/img/zar/fildisi_altin_6.webp": {
    "modul": "tavla-varlik",
    "ozet": "8ae9df059b1978b9"
-  },
-  "oyun/game/img/zar/fildisi_altin_tumble.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "2aaeb05752514cf2"
   },
   "oyun/game/img/zar/kristal_1.webp": {
    "modul": "tavla-varlik",
@@ -1870,10 +1862,6 @@
    "modul": "tavla-varlik",
    "ozet": "1894f81a2d17f942"
   },
-  "oyun/game/img/zar/kristal_tumble.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "d1f6120ecdb9a7da"
-  },
   "oyun/game/img/zar/obsidyen_altin_1.webp": {
    "modul": "tavla-varlik",
    "ozet": "5e65c8b6d20f7f20"
@@ -1898,10 +1886,6 @@
    "modul": "tavla-varlik",
    "ozet": "ca3a44bfdbc856f0"
   },
-  "oyun/game/img/zar/obsidyen_altin_tumble.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "8f363b2c3359d6ba"
-  },
   "oyun/game/img/zar/sedef_1.webp": {
    "modul": "tavla-varlik",
    "ozet": "d965d0a17d1e2929"
@@ -1925,10 +1909,6 @@
   "oyun/game/img/zar/sedef_6.webp": {
    "modul": "tavla-varlik",
    "ozet": "599472d84ee6b7f4"
-  },
-  "oyun/game/img/zar/sedef_tumble.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "44ecffb1f354e930"
   },
   "oyun/game/vitrin.js": {
    "modul": "tavla-varlik",
@@ -1960,7 +1940,7 @@
   },
   "oyun/kit/3b/tavla3b.js": {
    "modul": "tavla-varlik",
-   "ozet": "08a6db49393a64a5"
+   "ozet": "d31f9fe5be10db44"
   },
   "oyun/kit/3b/three.module.min.js": {
    "modul": "tavla-varlik",

@@ -305,7 +305,11 @@
     v_obsidyen: { name: tx('✦ VIP Obsidyen ve altın'), price: 0, vip: true, tier: 'vip', fx: ['parilti', 'toz'],  a: '#2a2622', b: '#000000', bg: 'linear-gradient(135deg,transparent 46%,rgba(232,184,90,.22) 49%,transparent 52%) 0 0/90px 90px,' + ZG('#2a2622', '#000') },
     v_zumrut: { name: tx('✦ VIP Zümrüt köşk'), price: 0, vip: true, tier: 'vip', fx: ['mum', 'toz'],  a: '#0f5a47', b: '#021510', bg: 'radial-gradient(circle at 50% 50%,transparent 30%,rgba(232,184,90,.14) 31% 33%,transparent 34%) 0 0/70px 70px,' + ZG('#0f5a47', '#021510') }
   };
-  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM, agz: AGZ }, DEF = { pul: 'klasik', zar: 'klasik', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'kabin', agz: 'yok' };
+  // 15 Aralık 2026 (kullanıcı: "her tavsiyeni uygula"): imza tahtası arkakabin3 ile aynı kimlikte zar, pul ve masa (ChatGPT tasarımı); yeni oyuncunun varsayılanı, bedava.
+  P3('p3arkakabin', tx('✦ Arka Kabin pulları'), 'arkakabin_light', 'arkakabin_dark', [['#e8dbc9', '#fffbe7', '#a2998c', '#1a1410', null], ['#030202', '#040202', '#010101', '#f4ecdd', null]]); PUL.p3arkakabin.price = 0;
+  Z3('z3arkakabin', tx('✦ Arka Kabin zarı'), 'arkakabin', ['#050504', '#040403', '#bf964e', '#030302']); ZAR.z3arkakabin.price = 0;
+  ZEM.arkakabin = { name: tx('✦ Arka Kabin masası'), price: 0, tier: 'luks', img: 'game/img/zemin/arkakabin.webp', a: '#412113', b: '#160b06', bg: ZG('#412113', '#160b06') };
+  const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM, agz: AGZ }, DEF = { pul: 'p3arkakabin', zar: 'z3arkakabin', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'arkakabin', agz: 'yok' };
   BAY[DEF.bay].price = 0;
   function aks() {
     const r = Kit.eco.p.rec = Kit.eco.p.rec || {}, a = r.aks = r.aks || {};
@@ -395,6 +399,7 @@
     { id: 'tas_luks', kind: 'pul', name: tx('✦ Lüks taşlar'), desc: tx('Saray fildişi ve abanoz, gül kuvars ve lal, kristal ve obsidyen.'), price: '₺49,99', give: { pul: ofTier(PUL, 'luks') } },
     { id: 'tas_hepsi', kind: 'pul', name: tx('Bütün taşlar'), desc: tx('Çarşıdaki bütün pullar: 3B, lüks ve bayraklı pullar dahil. İleride eklenecek pullar da.'), price: '₺89,99', get give() { return { pul: Object.keys(PUL).filter(id => PUL[id].price > 0 && !PUL[id].pk && !PUL[id].ava) }; } }];
   TAS.forEach(t => { t.shelf = 'tas'; t.owned = () => hasAll(t.give); });
+  G3('arkakabin', tx('✦ Arka Kabin'), tx('Siyah dikişli deri çerçeve, baklava kapitone, fırçalanmış altın şeritler; kehribar altın ve kömür haneler, antrasit süet. Gerçek görselli 3B tahta.'), { '--tbl-a': '#181515', '--tbl-b': '#090707', '--ui-acc': '#c7772d', '--frame': '#584534', '--frame-hi': '#84674e' });   // 15 Aralık 2026: imza tahtası (ChatGPT tasarımı, 3B-TAHTA-TASARIM-ISTEMLERI.md; haneler CGEO ile birebir)
   G3('lale', tx('✦ Lale Devri'), tx('Yaldızlı gül ağacı çerçeve, lale ve karanfil işlemeli fildişi ve kobalt haneler, lale amblemli orta çubuk, kırmızı kadife. Gerçek görselli 3B tahta.'), { '--tbl-a': '#3a0c10', '--tbl-b': '#0e0304', '--ui-acc': '#e8c060', '--frame': '#5a1a14', '--frame-hi': '#d9b04c' });
   G3('bizans', tx('✦ Bizans'), tx('Altın mozaik çerçeve, rozetli orta çubuk, altın mozaik ve porfir haneler, imparator moru kadife. Gerçek görselli 3B tahta.'), { '--tbl-a': '#2a0e24', '--tbl-b': '#0a0308', '--ui-acc': '#f0c040', '--frame': '#c9982f', '--frame-hi': '#f3d27a' });
   G3('viking', tx('Viking'), tx('Örgü oymalı koyu meşe çerçeve, demir köşelikler, huş ve kırmızı boyalı meşe haneler, kömür rengi keçe. Gerçek görselli 3B tahta.'), { '--tbl-a': '#2a1c12', '--tbl-b': '#0a0705', '--ui-acc': '#d9483a', '--frame': '#5a3a20', '--frame-hi': '#9a8a7a' }, true);
@@ -702,7 +707,9 @@
     ozRec().ozHak++; Kit.eco.save(); ozSave(); });
   Kit.on('oz-urun', b => { ozKeep(); const p = Kit.eco.cfg.products[+b.dataset.val], d = Object.assign({}, OZD), t = OZT;
     Kit.eco.purchase(p, ok => { OZD = d; OZT = t; if (ok) ozSave(); else ozRe(); }); });
-  const CORE = Kit.eco.cfg.products, PRODUCTS = CORE.slice(0, 2).concat(Kit.ek.urunler(), [LUXP], BUNDLES, TAS, KARMA, [IZP, MSP, RMP, YNP, PRP, SLP].concat(G3L.map(x => x.p), OZPS, TASHAK), CORE.slice(2));   // ortak ürünler (Kulüp, başlangıç paketi, sezon bileti, kumbara) kit/ek.js içinde
+  // 15 Aralık 2026 (kullanıcı: "her tavsiyeni uygula"): imza tahtası arkakabin3; bedava, çarşıda ilk sırada, yeni oyuncunun tahtası. Eski imza tahtası bedava ve çarşıda kalır.
+  if (SETS.arkakabin3) { SETS.arkakabin3.price = 0; const o = Object.assign({}, SETS); Object.keys(SETS).forEach(k => delete SETS[k]); SETS.arkakabin3 = o.arkakabin3; Object.assign(SETS, o); }
+  const CORE = Kit.eco.cfg.products, PRODUCTS = CORE.slice(0, 2).concat(Kit.ek.urunler(), [LUXP], BUNDLES, TAS, KARMA, [IZP, MSP, RMP, YNP, PRP, SLP].concat(G3L.filter(x => x.id !== 'arkakabin3').map(x => x.p), OZPS, TASHAK), CORE.slice(2));   // ortak ürünler (Kulüp, başlangıç paketi, sezon bileti, kumbara) kit/ek.js içinde
 
   // ---------- İfadeler: oyuncular birbirine belirli emojileri gönderir ----------
   const EMO0 = ['👍', '👏', '😄', '😮', '😅', '🙏', '🔥', '🌹'];

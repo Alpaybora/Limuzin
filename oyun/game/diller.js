@@ -12101,7 +12101,12 @@ addLang("en", {
  "Bu maç için bir ağız seç": "Pick a talk style for this match",
  "Bu maçta iki taraf da seçtiğin ağızla konuşur: kazanan laf atar, kırılan sitem eder. Maç bitince eski ağzına dönersin; beğenirsen çarşıdan alabilirsin.": "In this match both sides talk in the style you pick: the winner teases, the one hit complains. After the match you go back to your old style; if you like it, you can buy it in the bazaar.",
  "Ağız": "Talk style",
- "Ağız seçiliyken olayı yaşayan taraf konuşur: kazanan laf atar, kıran takılır, çift atan övünür. Maçın ağzını oyunu başlatan belirler.": "With a talk style on, whoever the moment belongs to speaks: the winner teases, the hitter jokes, the one rolling doubles brags. Whoever starts the game sets the match's style."
+ "Ağız seçiliyken olayı yaşayan taraf konuşur: kazanan laf atar, kıran takılır, çift atan övünür. Maçın ağzını oyunu başlatan belirler.": "With a talk style on, whoever the moment belongs to speaks: the winner teases, the hitter jokes, the one rolling doubles brags. Whoever starts the game sets the match's style.",
+ "✦ Arka Kabin": "✦ Back Cabin",
+ "Siyah dikişli deri çerçeve, baklava kapitone, fırçalanmış altın şeritler; kehribar altın ve kömür haneler, antrasit süet. Gerçek görselli 3B tahta.": "Black stitched leather frame, diamond quilting, brushed gold strips; amber-gold and charcoal points, anthracite suede. Real 3D board.",
+ "✦ Arka Kabin pulları": "✦ Back Cabin checkers",
+ "✦ Arka Kabin zarı": "✦ Back Cabin dice",
+ "✦ Arka Kabin masası": "✦ Back Cabin table"
 });;
 
 // ---- es.js
