@@ -1580,13 +1580,13 @@
   function geoOf(id) { const g = geoOf0(id); return AYNA() ? mirGeo(g) : g; }
   function geoOf0(id) {
     const st = SETS[id]; if (!st || !st.geo) return GEO0;
-    const g = st.geo, k = Math.min(W / g.w, H / g.h), ox = (W - g.w * k) / 2, oy = (H - g.h * k) / 2, X = v => ox + v * k, Y = v => oy + v * k;   // görsel oranı korunur, tahtanın ortasına oturur
+    const kat = Kit.tavlaYerlesim.olcu(id), g = kat || st.geo, k = Math.min(W / g.w, H / g.h), ox = (W - g.w * k) / 2, oy = (H - g.h * k) / 2, X = v => ox + v * k, Y = v => oy + v * k;   // görsel oranı korunur, tahtanın ortasına oturur
     // kirp: [sol, üst, sağ, alt] tahta biriminde. Çerçeve kalınlığı: solda ilk hanenin kenarına, sağda toplama yerinin dışına, üstte ve altta taban çizgisine kadar.
     // Kırpma payı tahtanın ölçüsüyle de sınırlıdır (kullanıcı, 22 Kasım 2026: "siyah beyaz kartal tavlası bozuk, tam ekranda daha da bozuluyor"):
     // kalın ve işlemeli çerçevelerde yarısını kesmek köşe süslerini (kartal, amblem) ortadan ikiye bölüyordu. Bir kenardan en çok KIRP_MAX kadar kesilir.
     const c = CERCEVE_KIRP, kr = (v, boy) => Math.min(Math.max(0, v) * c, boy * KIRP_MAX) * k;
     const kirp = [ox + kr(g.cx[0] - g.pw / 2, g.w), oy + kr(g.top, g.h), ox + kr(g.w - g.tray[1], g.w), oy + kr(g.h - g.bot, g.h)];
-    return { img: st.img, nm: st.name, ix: ox, iy: oy, iw: g.w * k, ih: g.h * k, cx: g.cx.map(X), pw: g.pw * k, top: Y(g.top), bot: Y(g.bot), ph: g.ph * k, tx: X(g.tray[0] + (TEPSI[id] || 0)), tw: (g.tray[1] - g.tray[0]) * k, tt: [Y(g.tt[0]), Y(g.tt[1])], tb: [Y(g.tb[0]), Y(g.tb[1])], os: g.os || 12, mid: X(g.mid), kirp: kirp };
+    return { img: st.img, nm: st.name, ix: ox, iy: oy, iw: g.w * k, ih: g.h * k, cx: g.cx.map(X), pw: g.pw * k, top: Y(g.top), bot: Y(g.bot), ph: g.ph * k, tx: X(g.tray[0] + (kat ? 0 : (TEPSI[id] || 0))), tw: (g.tray[1] - g.tray[0]) * k, tt: [Y(g.tt[0]), Y(g.tt[1])], tb: [Y(g.tb[0]), Y(g.tb[1])], os: g.os || 12, mid: X(g.mid), kirp: kirp };
   }
   const colX = col => GEO.cx[col] - GEO.pw / 2;
   // Pul dizilişi (v19; kullanıcı, 23 Kasım 2026: "pullar boşluk oldukça yukarı gitsin, boşluk yoksa üst üste ... olabilir"; önce: "arası açık", "üst üste binmiş").
@@ -1594,22 +1594,12 @@
   // gerekirse ortayı geçip karşı yarıya doğru uzar. Sınır aynı sütundaki karşı hane: onun üçgeni hiç örtülmez, üstünde dizi varsa dizisi de.
   // İkisi birden sığmazsa kısa olan tam kalır, uzun olan kalan yere sıkışır (üst üste biner); ikisi de uzunsa sütun ikiye bölünür.
   // Pul boyu bütün tahtalarda aynı (v18'deki küçültme kaldırıldı). Hane dokunma alanı dizinin ucuna kadar uzar (hitKur).
+  // Pul dizme kuralı çekirdekte (41, kit/yerlesim.js, Kit.tavlaYerlesim): pullar birbirine değerek, ilk pul tabana değerek dizilir; yer oldukça ortaya,
+  // gerekirse karşı yarıya uzar; karşı hanenin üçgeni ve dizisi örtülmez. Kural ve tahta ölçüleri bütün tavlalarda tek yerden gelir.
   const PUL_DOLGU = 0.88, PUL_PAY = 6;
-  // v22 (kullanıcı: "alt ve üst kenarlara sıfırlanmamış"): ilk pulun görünen kenarı hanenin tabanına (çerçeveye) değer. Eskiden kutu tabandan 4 birim
-  // içeride başlıyordu, görünen disk de kutunun %88'i olduğu için arada 7 birim boşluk kalıyordu. BAS eksi: kutunun saydam payı çerçevenin üstüne taşar.
-  const BAS = -D * (1 - PUL_DOLGU) / 2;
-  const dogal = n => n ? BAS + (n - 1) * D * PUL_DOLGU + D : 0;   // pullar birbirine değince dizinin boyu
-  function izin(n, m) {   // n pullu dizinin uzanabileceği boy; m: aynı sütundaki karşı hanenin pul sayısı
-    const T = GEO.bot - GEO.top - PUL_PAY, a = dogal(n), b = Math.max(dogal(m), GEO.ph);
-    return a + b <= T ? a : b <= T / 2 ? T - b : a <= T / 2 ? a : T / 2;
-  }
-  const adim = (n, m) => n > 1 ? Math.min(D * PUL_DOLGU, (izin(n, m) - BAS - D) / (n - 1)) : D;
-  const uzanim = (n, m) => n ? BAS + (n - 1) * adim(n, m) + D : 0;   // dizinin tabandan ortaya doğru uzandığı yer
   const sayi = g => { let n = 0; for (const P of [0, 1]) { const st = stacks[P] && stacks[P][P ? 23 - g : g]; if (st) n += st.length; } return n; };
-  function slot(g, i, n) {
-    const top = g < 12, col = top ? 11 - g : g - 12, o = BAS + D / 2 + i * adim(n, sayi(23 - g));
-    return [GEO.cx[col], top ? GEO.top + o : GEO.bot - o];
-  }
+  const YER = Kit.tavlaYerlesim.kur({ D, dolgu: PUL_DOLGU, pay: PUL_PAY, geo: () => GEO, sayi: g => sayi(g) });
+  const BAS = YER.BAS, dogal = YER.dogal, izin = YER.izin, adim = YER.adim, uzanim = YER.uzanim, slot = YER.slot;
   function hitKur() {   // her sütun iki haneye bölünür: sınır, iki dizinin (ya da üçgenin) ucunun arasındaki boşluğun ortası
     if (!GEO) return; const Hs = GEO.bot - GEO.top;
     for (let c = 0; c < 12; c++) {
@@ -2070,8 +2060,7 @@
     for (const Q of [0, 1]) {
       for (let p = 0; p < 24; p++) { const st = stacks[Q][p], g = gOf(Q, p), n = st.length; for (let i = 0; i < n; i++) { const e = els[Q][st[i]], xy = slot(g, i, n); put(e, xy[0], xy[1], i + 1); setCk(e, 'ck p' + Q, i === n - 1 && n >= 6 ? String(n) : ''); } }
       { // toplanan pullar toplama yerinin içinde kalır: görselli tahtada uçlar yuvarlak olduğu için pay genişliğe göre, aralık 15 pul sığacak kadar
-        const tr = Q === 0 ? GEO.tb : GEO.tt, pay = GEO.img ? Math.max(10, GEO.tw * (Q === 0 ? 0.7 : 0.9)) : 10, son = GEO.img ? GEO.tw * 0.5 : 10, os = Math.min(GEO.os, (tr[1] - tr[0] - pay - son) / Math.max(1, R.ALL - 1));   // pay: istifin başladığı uç, son: karşı uç
-        offs[Q].forEach((id, i) => { const e = els[Q][id]; put(e, GEO.tx + GEO.tw / 2, Q === 0 ? tr[1] - pay - i * os : tr[0] + pay + i * os, i + 1); setCk(e, 'ck off p' + Q, ''); }); }
+        offs[Q].forEach((id, i) => { const e = els[Q][id], p = YER.tepsi(Q === 0, i, R.ALL); put(e, p[0], p[1], i + 1); setCk(e, 'ck off p' + Q, ''); }); }
       stacks[Q][R.BAR].forEach((id, i) => { const e = els[Q][id]; const bo = (DIK ? 102 : 78) + i * (DIK ? 20 : 26); put(e, GEO.mid, Q === 0 ? H / 2 + bo : H / 2 - bo, 30 + i); setCk(e, 'ck bar p' + Q, ''); });   // kırık pullar orta çubukta, zarın iki yanında: oyuncununki kendi evinin, rakibinki onun evinin tarafında (dik tahtada zar yatay durduğu için daha açıkta)
     }
     const gh = el('gbGhosts'); gh.innerHTML = ''; el('gbTray0').classList.remove('dest'); el('gbTray1').classList.remove('dest');

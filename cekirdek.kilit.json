@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "40",
+ "surum": "41",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -401,6 +401,10 @@
   "oyun/kit/gorunum.js": {
    "modul": "tavla",
    "ozet": "bc37514fc120c139"
+  },
+  "oyun/kit/yerlesim.js": {
+   "modul": "tavla",
+   "ozet": "bf167b4291f167df"
   },
   "oyun/kit/zar-eli.webp": {
    "modul": "tavla",
@@ -2136,5 +2140,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "6330e04"
+ "gonderim": "e4b07fe"
 }
