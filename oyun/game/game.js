@@ -2794,6 +2794,12 @@
       apply(G, { f: -2, t: 0 });
       return tx('Süre doldu: tur bitti.');
     },
+    // Anlık notlar (çekirdek 38, kit/ek.js; 16 Aralık 2026): oyunun kurallarından kısa bilgiler; rakip düşünürken bir anlığına çıkar.
+    notlar: () => [
+      tx("Klasik tavlada tek duran pul kırılabilir; iki pul haneyi kapatır."),
+      tx("Kırılan pul orta çubuğa gider ve önce oradan girmek zorundadır."),
+      tx("Rakip pul toplamadan bitirirsen mars olur."),
+      tx("Riski tart: açık bıraktığın pul rakibin fırsatıdır.")],
     timerKey: G => G.rolls + ':' + G.turn + ':' + (G.dice ? (G.dice.kind === 'd' ? G.dice.v : 'n') : 'r') + (G.between ? 'b' : ''),
     back(G) { if (ui.sel !== null || ui.hint) { ui.sel = null; ui.hint = null; S.say(''); S.render(); return true; } return false; },
     share(G) { return tx('{0}\nPuan: {1} : {2} · Seviye {3}', GAME.name, G.players[0].score, G.players[1].score, G.k || '–'); },
