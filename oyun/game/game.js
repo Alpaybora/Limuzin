@@ -1621,8 +1621,10 @@
   // Tahtanın adı (kullanıcı, 21 Kasım 2026: "tahtanın herhangi bir yerine tahtanın ismini de yazabilirsin"): görselli tahtada alt çerçevenin
   // sol yarısında, koyu bir şeridin içinde küçük altın yazı. Dik ekranda tahta döndüğü için yazı da çerçeveyle birlikte döner.
   function tahtaAdi(G) {
+    // 17 Aralık 2026: kirp alt kırpma payına görselin üst-alt boşluğunu (iy) da katıyor; görseli alandan geniş tahtada (Limuzin) şerit eksi çıkıp
+    // levha 7 birimlik yazıyla oyun alanına kayıyordu. Yalnız gerçek kırpma payı düşülür.
     const nm = String(G.nm || '').replace(/^\s*[✦✎]\s*/, ''); if (!nm) return '';
-    const fh = G.iy + G.ih - G.bot - G.kirp[3], fs = Math.max(7, Math.min(fh * 0.5, G.pw * 0.36)), X = (G.cx[0] + G.cx[5]) / 2, Y = G.bot + fh / 2, wd = nm.length * fs * 0.56 + fs * 1.2;
+    const fh = G.iy + G.ih - G.bot - Math.max(0, G.kirp[3] - G.iy), fs = Math.max(7, Math.min(fh * 0.5, G.pw * 0.36)), X = (G.cx[0] + G.cx[5]) / 2, Y = G.bot + fh / 2, wd = nm.length * fs * 0.56 + fs * 1.2;
     const t = '<rect x="' + (-wd / 2) + '" y="' + (-fs * 0.78) + '" width="' + wd + '" height="' + (fs * 1.56) + '" rx="' + (fs * 0.78) + '" fill="rgba(12,6,4,.62)" stroke="rgba(232,196,110,.55)" stroke-width="' + (fs * 0.07) + '"/>'
       + '<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="700" letter-spacing="' + (fs * 0.06) + '" fill="#f1d58e">' + esc(nm) + '</text>';
     return '<g class="tadi" pointer-events="none" transform="' + (DIK ? 'translate(' + Y + ' ' + X + ') rotate(90)' : 'translate(' + X + ' ' + Y + ')') + '">' + t + '</g>';
@@ -1700,7 +1702,11 @@
     for (const e of [n0, n1]) e.style.left = e.style.right = e.style.top = e.style.bottom = '';
     const nU = GEO.img ? GEO.kirp[1] + 7 : 24, nA = GEO.img ? GEO.kirp[3] + 7 : 24;   // isimler kırpılan çerçevenin hemen içinde başlar
     if (DIK) { n1.style.top = n0.style.top = pct(GEO.mid, W); n1.style.left = pct(nU, H); n0.style.right = pct(nA, H); }
-    else { n1.style.left = n0.style.left = pct(GEO.mid, W); n1.style.top = pct(nU, H); n0.style.bottom = pct(nA, H); }
+    else {   // 17 Aralık 2026 (kullanıcı: "yazılar kaymış"): yatıkta görselli tahtada ad, çerçeve şeridinin tam ortasına oturur. Eskiden merkezi kenardan 7 birimdeydi,
+      // şeridin yarısı tahtanın dışına taşıyordu; alttaki ad da 'bottom' ile kaydırıldığından üsttekiyle simetrik değildi.
+      const u0 = GEO.kirp ? GEO.kirp[1] : GEO.iy, a0 = GEO.kirp ? H - GEO.kirp[3] : GEO.iy + GEO.ih, yU = GEO.img ? Math.max((u0 + GEO.top) / 2, u0 + 10) : nU, yA = GEO.img ? Math.min((GEO.bot + a0) / 2, a0 - 10) : H - nA;   // ince çerçevede (inka) şerit kenardan taşmasın
+      n1.style.left = n0.style.left = pct(GEO.mid, W); n1.style.top = pct(yU, H); n0.style.top = pct(yA, H);
+    }
     hitKur();
     for (const P of [0, 1]) { const r = P === 0 ? GEO.tb : GEO.tt; box(el('gbTray' + P), GEO.tx, r[0], GEO.tw, r[1] - r[0]); }
   }

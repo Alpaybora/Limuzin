@@ -83,8 +83,14 @@ export function kur(o) {
   const kenarM = [0, 1, 2, 3].map(() => new THREE.MeshStandardMaterial({ color: 0xe6e6e6, roughness: 0.5, metalness: 0.08 }));
   let kenarK = '', tabanK = '', taban = null;
   const alanOf = () => { try { return o.alan ? o.alan() : null; } catch (e) { return null; } };
-  function adlar() {   // ad şeritleri: metin, konum, yazı biçimi (çıta dokusuna çizilir)
-    return [...gb.querySelectorAll('.vname')].filter(e => e.textContent && e.offsetWidth).map(e => { const cs = getComputedStyle(e); return [e.textContent, e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight, cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, cs.color, cs.writingMode]; });
+  // 17 Aralık 2026 (kullanıcı: "bazı tahtalarda yazılar kaymış ya da okunmayacak halde"): offsetLeft/offsetTop şeridin kendi kaydırmasını
+  // (translate(-50%,-50%), dikte translateY(-50%)) saymıyordu; ad dokuya yarı eni sağa, yarı boyu aşağı kayık, zeminsiz çiziliyordu
+  // (dik tahtada orta çubuktan hanelere taşıyordu, açık çerçevede okunmuyordu). Konuma kaydırma eklenir, ad şeridin zeminiyle çizilir.
+  function kaydirma(cs) {   // öğenin transform kaydırması (px); okunamazsa 0
+    try { const M = window.DOMMatrixReadOnly || window.WebKitCSSMatrix; if (!M || !cs.transform || cs.transform === 'none') return [0, 0]; const m = new M(cs.transform); return [m.m41 || 0, m.m42 || 0]; } catch (e) { return [0, 0]; }
+  }
+  function adlar() {   // ad şeritleri: metin, konum (kaydırma dahil), boyut, yazı biçimi, renk, zemin (çıta dokusuna çizilir)
+    return [...gb.querySelectorAll('.vname')].filter(e => e.textContent && e.offsetWidth).map(e => { const cs = getComputedStyle(e), k = kaydirma(cs); return [e.textContent, e.offsetLeft + k[0], e.offsetTop + k[1], e.offsetWidth, e.offsetHeight, cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, cs.color, cs.writingMode, cs.backgroundColor]; });
   }
   function kenarKur() {
     const sv = gb.querySelector('#gbSvg svg'); if (!sv) return;
@@ -101,7 +107,7 @@ export function kur(o) {
       ad.forEach(([t, l, tp, w, h, font, col, wm]) => {   // ad şeritleri
         x.save(); x.font = font.replace(/([\d.]+)px/, (m, n) => (n * cw / gw).toFixed(1) + 'px'); x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle';
         x.translate((l + w / 2) * cw / gw, (tp + h / 2) * ch / gh); if (/vertical/.test(wm)) x.rotate(Math.PI / 2);
-        { const tw = x.measureText(t).width, fh = parseFloat(x.font.match(/([\d.]+)px/)[1]) || 12; x.fillStyle = 'rgba(14,8,4,.72)'; x.beginPath(); x.roundRect(-tw / 2 - fh * .45, -fh * .68, tw + fh * .9, fh * 1.36, fh * .68); x.fill(); x.fillStyle = '#f3e7cf'; }   // Limuzin: ad, menteşeli çubuğun üstünde okunsun diye koyu levhada
+        { const tw = x.measureText(t).width, fh = parseFloat(x.font.match(/([\d.]+)px/)[1]) || 12; x.fillStyle = 'rgba(14,8,4,.72)'; x.beginPath(); if (x.roundRect) x.roundRect(-tw / 2 - fh * .45, -fh * .68, tw + fh * .9, fh * 1.36, fh * .68); else x.rect(-tw / 2 - fh * .45, -fh * .68, tw + fh * .9, fh * 1.36); x.fill(); x.fillStyle = '#f3e7cf'; }   // Limuzin: ad, menteşeli çubuğun üstünde okunsun diye koyu levhada
         x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowOffsetY = -1; x.fillText(t, 0, 0); x.restore();
       });
       // Limuzin (7 Aralık 2026): doku, kırpılmış (görünen) tahtadan alınır. Görsel alandan genişse üstte ve altta boşluk kalır; eski kod yan yüzü ve

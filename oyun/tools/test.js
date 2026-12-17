@@ -4,6 +4,26 @@
 // şablon sözleşmesi, combo/why, yapay zekâ ve 1.000 rastgele oyun.
 //   node tools/test.js
 const R = require('../game/logic.js');
+// Tahta yazısı (17 Aralık 2026, kullanıcı: "bazı tahtalarda yazılar kaymış ya da okunmayacak halde"): 3B görünümde oyuncu adları tahta dokusuna
+// çizilir. Ad, ekrandaki şeridin tam ortasına düşmeli (şeridin translate kaydırması sayılır) ve şeridin koyu zemini de taşınmalı.
+{
+  const eq = (a, b, msg) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(msg + ': ' + JSON.stringify(a) + ' ≠ ' + JSON.stringify(b)); };
+  const fs = require('fs'), path = require('path'), s = fs.readFileSync(path.join(__dirname, '../game/sahne3b.js'), 'utf8');
+  const k1 = s.match(/  function kaydirma\(cs\) \{[\s\S]*?\n  \}\n/), k2 = s.match(/  function adlar\(\) \{[\s\S]*?\n  \}\n/);
+  if (!k1 || !k2) throw new Error('sahne3b.js: kaydirma/adlar bulunamadı');
+  const M = class { constructor(t) { const n = String(t).match(/-?[\d.]+/g).map(Number); this.m41 = n[4]; this.m42 = n[5]; } };
+  const el = (l, t, w, h, tr) => ({ textContent: 'Sen', offsetLeft: l, offsetTop: t, offsetWidth: w, offsetHeight: h, tr });
+  const gs = e => ({ transform: e.tr, fontWeight: '700', fontSize: '12px', fontFamily: 'Figtree', color: 'rgb(245, 210, 122)', writingMode: 'horizontal-tb', backgroundColor: 'rgba(20, 8, 8, 0.62)' });
+  const adlar = new Function('gb', 'getComputedStyle', 'window', k1[0] + k2[0] + 'return adlar();');
+  const els = [el(300, 10, 80, 20, 'matrix(1, 0, 0, 1, -40, -10)'), el(20, 200, 80, 20, 'matrix(1, 0, 0, 1, 0, -10)'), el(50, 60, 80, 20, 'none')];
+  const r = adlar({ querySelectorAll: () => els }, gs, { DOMMatrixReadOnly: M });
+  eq(r.map(a => [a[1] + a[3] / 2, a[2] + a[4] / 2]), [[300, 10], [60, 200], [90, 70]], 'ad şeridi 3B dokuda kaymadan, ekrandaki yerinin ortasına çizilir');
+  eq(r.every(a => /rgba/.test(a[8])), true, 'ad şeridinin zemini dokuya taşınır');
+  const r2 = adlar({ querySelectorAll: () => els.slice(0, 1) }, gs, {});
+  eq([r2[0][1], r2[0][2]], [300, 10], 'DOMMatrix yoksa çizim yine çalışır (eski WebView)');
+  console.log('✓ tahta yazısı: 3B ad şeritleri yerinde');
+}
+
 const eq = (a, b, msg) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(msg + ': ' + JSON.stringify(a) + ' ≠ ' + JSON.stringify(b)); };
 const blank = k => { const G = R.create(k ? { mode: 'ai', k: k, stage: R.STAGES[k] } : { mode: 'local', k: 0, stage: null }); G.pts[0].fill(0); G.pts[1].fill(0); G.bar = [0, 0]; G.off = [0, 0]; G.open = null; G.tn = 1; G.target = 99; return G; };
 const rollAs = (G, P, a, b) => { G.roller = G.turn = P; G.dice = null; R.cheat = [a, b]; return R.play(G, { f: -1, t: 0 }); };
