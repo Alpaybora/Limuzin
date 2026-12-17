@@ -4,6 +4,19 @@
 // şablon sözleşmesi, combo/why, yapay zekâ ve 1.000 rastgele oyun.
 //   node tools/test.js
 const R = require('../game/logic.js');
+{ // 17 Aralık 2026 (kullanıcı: "bu kalitesiz pulları oyunlardan çıkaralım. yerlerine yüksek kalite koyalım"): kodla çizilen pul takımı kalmamalı
+  const fs = require('fs'), src = fs.readFileSync(__dirname + '/../game/game.js', 'utf8'), a = src.indexOf('(function pulYukselt()'), b = src.indexOf('})();', a);
+  const ok = (c, m) => { if (!c) { console.error('✗ pul: ' + m); process.exit(1); } };
+  ok(a > 0 && b > a, 'pulYukselt bulunamadı');
+  const PUL = { gorsel: { price: 200, img: ['a.webp', 'b.webp'], c: [['#f1e6d0'], ['#171310']], glb: ['ga', 'gb'] }, renk: { price: 150, img: ['c.webp', 'd.webp'], c: [['#910611'], ['#035f2e']] },
+    klasik: { price: 0, c: [['#fbf4e6'], ['#6d1a36']] }, ucretli: { price: 40, c: [['#f6f6f3'], ['#2b3140']] }, paket: { price: 40, pk: 'karma10', c: [['#9a1c2a'], ['#f6efe2']] }, bayrak: { price: 10, flag: 1, c: [['#ff0000'], ['#ffffff']] } };
+  new Function('PUL', src.slice(a, b + 5))(PUL);
+  ok(PUL.klasik.img && PUL.klasik.img[0] === 'a.webp' && PUL.klasik.img[1] === 'c.webp', 'klasik görsele eşlenmedi');
+  ok(PUL.ucretli.img && PUL.ucretli.img[0] !== PUL.ucretli.img[1] && PUL.ucretli.pk === 'eski', 'ücretli takım satıştan kalkmadı ya da iki taş aynı');
+  ok(PUL.klasik.pk === undefined && PUL.paket.pk === 'karma10' && PUL.paket.img, 'bedava ya da paket takımı bozuldu');
+  ok(!PUL.bayrak.img && PUL.gorsel.img[0] === 'a.webp', 'bayrak ya da görselli takım değişti');
+  console.log('✓ pul: kodla çizilen takımlar görselli taşlarla çiziliyor');
+}
 // Tahta yazısı (17 Aralık 2026, kullanıcı: "bazı tahtalarda yazılar kaymış ya da okunmayacak halde"): 3B görünümde oyuncu adları tahta dokusuna
 // çizilir. Ad, ekrandaki şeridin tam ortasına düşmeli (şeridin translate kaydırması sayılır) ve şeridin koyu zemini de taşınmalı.
 {

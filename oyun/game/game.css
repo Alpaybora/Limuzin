@@ -721,3 +721,5 @@ body.aracacik #gbAracB{border-color:var(--gold,#d9b04c)}
     background:var(--bg,#1b1210);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.45)}
   body.aracacik .araclar{display:flex}
 }
+/* 17 Aralık 2026 (kullanıcı: "o yazıları oyuncuların önündeki yatay boşluklara alalım"): yatık görselli tahtada adlar çerçevede, yatay ve ortalı */
+.gb.imgb:not(.dik) .vname{writing-mode:horizontal-tb;transform:translate(-50%,-50%);font-size:calc(var(--vn-fs,1.9) * var(--cqw, 1vw));font-size:calc(var(--vn-fs,1.9) * 1cqw)}

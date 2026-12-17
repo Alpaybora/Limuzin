@@ -310,6 +310,20 @@
   P3('p3arkakabin', tx('✦ Arka Kabin pulları'), 'arkakabin_light', 'arkakabin_dark', [['#e8dbc9', '#fffbe7', '#a2998c', '#1a1410', null], ['#030202', '#040202', '#010101', '#f4ecdd', null]]); PUL.p3arkakabin.price = 0;
   Z3('z3arkakabin', tx('✦ Arka Kabin zarı'), 'arkakabin', ['#050504', '#040403', '#bf964e', '#030302']); ZAR.z3arkakabin.price = 0;
   ZEM.arkakabin = { name: tx('✦ Arka Kabin masası'), price: 0, tier: 'luks', img: 'game/img/zemin/arkakabin.webp', a: '#412113', b: '#160b06', bg: ZG('#412113', '#160b06') };
+  // 17 Aralık 2026 (kullanıcı: "pul kalitesi çok düşük. bu kalitesiz pulları oyunlardan çıkaralım. yerlerine yüksek kalite koyalım."): kodla çizilen
+  // pul takımları (Fildişi ve şarap, ahşap, mermer, vitrin ve paket takımları) artık yüksek kaliteli taş görselleriyle çizilir: her taşa rengi en yakın
+  // görselli taş verilir, iki taş birbirinden ayrı olur. Sahibi takımını kaybetmez; ücretliler satıştan kalkar (pk 'eski'). Bayraklı takım kodla kalır.
+  (function pulYukselt() {
+    const hx = h => { const n = parseInt(String(h).slice(1, 7), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }, ok = c => Array.isArray(c) && /^#[0-9a-f]{6}/i.test(c[0]);
+    const fark = (a, b) => { const r = (a[0] + b[0]) / 2, d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; return (2 + r / 256) * d[0] * d[0] + 4 * d[1] * d[1] + (3 - r / 256) * d[2] * d[2]; };
+    const kay = []; Object.keys(PUL).forEach(id => { const T = PUL[id]; if (T.img && !T.ava && Array.isArray(T.c)) T.img.forEach((s, i) => { if (ok(T.c[i]) && !kay.some(k => k.s === s)) kay.push({ s: s, c: T.c[i], g: T.glb ? T.glb[i] : null, r: hx(T.c[i][0]) }); }); });
+    if (kay.length < 2) return;
+    Object.keys(PUL).forEach(id => { const T = PUL[id]; if (T.img || T.flag || T.ava || !Array.isArray(T.c) || !ok(T.c[0]) || !ok(T.c[1])) return;
+      const sec = (c, yok) => { const r = hx(c[0]); return kay.filter(k => k.s !== yok).reduce((m, k) => (fark(r, k.r) < fark(r, m.r) ? k : m)); };
+      const a = sec(T.c[0]), b = sec(T.c[1], a.s);
+      T.img = [a.s, b.s]; T.c = [a.c, b.c]; if (a.g && b.g) T.glb = [a.g, b.g]; T.eski = 1;
+      if (!T.pk && !T.vip && T.price > 0) T.pk = 'eski'; });
+  })();
   const AKS = { pul: PUL, zar: ZAR, av: AV, bay: BAY, ses: SES, tsk: TSK, zem: ZEM, agz: AGZ }, DEF = { pul: 'p3arkakabin', zar: 'z3arkakabin', av: 'k_beyefendi', bay: GV.langFlag(LANG), ses: 'an_sakin', tsk: 'ahsap', zem: 'arkakabin', agz: 'yok' };
   BAY[DEF.bay].price = 0;
   function aks() {
@@ -1624,10 +1638,15 @@
     // 17 Aralık 2026: kirp alt kırpma payına görselin üst-alt boşluğunu (iy) da katıyor; görseli alandan geniş tahtada (Limuzin) şerit eksi çıkıp
     // levha 7 birimlik yazıyla oyun alanına kayıyordu. Yalnız gerçek kırpma payı düşülür.
     const nm = String(G.nm || '').replace(/^\s*[✦✎]\s*/, ''); if (!nm) return '';
-    const fh = G.iy + G.ih - G.bot - Math.max(0, G.kirp[3] - G.iy), fs = Math.max(7, Math.min(fh * 0.5, G.pw * 0.36)), X = (G.cx[0] + G.cx[5]) / 2, Y = G.bot + fh / 2, wd = nm.length * fs * 0.56 + fs * 1.2;
+    // 17 Aralık 2026 (kullanıcı: "tahtanın ismini dikey boşluğa daha küçük yazabiliriz"): yatık tahtada ad, orta çubuğa dik ve küçük yazılır; alt uca yakın durur
+    // (zar ortada, kırık pullar ortadan dışa dizilir). Dik ekranda yan çerçevede kalır, o da küçüldü.
+    const fh = G.iy + G.ih - G.bot - Math.max(0, G.kirp[3] - G.iy), bw = Math.abs(G.cx[6] - G.cx[5]) - G.pw;
+    let fs = DIK ? Math.max(7, Math.min(fh * 0.38, G.pw * 0.27)) : Math.max(7, Math.min(bw * 0.34, 10)), wd = nm.length * fs * 0.56 + fs * 1.2;
+    if (!DIK) { const yer = (G.bot - G.top) * 0.42; if (wd > yer) { fs *= yer / wd; wd = yer; } }
+    const X = DIK ? (G.cx[0] + G.cx[5]) / 2 : (G.cx[5] + G.cx[6]) / 2, Y = DIK ? G.bot + fh / 2 : G.bot - wd / 2 - fs * 0.6;
     const t = '<rect x="' + (-wd / 2) + '" y="' + (-fs * 0.78) + '" width="' + wd + '" height="' + (fs * 1.56) + '" rx="' + (fs * 0.78) + '" fill="rgba(12,6,4,.62)" stroke="rgba(232,196,110,.55)" stroke-width="' + (fs * 0.07) + '"/>'
       + '<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="700" letter-spacing="' + (fs * 0.06) + '" fill="#f1d58e">' + esc(nm) + '</text>';
-    return '<g class="tadi" pointer-events="none" transform="' + (DIK ? 'translate(' + Y + ' ' + X + ') rotate(90)' : 'translate(' + X + ' ' + Y + ')') + '">' + t + '</g>';
+    return '<g class="tadi" pointer-events="none" transform="' + (DIK ? 'translate(' + Y + ' ' + X + ') rotate(90)' : 'translate(' + X + ' ' + Y + ') rotate(-90)') + '">' + t + '</g>';
   }
   function boardSVG() {
     if (GEO.img) {   // görsel yüklenene kadar (ya da yüklenemezse) altta çizilmiş yedek tahta görünür; oyun hiç boş tahtada kalmaz
@@ -1699,14 +1718,14 @@
     for (const id of ['gbDice', 'gbBoom', 'gbRoll']) at(el(id), GEO.mid, H / 2);
     for (const id of ['gbTurn', 'gbDone']) { if (DIK) at(el(id), GEO.mid + 54, H / 2); else at(el(id), GEO.mid + 66, H / 2); }
     const n1 = el('gbName1'), n0 = el('gbName0');
-    for (const e of [n0, n1]) e.style.left = e.style.right = e.style.top = e.style.bottom = '';
+    for (const e of [n0, n1]) { e.style.left = e.style.right = e.style.top = e.style.bottom = ''; e.style.removeProperty('--vn-fs'); }
     const nU = GEO.img ? GEO.kirp[1] + 7 : 24, nA = GEO.img ? GEO.kirp[3] + 7 : 24;   // isimler kırpılan çerçevenin hemen içinde başlar
     if (DIK) { n1.style.top = n0.style.top = pct(GEO.mid, W); n1.style.left = pct(nU, H); n0.style.right = pct(nA, H); }
-    else {   // 17 Aralık 2026 (kullanıcı: "yazılar kaymış"): yatıkta görselli tahtada ad, çerçeve şeridinin tam ortasına oturur. Eskiden merkezi kenardan 7 birimdeydi,
-      // şeridin yarısı tahtanın dışına taşıyordu; alttaki ad da 'bottom' ile kaydırıldığından üsttekiyle simetrik değildi.
-      const u0 = GEO.kirp ? GEO.kirp[1] : GEO.iy, a0 = GEO.kirp ? H - GEO.kirp[3] : GEO.iy + GEO.ih, yU = GEO.img ? Math.max((u0 + GEO.top) / 2, u0 + 10) : nU, yA = GEO.img ? Math.min((GEO.bot + a0) / 2, a0 - 10) : H - nA;   // ince çerçevede (inka) şerit kenardan taşmasın
-      n1.style.left = n0.style.left = pct(GEO.mid, W); n1.style.top = pct(yU, H); n0.style.top = pct(yA, H);
-    }
+    else if (GEO.img) {   // 17 Aralık 2026 (kullanıcı: "tahtanın ortasındaki yazılar kaymış. o yazıları oyuncuların önündeki yatay boşluklara alalım"): yatık görselli tahtada
+      // adlar artık orta çubukta dik değil: her oyuncunun önündeki yatay çerçevenin ortasında, yatay yazılır (game.css .gb.imgb:not(.dik) .vname). Yazı boyu çerçevenin kalınlığına göre.
+      const u0 = GEO.iy, a0 = GEO.iy + GEO.ih, fU = GEO.top - u0, fA = a0 - GEO.bot, yb = f => (Math.max(8, Math.min(15, (f - 6) * 0.75)) / W * 100).toFixed(2);   // yazı boyu, tahta eninin yüzdesi (--vn-fs)
+      n1.style.left = n0.style.left = pct(GEO.mid, W); n1.style.top = pct(u0 + fU / 2, H); n0.style.top = pct(GEO.bot + fA / 2, H); n1.style.setProperty('--vn-fs', yb(fU)); n0.style.setProperty('--vn-fs', yb(fA));
+    } else { n1.style.left = n0.style.left = pct(GEO.mid, W); n1.style.top = pct(nU, H); n0.style.bottom = pct(nA, H); }   // kodla çizilen tahtanın çerçevesi ince: adlar orta çubuğun uçlarında, dik
     hitKur();
     for (const P of [0, 1]) { const r = P === 0 ? GEO.tb : GEO.tt; box(el('gbTray' + P), GEO.tx, r[0], GEO.tw, r[1] - r[0]); }
   }
