@@ -305,6 +305,7 @@
     v_obsidyen: { name: tx('✦ VIP Obsidyen ve altın'), price: 0, vip: true, tier: 'vip', fx: ['parilti', 'toz'],  a: '#2a2622', b: '#000000', bg: 'linear-gradient(135deg,transparent 46%,rgba(232,184,90,.22) 49%,transparent 52%) 0 0/90px 90px,' + ZG('#2a2622', '#000') },
     v_zumrut: { name: tx('✦ VIP Zümrüt köşk'), price: 0, vip: true, tier: 'vip', fx: ['mum', 'toz'],  a: '#0f5a47', b: '#021510', bg: 'radial-gradient(circle at 50% 50%,transparent 30%,rgba(232,184,90,.14) 31% 33%,transparent 34%) 0 0/70px 70px,' + ZG('#0f5a47', '#021510') }
   };
+  Object.assign(ZEM, GV.ZEM || {});   // dönem zeminleri (kit/donem.js, 17 Aralık 2026): Yılbaşı gibi süreli masa zeminleri
   // 15 Aralık 2026 (kullanıcı: "her tavsiyeni uygula"): imza tahtası arkakabin3 ile aynı kimlikte zar, pul ve masa (ChatGPT tasarımı); yeni oyuncunun varsayılanı, bedava.
   P3('p3arkakabin', tx('✦ Arka Kabin pulları'), 'arkakabin_light', 'arkakabin_dark', [['#e8dbc9', '#fffbe7', '#a2998c', '#1a1410', null], ['#030202', '#040202', '#010101', '#f4ecdd', null]]); PUL.p3arkakabin.price = 0;
   Z3('z3arkakabin', tx('✦ Arka Kabin zarı'), 'arkakabin', ['#050504', '#040403', '#bf964e', '#030302']); ZAR.z3arkakabin.price = 0;
