@@ -47,7 +47,7 @@ def ciz(yol=os.path.join(KOK, 'game/limuzin/tahta.webp')):
     im.paste(serit, (x0 - 8, 0))
     for a, b in (TT, TB): yuva(im, x0, a - PAY, x1, b + PAY)
     im.save(yol, quality=88)
-    im.resize((im.size[0] // 4, im.size[1] // 4), Image.LANCZOS).save(yol.replace('tahta.webp', 'tahta_k.webp'), quality=82)
+    pass  # küçük görsel yok: 512 dosya sınırı için vitrin büyük görseli kullanır (19 Aralık 2026)
     print('tepsi çizildi', im.size)
 
 if __name__ == '__main__':

@@ -34,7 +34,7 @@
   };
   const SETS = {
     // Limuzin (7 Aralık 2026): varsayılan tahta, arka kabindeki ceviz balıksırtı tahtanın kendisi (game/giris-limuzin.js sahnesinden tools/tahta-ciz.py ile çekildi).
-    lig: { name: tx('Limuzin'), desc: tx('Arka kabindeki ceviz balıksırtı tahta, krom orta menteşe ve iki toplama kutusu.'), price: 0, tier: 'foto', img: 'game/limuzin/tahta.webp', thumb: 'game/limuzin/tahta_k.webp', vars: { '--frame': V.ceviz['--frame'] }, swatch: '--frame',
+    lig: { name: tx('Limuzin'), desc: tx('Arka kabindeki ceviz balıksırtı tahta, krom orta menteşe ve iki toplama kutusu.'), price: 0, tier: 'foto', img: 'game/limuzin/tahta.webp', thumb: 'game/limuzin/tahta.webp', vars: { '--frame': V.ceviz['--frame'] }, swatch: '--frame',
       geo: { w: 1521, h: 934, cx: [86, 180, 274, 368, 463, 557, 792, 886, 980, 1075, 1169, 1263], pw: 94, top: 56, bot: 878, ph: 347, tray: [1374, 1496], tt: [29, 438], tb: [496, 905], os: 14, mid: 674 } },
     gul: { name: tx('Gül bahçesi'), desc: tx('Erik rengi çerçeve, çam yeşili keçe'), price: 20, vars: V.gul, swatch: '--frame' },
     ceviz: { name: tx('Ceviz'), desc: tx('Ceviz çerçeve, lacivert keçe'), price: 20, vars: V.ceviz, swatch: '--frame' },

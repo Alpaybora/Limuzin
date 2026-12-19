@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # LİMUZİN TAVLA · oyun içi tahta görselini 3B açılış sahnesinden üretir (7 Aralık 2026).
 # Arka kabindeki ceviz balıksırtı tahta ve toplama kutuları tepeden, dik izdüşümle çekilir; pullar, zarlar ve kapaklar gizlenir.
-# Çıktı: game/limuzin/tahta.webp ve tahta_k.webp (küçük). Ölçüler (GEO) sahnenin kendi sayılarından hesaplanır ve ekrana yazılır.
+# Çıktı: game/limuzin/tahta.webp (vitrin de bunu kullanır). Ölçüler (GEO) sahnenin kendi sayılarından hesaplanır ve ekrana yazılır.
 # Kullanım: oyun klasöründe `python3 -m http.server 8765` açıkken `python3 tools/tahta-ciz.py`. Playwright ve Pillow gerekir.
 import asyncio, json, os
 from playwright.async_api import async_playwright
@@ -29,7 +29,7 @@ async def main():
     os.makedirs(os.path.join(KOK, 'game/limuzin'), exist_ok=True)
     im = Image.open('/tmp/tahta.png').convert('RGBA')
     im.save(os.path.join(KOK, 'game/limuzin/tahta.webp'), quality=86)
-    im.resize((W // 4, H // 4), Image.LANCZOS).save(os.path.join(KOK, 'game/limuzin/tahta_k.webp'), quality=82)
+    pass  # küçük görsel yok: 512 dosya sınırı için vitrin büyük görseli kullanır (19 Aralık 2026)
     px = lambda x: round((x - X0) * K); py = lambda z: round((z - Z0) * K)
     PT_W, HALF_D, PT_L, BOX_X, BOX_Z, BL = 0.44, 1.92, 1.62, 3.88, 1.4, 1.78
     cx = [px(-2.97 + (j + .5) * PT_W) for j in range(6)] + [px(.33 + (j + .5) * PT_W) for j in range(6)]
@@ -54,7 +54,7 @@ def birlestir():
     out.alpha_composite(ust.resize((bw, bh), Image.LANCZOS), (x0, y1)); out.alpha_composite(alt.resize((bw, bh), Image.LANCZOS), (x0, y2))
     zem = Image.new('RGBA', out.size, (74, 44, 26, 255)); zem.alpha_composite(out); out = zem.convert('RGB')   # saydam kenar kalmasın: 3B kalınlık katmanı kenar şeridini dokuya alır
     out.save(os.path.join(KOK, 'game/limuzin/tahta.webp'), quality=88)
-    out.resize((out.size[0] // 4, out.size[1] // 4), Image.LANCZOS).save(os.path.join(KOK, 'game/limuzin/tahta_k.webp'), quality=82)
+    pass  # küçük görsel yok: 512 dosya sınırı için vitrin büyük görseli kullanır (19 Aralık 2026)
     ox, oy = bx[0], bx[1]; px = lambda x: round((x - X0) * K) - ox; py = lambda z: round((z - Z0) * K) - oy
     PT_W, HALF_D, PT_L = 0.44, 1.92, 1.62; m = round(bw * 0.09)
     geo = {"w": out.size[0], "h": TH, "cx": [px(-2.97 + (j + .5) * PT_W) for j in range(6)] + [px(.33 + (j + .5) * PT_W) for j in range(6)], "pw": round(PT_W * K),
