@@ -484,11 +484,13 @@
 
   const TABAN = {"lale3": 1022, "bizans3": 1020, "polinezya3": 1122, "arktik3": 1122, "inka3": 1123, "najeon3": 1100, "venedik3": 1117, "kilim3": 1106, "col3": 1080, "bahce3": 1092, "mercan3": 1095, "orman3": 1094, "gunbatimi3": 1097, "kar3": 1095, "kiraz3": 1093, "rock3": 1079, "arcade3": 1099, "noir3": 1085, "vahsibati3": 1109, "korsan3": 1026, "steampunk3": 1032, "ejderha3": 1034, "buyucu3": 1065, "gotik3": 1032, "kahraman3": 1040, "kahvehane3": 1028, "sinema3": 1044, "galaktik3": 1034, "siber3": 1040, "hologram3": 1061, "mars3": 1063, "robot3": 1043, "kuantum3": 1058, "biyolum3": 1037, "krom3": 1036, "artdeco3": 1068, "siyahaltin3": 1045};
   for (const id in TABAN) { const st = SETS[id]; if (!st || !st.geo) continue; const g = st.geo = Object.assign({}, st.geo); g.ph += TABAN[id] - g.bot; g.bot = TABAN[id]; }
+  // Pullar çerçeveye değsin (kullanıcı, 19 Aralık 2026): tahtaların üst ve alt kenar ölçüleri bütün tavla oyunlarında aynı görseller için aynıdır, tek kaynakta durur
+  // (çekirdek: aileler/tavla/varlik, game/vitrin.js, GBV.OLCU). Bir tahtanın ölçüsü orada düzeltilir, kurulumla bütün oyunlara gelir; burada tablo tutulmaz.
+  GV.olcuUygula(SETS);
   // Hane ortası düzeltmesi (v21; kullanıcı, 23 Kasım 2026, Bizans ekran görüntüsüyle: "pullar tavla zemininde yerinde değil"). Bu dört tahtanın görseli ortak
   // ölçüye (CGEO) ya da kayık ölçüye oturmuyordu: pul üçgenin ortasında değil, yanında duruyordu (Bizans'ta sağ yarıda 12, Lale'de 14 birime kadar).
   // Değerler görselden ölçüldü: her hanenin üçgeni ayna simetrisiyle bulundu, üst ve alt sıra birbirini doğruladı (fark ≤ 4 birim). mid: iki yarı arasındaki çubuğun ortası.
-  const HANE_DUZ = {"lale3": [-10.5, -7.0, -6.5, -2.5, -1.5, 1.0, -14.0, -12.0, -9.0, -6.0, -5.0, -2.0], "bizans3": [-7.0, -7.0, -6.0, -3.0, -1.0, 0.0, -12.0, -10.5, -9.0, -6.5, -4.5, -1.0], "viking3": [1.0, 1.0, -0.5, -0.5, -1.5, -2.0, -3.0, -3.0, -4.5, -4.5, -5.5, -7.0], "masai3": [2.5, 1.5, 0.5, -2.0, -5.0, -7.0, 2.5, 0.0, -3.0, -3.0, -3.5, -4.0]};
-  for (const id in HANE_DUZ) { const st = SETS[id]; if (!st || !st.geo) continue; const g = st.geo = Object.assign({}, st.geo); g.cx = g.cx.map((c, i) => c + HANE_DUZ[id][i]); g.mid = (g.cx[5] + g.cx[6]) / 2; }
+  // 19 Aralık 2026: değerler tek kaynağa taşındı (çekirdek game/vitrin.js, GBV.OLCU.hane); yukarıdaki GV.olcuUygula(SETS) işler, on beş oyunun hepsi alır.
   const SLP = { id: 'tahta_selcuklu', name: tx('✦ Selçuklu Yıldızı'), desc: tx('Gerçek görselli 3B tahta.'), price: '₺49,99', give: { set: ['selcuklu3'] }, shelf: 'tas', owned: () => Kit.eco.owns('selcuklu3') };
   const PRP = { id: 'tahta_pers', name: tx('✦ Pers Sarayı'), desc: tx('Gerçek görselli 3B tahta.'), price: '₺49,99', give: { set: ['pers3'] }, shelf: 'tas', owned: () => Kit.eco.owns('pers3') };
   const YNP = { id: 'tahta_yunan', name: tx('✦ Antik Yunan'), desc: tx('Gerçek görselli 3B tahta.'), price: '₺49,99', give: { set: ['yunan3'] }, shelf: 'tas', owned: () => Kit.eco.owns('yunan3') };
@@ -1632,7 +1634,7 @@
   const uzanim = (n, m) => n ? BAS + (n - 1) * adim(n, m) + D : 0;   // dizinin tabandan ortaya doğru uzandığı yer
   const sayi = g => { let n = 0; for (const P of [0, 1]) { const st = stacks[P] && stacks[P][P ? 23 - g : g]; if (st) n += st.length; } return n; };
   function slot(g, i, n) {
-    const top = g < 12, col = top ? 11 - g : g - 12, o = BAS + D / 2 + i * adim(n, sayi(23 - g));
+    const top = g < 12, col = top ? 11 - g : g - 12, o = (top ? GV.OLCU.kenarUst : GV.OLCU.kenarAlt) + D / 2 + i * adim(n, sayi(23 - g));   // kenar payı tek kaynakta (GBV.OLCU): pulun görünen yüzü üstte ve altta çerçeveye değer
     return [GEO.cx[col], top ? GEO.top + o : GEO.bot - o];
   }
   function hitKur() {   // her sütun iki haneye bölünür: sınır, iki dizinin (ya da üçgenin) ucunun arasındaki boşluğun ortası

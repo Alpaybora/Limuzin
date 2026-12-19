@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "60",
+ "surum": "61",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -1904,7 +1904,7 @@
   },
   "oyun/game/vitrin.js": {
    "modul": "tavla-varlik",
-   "ozet": "0d1d0139cfa15a3e"
+   "ozet": "90767f3e2eaff247"
   },
   "oyun/kit/3b/LICENSE.txt": {
    "modul": "tavla-varlik",
