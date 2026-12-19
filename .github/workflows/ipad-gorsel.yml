@@ -1,0 +1,28 @@
+# iPad mağaza görselleri (App Store iPad 13 inç yuvası, 2064 x 2752): oyunun kendi tools/magaza-gorsel.py betiği iPad ekranıyla çalıştırılır.
+# Yalnız elle başlatılır (Actions > iPad görselleri > Run workflow). Çıktı: magaza-gorselleri/ipad (Actions çıktısı olarak indirilir; depoya kendiliğinden yazılmaz).
+name: iPad görselleri
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Araçlar
+        run: pip install -q playwright pillow && google-chrome --version
+      - name: iPad ekranıyla çek
+        run: |
+          sed -e "s/viewport={'width': 430, 'height': 932}, device_scale_factor=3/viewport={'width': 1032, 'height': 1376}, device_scale_factor=2/g" tools/magaza-gorsel.py > tools/ipad-gorsel-ci.py
+          grep -q "1032" tools/ipad-gorsel-ci.py
+          (cd oyun && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 3
+          python3 tools/ipad-gorsel-ci.py magaza-gorselleri/ipad
+          python3 -c "import glob;from PIL import Image;[print(f,Image.open(f).size) for f in sorted(glob.glob('magaza-gorselleri/ipad/*'))]"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipad-gorselleri
+          path: magaza-gorselleri/ipad
