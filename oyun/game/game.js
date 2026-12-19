@@ -1872,6 +1872,10 @@
   };
   // İnsan oyuncunun adımı (dokunuş, düğme ya da kendiliğinden atılan adım).
   function step(G, m, tapped) {
+    if (G.mode === 'online' && (m.f === -1 || m.f === -3)) {   // çevrimiçi maçta zarı ve yeni oyunun açılış zarını sunucu atar; sonuç 'state' ile gelir (GAME.netMove)
+      if (ui.netBek !== G.ply) { ui.netBek = G.ply; Kit.net.send({ t: 'move', m: { f: m.f, t: m.t } }); }
+      return;
+    }
     if (tkBekle(G)) { if (!Kit.dlg.kind) showTeklif(G); return; }   // teklif penceresi yanıtsız kapatıldıysa yeniden açılır
     if (G.ders != null && m.f >= 0) { const d = DERS[G.ders]; if (d.ok && !d.ok(m)) { ui.sel = null; Kit.sfx('bad'); S.say('', d.yanlis); S.render(); return; } }
     if (tapped && m.f >= 0 && G.mode !== 'online') { const s = snap(G); ui.undoNext = s; }
@@ -2751,6 +2755,7 @@
       }
       window.addEventListener('kityon', () => fit(true));   // ekran yönü seçimi değişti
       if (window.ResizeObserver) new ResizeObserver(() => fit()).observe($('#stage')); else window.addEventListener('resize', () => fit());
+      if (Kit.cfg.DEV_TOOLS) window.__adim = m => step(S.G, m, true);   // yalnız sınama: çevrimiçi maç denemesi (çekirdek araclar/cevrimici-sina.py) adımı buradan atar; mağaza sürümünde DEV_TOOLS kapalıdır
       el('gbRoll').addEventListener('click', () => { const G = S.G; if (G && S.myTurn() && !G.dice && !G.between && !ui.spin) step(G, { f: -1, t: 0 }, false); });
       el('gbDone').addEventListener('click', () => { const G = S.G; if (!(G && S.myTurn() && G.dice && !ui.spin && R.legal(G, { f: -2, t: 0 }))) return;
         if (leveled(G) && G.yardim && R.options(G).length && !(ui.doneAsk > Date.now())) { ui.doneAsk = Date.now() + 5000; passShow(tx('Daha oynayabileceğin hamle var: {0}. Yine de bitirmek için bir daha bas.', remText(G.dice))); Kit.sfx('tap'); return; }
@@ -2811,7 +2816,13 @@
       soon(run, G.between ? 4200 : !G.dice ? 700 : 600, 'aiT');
     },
     // Çevrimiçi maç: sunucunun bildirdiği adım tahtaya işlenir.
-    netMove(G, m, mine) { const info = apply(G, m); if (info && info.win != null && !G.done) gameEnd(G); return { sfx: m.f >= 0 ? (mine ? 'place' : 'opp') : 'none', note: '' }; },
+    // Çevrimiçi maç (sunucu hakem; çekirdek sunucu/mac.js, 19 Aralık 2026): zar m.z ile, yeni oyunun açılış zarı ve başlayan oyuncu m.z ve m.r ile
+    // sunucudan gelir; istemcideki tohum gizlidir. Kural düzeyinde sunucu/oyunlar.js istemciUygula ile aynıdır (sunucu sınaması bütün maçı onunla oynatır).
+    netMove(G, m, mine) {
+      if (m.z && m.f !== -3) R.cheat = m.z.slice();
+      const info = apply(G, m); R.cheat = null;
+      if (m.f === -3 && m.r != null) { if (m.z) G.open = m.z.slice(); G.roller = m.r; G.turn = m.r; }
+      if (info && info.win != null && !G.done) gameEnd(G); return { sfx: m.f >= 0 ? (mine ? 'place' : 'opp') : 'none', note: '' }; },
     // Süre doldu: zar atılmadıysa atılır; atıldıysa tur biter ve kalan zar kurala göre yanar ya da rakibe geçer.
     timeout(G) {
       if (G.between) { apply(G, { f: -3, t: 0 }); return ' '; }

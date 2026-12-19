@@ -10,7 +10,7 @@ window.GAMECFG = {
   // kosullar: boşsa Apple'ın standart kullanıcı sözleşmesi (EULA) açılır.
   YASAL: { gizlilik: 'https://claude.ai/artifact/D7o2oc7aeFuL8MVkcgpsyW', kosullar: '' },   // 6 Aralık 2026: Alpaybora Gizlilik ve Destek sayfası (herkese açık paylaşılmalı; kendi alan adına taşınırsa burası ve App Store Connect değişir)
   SERVER: '',
-  MAC: false,         // çevrimiçi maç kapalı: sunucu bağlanınca sohbet, arkadaşlık ve makbuz doğrulaması açılır, maç düğmeleri açılmaz (çekirdek 17). Maç hazır olunca true.
+  MAC: false,         // çevrimiçi maç hazır (19 Aralık 2026; sunucu hakem: çekirdek sunucu/mac.js). SERVER girilince bu da true yapılır.
   LISTING: null,
   WEB: null,           // paylaşılan oyun tekrarı bağlantısının web adresi (uygulama paketinde sayfa adresi capacitor:// olduğu için): 'https://…/limuzin/'       // mağaza sayfası (Profil'deki "Mağazada puan ver"): { ios: 'https://apps.apple.com/app/id…?action=write-review', android: 'https://play.google.com/store/apps/details?id=…' }          // çevrimiçi sunucu adresi (wss://...). Boşsa çevrimiçi oyun görünmez.
   // Mağaza sürümü (v51, 28 Kasım 2026). Ürünler Play Console ve App Store Connect'te bu kimliklerle açılmalı; liste: oyunlar/ters-tavla-urunler.csv (proje belgesi).
@@ -24,6 +24,7 @@ window.GAMECFG = {
       kulup: 'com.alpaybora.limuzin.kulup',
       kulup6: 'com.alpaybora.limuzin.kulup6',
       kulup12: 'com.alpaybora.limuzin.kulup12',
+      sohbet_bronz: 'com.alpaybora.limuzin.sohbet_bronz', sohbet_gumus: 'com.alpaybora.limuzin.sohbet_gumus', sohbet_altin: 'com.alpaybora.limuzin.sohbet_altin',   // maç sohbeti: üçü ayrı bir abonelik grubunda (Kulüp'ten ayrı); çevrimiçi maç açılınca satışa çıkar
       sezon: 'com.alpaybora.limuzin.sezon',
       kumbara: 'com.alpaybora.limuzin.kumbara',
       masa: 'com.alpaybora.limuzin.masa',

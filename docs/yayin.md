@@ -9,9 +9,9 @@ Tarih: 13 Aralık 2026 · Sürüm 1.0.0 (yapı 1) · Depo `Alpaybora/Limuzin` ·
 | Kapı | Ölçü | Durum |
 |---|---|---|
 | Aşama 2 | Bütün testler geçer | Tamam (`npm test`: kural motoru + çeviri) |
-| Aşama 3 | Kullanıcı en az 5 oyun oynar; kural hatası yok | Kayıtlı bir onay yok: **açık** sayılır |
-| Aşama 4 | 3 yeni oyuncudan 3'ü eğitimi yardımsız bitirir | **Açık** |
-| Aşama 5 | Gerçek telefon ve tablette deneme, açık kritik hata yok | Kod tarafı tamam; gerçek cihaz **açık** |
+| Aşama 3 | Kullanıcı en az 5 oyun oynar; kural hatası yok | **Kapandı** (kullanıcı, 19 Aralık 2026: "tamamlandı, sorun yok") |
+| Aşama 4 | 3 yeni oyuncudan 3'ü eğitimi yardımsız bitirir | **Kapandı** (kullanıcı, 19 Aralık 2026: "tamamlandı, sorun yok") |
+| Aşama 5 | Gerçek telefon ve tablette deneme, açık kritik hata yok | **Kapandı** (kullanıcı, 19 Aralık 2026: "tamamlandı, sorun yok") |
 | Aşama 6 | Yayın listesi tam; inceleme onayı | Aşağıdaki liste |
 
 ## 2. Yayın listesi
@@ -51,3 +51,7 @@ Anahtar, parola ve .p8 dosyası sohbete girmez; yalnız GitHub gizlisine yapış
 ## İlk sürümde açılacak ürünler (16 Aralık 2026)
 App Store Connect ve Play Console'da ilk yayında yalnız `docs/urunler-ilk.csv`'deki 13 ürün açılır (tam sürüm, reklamsız, başlangıç paketi, Kulüp 1/6/12 ay, sezon bileti, kumbara, iki inci paketi, koleksiyon ve iki karışık paket). Fiyatlar örnektir; mağazada sahip belirler. Öteki ürünler oyunda kendiliğinden gizli kalır ve sonraki güncellemelerde açılır. Liste çekirdekten yeniden üretilir: `node ../alpaybora-cekirdek/araclar/urunler-ilk.js .`
 Gizlilik sayfası (`config.js` `YASAL.gizlilik`) herkese açık paylaşılmalı ve destek e-postası yazılmalı; ikisi de yayından önce sahipte.
+
+## Çevrimiçi maç (19 Aralık 2026)
+
+Kod hazır: maçı sunucu yürütür (çekirdek `sunucu/mac.js`, kural dosyası bu oyunun `logic.js`'i), zar sunucudan gelir. Sunucu kurulana kadar kapalıdır (`oyun/config.js`: `SERVER` boş, `MAC: false`); sunucu adresi girilince `MAC: true` yapılır. Maç sohbeti ürünleri (`sohbet_bronz`, `sohbet_gumus`, `sohbet_altin`) `docs/urunler.csv`'de; çevrimiçi maç açılınca mağazada açılır. Sınama: çekirdekte `cd sunucu && npm test` (her oyunda bütün maçlar), `python3 araclar/cevrimici-sina.py <oyun>` (gerçek sunucu, iki tarayıcı).

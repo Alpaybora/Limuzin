@@ -5,6 +5,9 @@ com.alpaybora.limuzin.baslangic,baslangic,Tek seferlik (tüketilmeyen),Başlang�
 com.alpaybora.limuzin.kulup,kulup,Abonelik,Kulüp üyeliği · 1 ay,Club membership · 1 month,49.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
 com.alpaybora.limuzin.kulup6,kulup6,Abonelik,Kulüp üyeliği · 6 ay,Club membership · 6 months,249.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
 com.alpaybora.limuzin.kulup12,kulup12,Abonelik,Kulüp üyeliği · 12 ay,Club membership · 12 months,449.99,"Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay"
+com.alpaybora.limuzin.sohbet_bronz,sohbet_bronz,Abonelik,Maç sohbeti · Bronz,Match chat · Bronze,29.99,"Maç sohbeti grubu (Kulüpten ayrı): Bronz < Gümüş < Altın, aylık; çevrimiçi maç açılınca satışa çıkar"
+com.alpaybora.limuzin.sohbet_gumus,sohbet_gumus,Abonelik,Maç sohbeti · Gümüş,Match chat · Silver,59.99,"Maç sohbeti grubu (Kulüpten ayrı): Bronz < Gümüş < Altın, aylık; çevrimiçi maç açılınca satışa çıkar"
+com.alpaybora.limuzin.sohbet_altin,sohbet_altin,Abonelik,Maç sohbeti · Altın,Match chat · Gold,99.99,"Maç sohbeti grubu (Kulüpten ayrı): Bronz < Gümüş < Altın, aylık; çevrimiçi maç açılınca satışa çıkar"
 com.alpaybora.limuzin.sezon,sezon,Tüketilen,Sezon bileti,Season ticket,39.99,
 com.alpaybora.limuzin.kumbara,kumbara,Tüketilen,Kumbara,Piggy bank,24.99,
 com.alpaybora.limuzin.masa,masa,Tek seferlik (tüketilmeyen),Usta işi görünüm,Master craft look,34.99,

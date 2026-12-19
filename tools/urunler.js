@@ -7,12 +7,16 @@
 const fs = require('fs'), path = require('path'), KOK = path.join(__dirname, '..');
 const window = {}; new Function('window', fs.readFileSync(path.join(KOK, 'oyun/config.js'), 'utf8'))(window); const P = window.GAMECFG.STORE.products;
 const GRUP = 'Üçü aynı abonelik grubunda: 1 ay, 6 ay, 12 ay';
+const SGRUP = 'Maç sohbeti grubu (Kulüpten ayrı): Bronz < Gümüş < Altın, aylık; çevrimiçi maç açılınca satışa çıkar';
 const T = `tam|T|Tam sürüm|Full version|199.99
 reklamsiz|T|Reklamsız oyun|Ad-free game|49.99|Reklam kimliği girilene kadar oyunda görünmez; reklam çalışmadan konsolda incelemeye gönderilmez
 baslangic|T|Başlangıç paketi|Starter pack|14.99
 kulup|A|Kulüp üyeliği · 1 ay|Club membership · 1 month|49.99|${GRUP}
 kulup6|A|Kulüp üyeliği · 6 ay|Club membership · 6 months|249.99|${GRUP}
 kulup12|A|Kulüp üyeliği · 12 ay|Club membership · 12 months|449.99|${GRUP}
+sohbet_bronz|A|Maç sohbeti · Bronz|Match chat · Bronze|29.99|${SGRUP}
+sohbet_gumus|A|Maç sohbeti · Gümüş|Match chat · Silver|59.99|${SGRUP}
+sohbet_altin|A|Maç sohbeti · Altın|Match chat · Gold|99.99|${SGRUP}
 sezon|C|Sezon bileti|Season ticket|39.99
 kumbara|C|Kumbara|Piggy bank|24.99
 masa|T|Usta işi görünüm|Master craft look|34.99
