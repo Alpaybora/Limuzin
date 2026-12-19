@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "59",
+ "surum": "60",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -416,7 +416,7 @@
   },
   "tools/yayin-denetle.js": {
    "modul": "tavla",
-   "ozet": "b76c85d390b06dd4"
+   "ozet": "bc855e455ead9162"
   },
   "tools/reklam-kur.js": {
    "modul": "tavla",
@@ -1418,14 +1418,6 @@
    "modul": "tavla-varlik",
    "ozet": "b86b3e71c2687fee"
   },
-  "oyun/game/img/tahta/gulbahce.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "b70b436dc984e040"
-  },
-  "oyun/game/img/tahta/gulbahce_k.webp": {
-   "modul": "tavla-varlik",
-   "ozet": "f0c6d38161fc414f"
-  },
   "oyun/game/img/tahta/gunbatimi.webp": {
    "modul": "tavla-varlik",
    "ozet": "041d506116e8e453"
@@ -2188,5 +2180,5 @@
   }
  },
  "bekleyen": {},
- "gonderim": "97bd0bb"
+ "gonderim": "337b8b6"
 }
