@@ -1,10 +1,10 @@
 # iPad mağaza görselleri (App Store iPad 13 inç yuvası, 2064 x 2752): oyunun kendi tools/magaza-gorsel.py betiği iPad ekranıyla çalıştırılır.
-# Yalnız elle başlatılır (Actions > iPad görselleri > Run workflow). Çıktı: magaza-gorselleri/ipad (Actions çıktısı olarak indirilir; depoya kendiliğinden yazılmaz).
+# Yalnız elle başlatılır (Actions > iPad görselleri > Run workflow). Çıktı: magaza-gorselleri/ipad; kareler depoya [skip ci] iletisiyle yazılır.
 name: iPad görselleri
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipad:
     runs-on: ubuntu-latest
@@ -35,7 +35,11 @@ jobs:
           (cd oyun && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 3
           python3 tools/ipad-gorsel-ci.py magaza-gorselleri/ipad
           python3 -c "import glob;from PIL import Image;[print(f,Image.open(f).size) for f in sorted(glob.glob('magaza-gorselleri/ipad/*'))]"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ipad-gorselleri
-          path: magaza-gorselleri/ipad
+      - name: Depoya yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add magaza-gorselleri/ipad
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -q -m "iPad mağaza görselleri (2064 x 2752, TR + EN) [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
