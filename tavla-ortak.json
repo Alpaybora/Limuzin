@@ -1,4 +1,24 @@
-{ "oyun": "limuzin",
-  "ek": ["tintema-avatarlari"],
-  "haric": [],
-  "not": "Ortak dosyalar alpaybora-cekirdek deposundan kur.js ile gelir; oyunda elle değiştirilmez. 6 Aralık 2026: Ters Tavla deposundan türetildi." }
+{
+ "oyun": "limuzin",
+ "ek": [
+  "tintema-avatarlari",
+  "masaustu"
+ ],
+ "haric": [],
+ "not": "Ortak dosyalar alpaybora-cekirdek deposundan kur.js ile gelir; oyunda elle değiştirilmez. 6 Aralık 2026: Ters Tavla deposundan türetildi.",
+ "masaustu": {
+  "ad": "Limuzin Tavla",
+  "kimlik": "com.alpaybora.limuzin",
+  "kategori": "BoardGame",
+  "pencere": [
+   1280,
+   800
+  ],
+  "windows": {
+   "kimlik": "",
+   "yayinci": "",
+   "yayinciAd": "Alpaybora"
+  },
+  "not": "Mac: aynı App Store kaydına macOS platformu olarak eklenir (ürünler iPhone/iPad ile ortak). Windows kimlik ve yayıncı Partner Center > Ürün kimliği sayfasından yazılır. masaustu/BENIOKU.md"
+ }
+}

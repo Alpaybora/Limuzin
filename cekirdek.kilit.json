@@ -1,6 +1,6 @@
 {
  "not": "Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.",
- "surum": "54",
+ "surum": "59",
  "dosyalar": {
   "oyun/kit/uyum.js": {
    "modul": "cekirdek",
@@ -28,7 +28,7 @@
   },
   "oyun/kit/ek.js": {
    "modul": "cekirdek",
-   "ozet": "9fa7aa16faf05533"
+   "ozet": "e8d8f002e54feeeb"
   },
   "oyun/kit/fonts.css": {
    "modul": "cekirdek",
@@ -56,7 +56,7 @@
   },
   "oyun/kit/kit.css": {
    "modul": "cekirdek",
-   "ozet": "be4d2871fe692445"
+   "ozet": "f768bb08e37bc6a2"
   },
   "oyun/kit/native.js": {
    "modul": "cekirdek",
@@ -72,7 +72,7 @@
   },
   "oyun/kit/shell.js": {
    "modul": "cekirdek",
-   "ozet": "6a1c5768fa34ae00"
+   "ozet": "5d1bee9d1cdc861b"
   },
   "oyun/kit/ui.js": {
    "modul": "cekirdek",
@@ -84,7 +84,7 @@
   },
   "oyun/kit/lang/en.js": {
    "modul": "cekirdek",
-   "ozet": "ea1e9567df1861c4"
+   "ozet": "2d67795fcece2358"
   },
   "oyun/kit/fonts/figtree-latin-400-normal.woff2": {
    "modul": "cekirdek",
@@ -2133,8 +2133,60 @@
   "oyun/game/img/av/t/uzay_gezgin.webp": {
    "modul": "tintema-avatarlari",
    "ozet": "26113c3a0f0a4dc7"
+  },
+  "masaustu/src-tauri/Cargo.toml": {
+   "modul": "masaustu",
+   "ozet": "e9d913ebec5cb67a"
+  },
+  "masaustu/src-tauri/Cargo.lock": {
+   "modul": "masaustu",
+   "ozet": "060b29130487af54"
+  },
+  "masaustu/src-tauri/build.rs": {
+   "modul": "masaustu",
+   "ozet": "487059eaf8a947b8"
+  },
+  "masaustu/src-tauri/src/main.rs": {
+   "modul": "masaustu",
+   "ozet": "2b33647e0516c767"
+  },
+  "masaustu/src-tauri/src/lib.rs": {
+   "modul": "masaustu",
+   "ozet": "bc04357c739a76d7"
+  },
+  "masaustu/src-tauri/capabilities/default.json": {
+   "modul": "masaustu",
+   "ozet": "9fb088dcb57ecadc"
+  },
+  "masaustu/src-tauri/Info.plist": {
+   "modul": "masaustu",
+   "ozet": "daf76537d30c6fc9"
+  },
+  "masaustu/src-tauri/Entitlements.plist": {
+   "modul": "masaustu",
+   "ozet": "e7d0b44be7ce319c"
+  },
+  "masaustu/hazirla.js": {
+   "modul": "masaustu",
+   "ozet": "a32d43f5a1896f8d"
+  },
+  "masaustu/msix.ps1": {
+   "modul": "masaustu",
+   "ozet": "3104edc5b20ca2c8"
+  },
+  "masaustu/.gitignore": {
+   "modul": "masaustu",
+   "ozet": "ee782ece3ef0bdf7"
+  },
+  "masaustu/BENIOKU.md": {
+   "modul": "masaustu",
+   "ozet": "5d5b24e77848a05a"
+  },
+  ".github/workflows/masaustu.yml": {
+   "modul": "masaustu",
+   "ozet": "9a74dba16c846ffe"
   }
  },
  "bekleyen": {},
- "gonderim": "4570b33"
+ "gonderim": "97bd0bb"
 }
