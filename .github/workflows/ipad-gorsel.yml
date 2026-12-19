@@ -19,6 +19,19 @@ jobs:
         run: |
           sed -e "s/viewport={'width': 430, 'height': 932}, device_scale_factor=3/viewport={'width': 1032, 'height': 1376}, device_scale_factor=2/g" tools/magaza-gorsel.py > tools/ipad-gorsel-ci.py
           grep -q "1032" tools/ipad-gorsel-ci.py
+          python3 - <<'PY'
+          p = 'tools/ipad-gorsel-ci.py'; s = open(p).read()
+          ek = """
+          async def cek(pg, ad):
+              try:
+                  png = await pg.screenshot(timeout=120000)
+              except Exception as e:
+                  print('   ATLANDI', ad, str(e)[:120]); return
+              Image.open(io.BytesIO(png)).convert('RGB').save(os.path.join(CIKTI, ad + '.jpg'), quality=90, optimize=True); print('  ', ad)
+          """
+          s = s.replace('asyncio.run(main())', ek + 'asyncio.run(main())')
+          open(p, 'w').write(s)
+          PY
           (cd oyun && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 3
           python3 tools/ipad-gorsel-ci.py magaza-gorselleri/ipad
           python3 -c "import glob;from PIL import Image;[print(f,Image.open(f).size) for f in sorted(glob.glob('magaza-gorselleri/ipad/*'))]"
