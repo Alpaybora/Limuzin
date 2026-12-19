@@ -12111,7 +12111,8 @@ addLang("en", {
  "Klasik tavlada tek duran pul kırılabilir; iki pul haneyi kapatır.": "In classic backgammon a lone checker can be hit; two checkers close a point.",
  "Kırılan pul orta çubuğa gider ve önce oradan girmek zorundadır.": "A hit checker goes to the bar and must re-enter first.",
  "Rakip pul toplamadan bitirirsen mars olur.": "Finish before your opponent bears off any checker and it's a gammon.",
- "Riski tart: açık bıraktığın pul rakibin fırsatıdır.": "Weigh the risk: a checker left open is your opponent's chance."
+ "Riski tart: açık bıraktığın pul rakibin fırsatıdır.": "Weigh the risk: a checker left open is your opponent's chance.",
+ "İlk maç hediyesi: kahvehane ağzı. Beğenirsen Çarşı → Sesler.": "First match gift: coffeehouse talk. If you like it: Bazaar → Sounds."
 });;
 
 // ---- es.js

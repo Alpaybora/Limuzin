@@ -1247,13 +1247,23 @@
   // çevrimiçi maçta odayı kuranın seçimi sunucudan G.agiz olarak gelir, gelmezse kendi seçimin kullanılır).
   function agzBas(G) {
     if (!G || G.ders != null || LANG !== 'tr') return;
+    // İlk maç hediyesi (kullanıcı, 19 Aralık 2026: "kahvehane üslubu da ilk maçta açık olsun"; yalnız ilk maçta hediye): oyuncunun yapay zekâya karşı ilk
+    // maçı kahvehane ağzıyla konuşur ve ses açılır; maç bitince kendi seçimine döner, hediye için açılan ses sonraki maçta eski haline gelir. Bir kez verilir;
+    // kendi ağzını seçmiş oyuncuya verilmez.
+    if (Kit.eco.p) {
+      const ri = rec();
+      if (!G.agiz && G.mode === 'ai' && !G.bos && !G.ply && G.game === 1 && AGZ.kahve && AGZ_SOZ.kahve && !ri.agzIlk && onOf('agz') === DEF.agz) {
+        ri.agzIlk = 1; if (!Kit.settings.voice) { ri.agzSes = 1; Kit.settings.voice = true; Kit.saveSettings(); } G.agiz = 'kahve'; G.agizIlk = 1; Kit.eco.save();
+      } else if (!G.agiz && ri.agzSes === 1) { ri.agzSes = 2; Kit.settings.voice = false; Kit.saveSettings(); Kit.eco.save(); }
+    }
     if (!G.agiz) G.agiz = onOf('agz');
     if (G.ply || G.game !== 1 || G.agizHat) return; G.agizHat = 1;
     const ad = AGZ[G.agiz] ? AGZ[G.agiz].name.replace('✦ ', '') : '';
     const r = rec(); r.agzIp = r.agzIp || 0;
     setTimeout(() => {
       if (S.G !== G) return;
-      if (G.agiz !== 'yok') Kit.toast(G.mode === 'local' ? tx('Bu maçın ağzı: {0}. Oyunu başlatan seçti.', ad) : tx('Bu maçın ağzı: {0}. Değiştirmek için Çarşı → Sesler.', ad), 3600);
+      if (G.agizIlk) Kit.toast(tx('İlk maç hediyesi: kahvehane ağzı. Beğenirsen Çarşı → Sesler.'), 4600);
+      else if (G.agiz !== 'yok') Kit.toast(G.mode === 'local' ? tx('Bu maçın ağzı: {0}. Oyunu başlatan seçti.', ad) : tx('Bu maçın ağzı: {0}. Değiştirmek için Çarşı → Sesler.', ad), 3600);
       else if (r.agzIp < 3) { r.agzIp++; Kit.eco.save(); Kit.toast(tx('Yeni: ağız seç, kazanan laf atsın. Kibar ağız bedava: Çarşı → Sesler.'), 4200); }
     }, 1800);
   }
